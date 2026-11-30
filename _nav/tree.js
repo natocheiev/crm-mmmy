@@ -20,6 +20,12 @@ window.NAV_TREE = [
     ],
   },
   {
+    branch: "Текст",
+    items: [
+      { title: "Текст продукту", href: "text.html" },
+    ],
+  },
+  {
     branch: "Екрани",
     items: [
       {
@@ -44,9 +50,9 @@ window.NAV_TREE = [
               { title: "Лічильник +1", href: "wireframes/board-counter.html" },
               { title: "Картку перетягнуто", href: "wireframes/board-drag.html" },
               { title: "Очікує синхронізації", href: "wireframes/board-sync-pending.html" },
-              { title: "У In Review", href: "wireframes/board-review.html" },
+              { title: "На ревʼю", href: "wireframes/board-review.html" },
               { title: "Чекає апрув", href: "wireframes/board-waiting.html" },
-              { title: "Approved — XP і конфеті", href: "wireframes/board-approved.html" },
+              { title: "Апрув — XP і конфеті", href: "wireframes/board-approved.html" },
               { title: "Таймер іде у віджеті", href: "wireframes/board-timer.html" },
               { title: "Бот не бачить чат", href: "wireframes/board-bot-warn.html" },
               { title: "Нова задача з Telegram", href: "wireframes/board-new-task.html" },

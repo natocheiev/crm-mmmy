@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Вайрфрейм: Дошка (board.html). Стан з flows.md: BOARD_REVIEW — «Дошка: задача в In Review».
+  Вайрфрейм: Дошка (board.html). Стан з flows.md: BOARD_REVIEW — «Дошка: задача на ревʼю».
   Окрема сторінка цього стану (рішення автора 2026-11-30: кожен крок flow — своя сторінка; _conventions.md §7).
   Зроблено з board.html: структура, шапка, навігація і зони ті самі; зверху — зона стану.
   Переходи — за flows.md (рядок «Далі за flow» над рамкою).
@@ -19,8 +19,8 @@
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Дошка»"><p>Стани екрана «Дошка»:</p><ul><li><a href="board.html">Базова</a></li><li><a href="board-empty.html">Порожній</a></li><li><a href="board-error.html">Помилка</a></li><li><a href="board-loading.html">Завантаження</a></li><li><a href="board-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="board-login.html">Немає сесії</a></li><li><a href="board-login-error.html">Хибний email</a></li><li><a href="board-login-sent.html">Лист надіслано</a></li><li><a href="board-link-error.html">Посилання прострочене</a></li><li><a href="board-source-off.html">Джерело відключено</a></li><li><a href="board-mood.html">Настрій не вибрано</a></li><li><a href="board-mood-skip.html">Настрій пропущено</a></li><li><a href="board-mood-error.html">Настрій не збережено</a></li><li><a href="board-counter.html">Лічильник +1</a></li><li><a href="board-drag.html">Картку перетягнуто</a></li><li><a href="board-sync-pending.html">Очікує синхронізації</a></li><li><a href="board-review.html" aria-current="page">У In Review</a></li><li><a href="board-waiting.html">Чекає апрув</a></li><li><a href="board-approved.html">Approved — XP і конфеті</a></li><li><a href="board-timer.html">Таймер іде у віджеті</a></li><li><a href="board-bot-warn.html">Бот не бачить чат</a></li><li><a href="board-new-task.html">Нова задача з Telegram</a></li><li><a href="board-nudge.html">Чекає понад 4 год</a></li><li><a href="board-pending.html">Очікує відправки</a></li><li><a href="board-xp-pending.html">XP донарахую пізніше</a></li><li><a href="board-achievement.html">Нова ачівка</a></li><li><a href="board-xp.html">Баланс XP оновлено</a></li></ul></nav>
-<nav class="flow-next" aria-label="Далі за flow"><p>Далі за flows.md:</p><p>Апрув прийшов? правки → <a href="task-timer.html">Задача: таймер іде — міні-плашка на всіх екранах і час у вкладці</a> · Апрув прийшов? так → <a href="board-approved.html">Дошка: Approved — XP і конфеті</a> · Апрув прийшов? ще ні → <a href="board-waiting.html">Дошка: на картці «чекає апрув N днів»</a></p></nav>
+<nav class="state-nav" aria-label="Стани екрана «Дошка»"><p>Стани екрана «Дошка»:</p><ul><li><a href="board.html">Базова</a></li><li><a href="board-empty.html">Порожній</a></li><li><a href="board-error.html">Помилка</a></li><li><a href="board-loading.html">Завантаження</a></li><li><a href="board-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="board-login.html">Немає сесії</a></li><li><a href="board-login-error.html">Хибний email</a></li><li><a href="board-login-sent.html">Лист надіслано</a></li><li><a href="board-link-error.html">Посилання прострочене</a></li><li><a href="board-source-off.html">Джерело відключено</a></li><li><a href="board-mood.html">Настрій не вибрано</a></li><li><a href="board-mood-skip.html">Настрій пропущено</a></li><li><a href="board-mood-error.html">Настрій не збережено</a></li><li><a href="board-counter.html">Лічильник +1</a></li><li><a href="board-drag.html">Картку перетягнуто</a></li><li><a href="board-sync-pending.html">Очікує синхронізації</a></li><li><a href="board-review.html" aria-current="page">На ревʼю</a></li><li><a href="board-waiting.html">Чекає апрув</a></li><li><a href="board-approved.html">Апрув — XP і конфеті</a></li><li><a href="board-timer.html">Таймер іде у віджеті</a></li><li><a href="board-bot-warn.html">Бот не бачить чат</a></li><li><a href="board-new-task.html">Нова задача з Telegram</a></li><li><a href="board-nudge.html">Чекає понад 4 год</a></li><li><a href="board-pending.html">Очікує відправки</a></li><li><a href="board-xp-pending.html">XP донарахую пізніше</a></li><li><a href="board-achievement.html">Нова ачівка</a></li><li><a href="board-xp.html">Баланс XP оновлено</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Далі за flows.md:</p><p>Апрув прийшов? правки → <a href="task-timer.html">Задача: таймер іде — міні-плашка на всіх екранах і час у вкладці</a> · Апрув прийшов? так → <a href="board-approved.html">Дошка: Апрув — XP і конфеті</a> · Апрув прийшов? ще ні → <a href="board-waiting.html">Дошка: на картці «чекає апрув N днів»</a></p></nav>
 <div class="device">
 
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
@@ -58,7 +58,7 @@
     <main class="app-main">
 
       <section class="zone zone-state" aria-labelledby="zs">
-        <p class="zone-label">Стан · Дошка: задача в In Review — <b>головна дія: чекати апрув</b></p>
+        <p class="zone-label">Стан · Дошка: задача на ревʼю — <b>головна дія: чекати апрув</b></p>
         <h2 id="zs">«Іконки для мобільного меню» — на ревʼю</h2>
         <p class="muted">Файли здано в Trello; чекаю апрув. Таймер зупинено — 4:52 записано в задачу.</p>
         <p class="row gap-top"><a class="btn primary" href="task-timer.html">Почати наступну задачу</a></p>

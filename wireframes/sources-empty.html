@@ -11,8 +11,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Групи і джерела · порожній — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261130d">
-  <script src="_frame.js?v=20261130d" defer></script>
+  <link rel="stylesheet" href="_frame.css?v=20261130e">
+  <script src="_frame.js?v=20261130e" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -52,8 +52,12 @@
       <div class="split split-2">
       <section class="zone" aria-labelledby="z1">
         <p class="zone-label">Зона 1 · Trello — <b>головна дія: підключити або зберегти</b></p>
-        <h2 id="z1">Genesis · Trello</h2>
-        <p class="muted">Ще не підключено</p>
+        <div class="incoming-head">
+          <h2 id="z1">Genesis · Trello</h2>
+          <ul class="sync-pairs" aria-label="Стан джерела: назва і час останнього оновлення">
+            <li class="sync-pair is-off" title="ще не підключено"><span class="sp-name">Trello</span><span class="sp-time">—</span><span class="visually-hidden"> — ще не підключено</span></li>
+          </ul>
+        </div>
         <form class="form gap-top">
           <div class="field">
             <label for="tr-token">Ключ доступу Trello</label>
@@ -66,8 +70,12 @@
       </section>
       <section class="zone" aria-labelledby="z2">
         <p class="zone-label">Зона 2 · Telegram — <b>головна дія: перевірити бота</b></p>
-        <h2 id="z2">Monolead · Telegram</h2>
-        <p class="muted">Бота ще не додано в робочий чат.</p>
+        <div class="incoming-head">
+          <h2 id="z2">Monolead · Telegram</h2>
+          <ul class="sync-pairs" aria-label="Стан джерела: назва і час останнього оновлення">
+            <li class="sync-pair is-off" title="бота ще не додано в робочий чат"><span class="sp-name">Telegram</span><span class="sp-time">—</span><span class="visually-hidden"> — бота ще не додано в робочий чат</span></li>
+          </ul>
+        </div>
         <ol class="list gap-top">
           <li>1. Додай бота CRM у груповий чат Monolead.</li>
           <li>2. У @BotFather вимкни privacy mode: /setprivacy, потім Disable. Так бот бачитиме всі повідомлення, а не лише команди.</li>

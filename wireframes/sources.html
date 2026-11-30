@@ -11,8 +11,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Групи і джерела — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261130d">
-  <script src="_frame.js?v=20261130d" defer></script>
+  <link rel="stylesheet" href="_frame.css?v=20261130e">
+  <script src="_frame.js?v=20261130e" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -52,8 +52,12 @@
       <div class="split split-2">
       <section class="zone" aria-labelledby="z1">
         <p class="zone-label">Зона 1 · Trello — <b>головна дія: підключити або зберегти</b></p>
-        <h2 id="z1">Genesis · Trello</h2>
-        <p class="muted">Підключено · синхронізовано о 09:12</p>
+        <div class="incoming-head">
+          <h2 id="z1">Genesis · Trello</h2>
+          <ul class="sync-pairs" aria-label="Стан джерела: назва і час останнього оновлення">
+            <li class="sync-pair" title="підключено, синхронізовано о 09:12"><span class="sp-name">Trello</span><span class="sp-time">09:12</span><span class="visually-hidden"> — підключено, синхронізовано о 09:12</span></li>
+          </ul>
+        </div>
         <form class="form gap-top">
           <div class="field">
             <label for="tr-token">Ключ доступу Trello</label>
@@ -79,11 +83,15 @@
       </section>
       <section class="zone" aria-labelledby="z2">
         <p class="zone-label">Зона 2 · Telegram — <b>головна дія: перевірити бота</b></p>
-        <h2 id="z2">Monolead · Telegram</h2>
+        <div class="incoming-head">
+          <h2 id="z2">Monolead · Telegram</h2>
+          <ul class="sync-pairs" aria-label="Стан джерела: назва і час останнього оновлення">
+            <li class="sync-pair" title="бот у робочому чаті, privacy mode вимкнено, останнє повідомлення о 09:40"><span class="sp-name">Telegram</span><span class="sp-time">09:40</span><span class="visually-hidden"> — бот у робочому чаті, privacy mode вимкнено, останнє повідомлення о 09:40</span></li>
+          </ul>
+        </div>
         <ul class="list">
           <li>Бот у робочому чаті: <b>так</b></li>
           <li>Privacy mode: <b>вимкнено</b> — бот бачить усі повідомлення</li>
-          <li>Останнє повідомлення: сьогодні о 09:40</li>
         </ul>
         <form class="form gap-top">
           <div class="field">

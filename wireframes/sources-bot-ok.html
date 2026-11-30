@@ -11,8 +11,8 @@
   <meta name="flow-node" content="SOURCES_OK">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Групи і джерела · бот працює — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261130k">
-  <script src="_frame.js?v=20261130k" defer></script>
+  <link rel="stylesheet" href="_frame.css?v=20261130l">
+  <script src="_frame.js?v=20261130l" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -33,7 +33,7 @@
       <li><a class="nav-add" href="capture-loading.html" title="Додати задачу — голосом або полем"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="nav-text">Додати</span></a></li>
       <li><a href="board.html" title="Дошка" data-key="board"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg><span class="nav-text">Дошка</span></a></li>
       <li><a href="inbox.html" title="Можливі задачі" data-key="inbox"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg><span class="nav-text">Можливі задачі</span><span class="count">3</span></a></li>
-      <li><a href="day.html" title="День" data-key="day"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg><span class="nav-text">День</span></a></li>
+      <li><a href="day.html" title="Підсумок дня" data-key="day"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg><span class="nav-text">Підсумок дня</span></a></li>
       <li><a href="rewards.html" title="Мотивація" data-key="rewards"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 21h6M10 17h4"/></svg><span class="nav-text">Мотивація</span><span class="count">240 XP</span></a></li>
     </ul>
     <ul class="nav-bottom" aria-label="Налаштування">
@@ -62,7 +62,7 @@
         <p class="zone-label">Зона 1 · Trello — <b>головна дія: підключити або зберегти</b></p>
         <div class="incoming-head">
           <h2 id="z1">Genesis · Trello</h2>
-          <ul class="sync-pairs" aria-label="Стан джерела: назва і час останнього оновлення">
+          <ul class="sync-pairs" aria-label="Стан джерел: назва і час останнього оновлення">
             <li class="sync-pair" title="підключено, синхронізовано о 09:12"><span class="sp-name">Trello</span><span class="sp-time">09:12</span><span class="visually-hidden"> — підключено, синхронізовано о 09:12</span></li>
           </ul>
         </div>
@@ -77,10 +77,10 @@
             <table>
               <thead><tr><th scope="col">Колонка в Trello</th><th scope="col">Статус у CRM</th></tr></thead>
               <tbody>
-                <tr><td>To Do · 5 карток</td><td><select aria-label="Статус для To Do"><option selected>Tasks</option><option>In Progress</option><option>In Review</option><option>Approved</option></select></td></tr>
-                <tr><td>Doing · 1 картка</td><td><select aria-label="Статус для Doing"><option>Tasks</option><option selected>In Progress</option><option>In Review</option><option>Approved</option></select></td></tr>
-                <tr><td>Review · 1 картка</td><td><select aria-label="Статус для Review"><option>Tasks</option><option>In Progress</option><option selected>In Review</option><option>Approved</option></select></td></tr>
-                <tr><td>Done · 5 карток</td><td><select aria-label="Статус для Done"><option>Tasks</option><option>In Progress</option><option>In Review</option><option selected>Approved</option></select></td></tr>
+                <tr><td>To Do · 5 карток</td><td><select aria-label="Статус для To Do"><option selected>Задачі</option><option>В роботі</option><option>На ревʼю</option><option>Апрув</option></select></td></tr>
+                <tr><td>Doing · 1 картка</td><td><select aria-label="Статус для Doing"><option>Задачі</option><option selected>В роботі</option><option>На ревʼю</option><option>Апрув</option></select></td></tr>
+                <tr><td>Review · 1 картка</td><td><select aria-label="Статус для Review"><option>Задачі</option><option>В роботі</option><option selected>На ревʼю</option><option>Апрув</option></select></td></tr>
+                <tr><td>Done · 5 карток</td><td><select aria-label="Статус для Done"><option>Задачі</option><option>В роботі</option><option>На ревʼю</option><option selected>Апрув</option></select></td></tr>
               </tbody>
             </table>
             <p class="hint">Звір з колонками на своїй дошці Trello: кількість карток — як там зараз.</p>
@@ -93,7 +93,7 @@
         <p class="zone-label">Зона 2 · Telegram — <b>головна дія: перевірити бота</b></p>
         <div class="incoming-head">
           <h2 id="z2">Monolead · Telegram</h2>
-          <ul class="sync-pairs" aria-label="Стан джерела: назва і час останнього оновлення">
+          <ul class="sync-pairs" aria-label="Стан джерел: назва і час останнього оновлення">
             <li class="sync-pair" title="бот у робочому чаті, privacy mode вимкнено, останнє повідомлення о 09:40"><span class="sp-name">Telegram</span><span class="sp-time">09:40</span><span class="visually-hidden"> — бот у робочому чаті, privacy mode вимкнено, останнє повідомлення о 09:40</span></li>
           </ul>
         </div>

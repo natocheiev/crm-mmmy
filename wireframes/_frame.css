@@ -445,7 +445,7 @@ html.nav-wide a[aria-current="page"] .count { color: #555; }
 .toy-trio { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 22px; }
 .toy-trio .toy-note { grid-column: 1 / -1; }
 .toy-trio b { display: block; font-size: 15px; font-weight: 500; }
-.toy-trio span { font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--wf-muted); }
+.toy-trio span { font-size: 11px; color: var(--wf-muted); }
 .toy-svg { display: block; max-width: 100%; user-select: none; overflow: visible; }
 .toy-svg text { font-family: inherit; }
 .toy-ax { font-size: 10px; fill: #8a8a8a; }
@@ -462,3 +462,6 @@ html.nav-wide a[aria-current="page"] .count { color: #555; }
 .state-more-label + .state-more::before { content: "З flows:"; align-self: center; margin-right: 4px; }
 .state-more a { font-size: 12px; padding: 3px 8px; }
 .zone-state { border: 1.5px solid var(--wf-text); }
+
+/* Припущення: значок «?» замість «[?]» у тексті продукту — службова позначка вайрфрейму, не текст (дефект 52) */
+.wf-tbd { margin-left: 2px; padding: 0 4px; border: 1px dashed var(--wf-muted); border-radius: 6px; font-size: 10px; color: var(--wf-muted); vertical-align: super; line-height: 1; }

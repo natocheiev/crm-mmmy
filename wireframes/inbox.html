@@ -12,15 +12,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Можливі задачі — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261130k">
-  <script src="_frame.js?v=20261130k" defer></script>
+  <link rel="stylesheet" href="_frame.css?v=20261130l">
+  <script src="_frame.js?v=20261130l" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Можливі задачі»"><p>Стани екрана «Можливі задачі»:</p><ul><li><a href="inbox.html" aria-current="page">Базова</a></li><li><a href="inbox-empty.html">Порожній</a></li><li><a href="inbox-error.html">Помилка</a></li><li><a href="inbox-loading.html">Завантаження</a></li><li><a href="inbox-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="inbox-duplicate.html">Вже є на дошці</a></li><li><a href="inbox-rejected.html">Відхилено</a></li><li><a href="inbox-title.html">Введи назву</a></li><li><a href="inbox-convert.html">Перетворення на місці</a></li><li><a href="inbox-convert-error.html">Немає зʼєднання</a></li></ul></nav>
+<nav class="state-nav" aria-label="Стани екрана «Можливі задачі»"><p>Стани екрана «Можливі задачі»:</p><ul><li><a href="inbox.html" aria-current="page">Базова</a></li><li><a href="inbox-empty.html">Порожній</a></li><li><a href="inbox-error.html">Помилка</a></li><li><a href="inbox-loading.html">Завантаження</a></li><li><a href="inbox-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="inbox-duplicate.html">Вже є на дошці</a></li><li><a href="inbox-rejected.html">Відхилено</a></li><li><a href="inbox-title.html">Введи назву</a></li><li><a href="inbox-convert.html">Перетворити на місці</a></li><li><a href="inbox-convert-error.html">Немає зʼєднання</a></li></ul></nav>
 <div class="device">
 
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
@@ -33,7 +33,7 @@
       <li><a class="nav-add" href="capture-loading.html" title="Додати задачу — голосом або полем"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="nav-text">Додати</span></a></li>
       <li><a href="board.html" title="Дошка" data-key="board"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg><span class="nav-text">Дошка</span></a></li>
       <li><a href="inbox.html" title="Можливі задачі" data-key="inbox" aria-current="page"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg><span class="nav-text">Можливі задачі</span><span class="count">3</span></a></li>
-      <li><a href="day.html" title="День" data-key="day"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg><span class="nav-text">День</span></a></li>
+      <li><a href="day.html" title="Підсумок дня" data-key="day"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg><span class="nav-text">Підсумок дня</span></a></li>
       <li><a href="rewards.html" title="Мотивація" data-key="rewards"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 21h6M10 17h4"/></svg><span class="nav-text">Мотивація</span><span class="count">240 XP</span></a></li>
     </ul>
     <ul class="nav-bottom" aria-label="Налаштування">
@@ -57,8 +57,8 @@
 
       <section class="zone" aria-labelledby="z2">
         <p class="zone-label">Зона 2 · Повідомлення з Telegram без відмітки — <b>головна дія: перетворити повідомлення на задачу</b></p>
-        <h2 id="z2">3 повідомлення чекають розбору</h2>
-        <p class="muted">Вибери повідомлення зліва — праворуч воно повністю і видно, якою задачею стане. «Це задача» додає його на дошку на місці.</p>
+        <h2 id="z2">3 повідомлення ще не розібрані</h2>
+        <p class="muted">Вибери повідомлення зліва — праворуч воно повністю і видно, якою задачею стане. «Перетворити на задачу» додає його на дошку на місці.</p>
                 <div class="split split-list gap-top">
         <ol class="msg-list" aria-label="Повідомлення без відмітки">
           <li><a class="msg on" href="#m1" aria-current="true"><span class="muted">Проджект-менеджер · 07:40</span><span>«Можеш глянути макет картки товару до вечора?»</span></a></li>
@@ -74,7 +74,7 @@
             <li>Група: <b>Monolead</b></li>
             <li>XP: <b>20 · 40 · 60</b> — CRM пропонує за схожими задачами і часом, вибрано 60 (~3 год)</li>
           </ul>
-          <div class="toggle" role="group" aria-label="Рішення щодо повідомлення"><a class="btn" href="inbox.html">Відхилити</a><a class="btn primary" href="inbox-success.html">Це задача</a></div>
+          <div class="toggle" role="group" aria-label="Рішення щодо повідомлення"><a class="btn" href="inbox.html">Відхилити</a><a class="btn primary" href="inbox-success.html">Перетворити на задачу</a></div>
           <p><a href="https://t.me/" target="_blank" rel="noopener" title="Зовнішнє посилання: відкриває сервіс, не сторінку вайрфрейму">Відкрити в Telegram</a></p>
         </article>
         </div>

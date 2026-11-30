@@ -39,8 +39,8 @@ window.NAV_TREE = [
               { title: "Помилка", href: "wireframes/board-error.html" },
               { title: "Завантаження", href: "wireframes/board-loading.html" },
               { title: "Успіх", href: "wireframes/board-success.html" },
-              { title: "Немає сесії", href: "wireframes/board-login.html" },
-              { title: "Хибний email", href: "wireframes/board-login-error.html" },
+              { title: "Вхід", href: "wireframes/board-login.html" },
+              { title: "Хибна адреса пошти", href: "wireframes/board-login-error.html" },
               { title: "Лист надіслано", href: "wireframes/board-login-sent.html" },
               { title: "Посилання прострочене", href: "wireframes/board-link-error.html" },
               { title: "Джерело відключено", href: "wireframes/board-source-off.html" },
@@ -91,7 +91,7 @@ window.NAV_TREE = [
         ],
       },
       {
-        title: "Вхідні",
+        title: "Можливі задачі",
         children: [
           {
             title: "Можливі задачі",
@@ -104,14 +104,14 @@ window.NAV_TREE = [
               { title: "Вже є на дошці", href: "wireframes/inbox-duplicate.html" },
               { title: "Відхилено", href: "wireframes/inbox-rejected.html" },
               { title: "Введи назву", href: "wireframes/inbox-title.html" },
-              { title: "Перетворення на місці", href: "wireframes/inbox-convert.html" },
+              { title: "Перетворити на місці", href: "wireframes/inbox-convert.html" },
               { title: "Немає зʼєднання", href: "wireframes/inbox-convert-error.html" },
             ],
           },
         ],
       },
       {
-        title: "День",
+        title: "Підсумок дня",
         children: [
           {
             title: "Підсумок дня",
@@ -122,7 +122,7 @@ window.NAV_TREE = [
               { title: "Завантаження", href: "wireframes/day-loading.html" },
               { title: "Успіх", href: "wireframes/day-success.html" },
               { title: "Розбір незакритого", href: "wireframes/day-wrap.html" },
-              { title: "Перенесення не збережено", href: "wireframes/day-wrap-error.html" },
+              { title: "План на завтра не збережено", href: "wireframes/day-wrap-error.html" },
             ],
           },
         ],
@@ -131,7 +131,7 @@ window.NAV_TREE = [
         title: "Мотивація",
         children: [
           {
-            title: "Нагороди і цілі",
+            title: "Нагороди",
             href: "wireframes/rewards.html",
             children: [
               { title: "Порожній", href: "wireframes/rewards-empty.html" },

@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
-  Вайрфрейм: Нагороди і цілі (rewards.html). Група «Мотивація». Стан: завантаження.
+  Вайрфрейм: Нагороди (rewards.html). Група «Мотивація». Стан: завантаження.
   Job (JTBD.md): J11 — «Коли я досягаю цілі, я хочу винагородити себе, щоб знати, скільки роботи зробив і що це добре зроблено» (винагородити себе за досягнуту ціль). Персона: primary — автор (personas.md).
-  Вузли flows.md: REWARDS_LOADING — «Нагороди і цілі: loading — рахую баланс XP» (з BOARD_XP → «Відкрив «Мотивацію»?» → так).
+  Вузли flows.md: REWARDS_LOADING — «Нагороди: loading — рахую баланс XP» (з BOARD_XP → «Відкрив «Мотивацію»?» → так).
   Текст стану — sitemap.md, «Екрани», колонка «Стани». Зразок розмітки — board.html.
   Сірі заглушки на місці вмісту зон 2–4. Далі розвилка «Є нагороди?»: так → rewards.html; ні → rewards-empty.html.
 -->
@@ -10,17 +10,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Нагороди і цілі · завантаження — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261130k">
-  <script src="_frame.js?v=20261130k" defer></script>
+  <title>Нагороди · завантаження — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261130l">
+  <script src="_frame.js?v=20261130l" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Нагороди і цілі»"><p>Стани екрана «Нагороди і цілі»:</p><ul><li><a href="rewards.html">Базова</a></li><li><a href="rewards-empty.html">Порожній</a></li><li><a href="rewards-error.html">Помилка</a></li><li><a href="rewards-loading.html" aria-current="page">Завантаження</a></li><li><a href="rewards-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="rewards-progress.html">Прогрес</a></li><li><a href="rewards-edit.html">Змінити ціну</a></li><li><a href="rewards-claim-error.html">XP не списано</a></li><li><a href="rewards-catalog.html">Додати з каталогу</a></li></ul></nav>
-<nav class="flow-next" aria-label="Далі за flow"><p>Далі за flow (flows.md, J11):</p><p>є нагороди → <a href="rewards.html">Нагороди і цілі</a> · нагород немає → <a href="rewards-empty.html">порожній стан</a></p></nav>
+<nav class="state-nav" aria-label="Стани екрана «Нагороди»"><p>Стани екрана «Нагороди»:</p><ul><li><a href="rewards.html">Базова</a></li><li><a href="rewards-empty.html">Порожній</a></li><li><a href="rewards-error.html">Помилка</a></li><li><a href="rewards-loading.html" aria-current="page">Завантаження</a></li><li><a href="rewards-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="rewards-progress.html">Прогрес</a></li><li><a href="rewards-edit.html">Змінити ціну</a></li><li><a href="rewards-claim-error.html">XP не списано</a></li><li><a href="rewards-catalog.html">Додати з каталогу</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Далі за flow (flows.md, J11):</p><p>є нагороди → <a href="rewards.html">Нагороди</a> · нагород немає → <a href="rewards-empty.html">порожній стан</a></p></nav>
 <div class="device">
 
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
@@ -33,7 +33,7 @@
       <li><a class="nav-add" href="capture-loading.html" title="Додати задачу — голосом або полем"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="nav-text">Додати</span></a></li>
       <li><a href="board.html" title="Дошка" data-key="board"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg><span class="nav-text">Дошка</span></a></li>
       <li><a href="inbox.html" title="Можливі задачі" data-key="inbox"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg><span class="nav-text">Можливі задачі</span><span class="count">3</span></a></li>
-      <li><a href="day.html" title="День" data-key="day"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg><span class="nav-text">День</span></a></li>
+      <li><a href="day.html" title="Підсумок дня" data-key="day"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg><span class="nav-text">Підсумок дня</span></a></li>
       <li><a href="rewards.html" title="Мотивація" data-key="rewards" aria-current="page"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 21h6M10 17h4"/></svg><span class="nav-text">Мотивація</span><span class="count">…</span></a></li>
     </ul>
     <ul class="nav-bottom" aria-label="Налаштування">
@@ -44,12 +44,12 @@
 
   <div class="app-body">
     <header class="app-header app-header-filters">
-      <h1 class="visually-hidden">Нагороди і цілі</h1>
+      <h1 class="visually-hidden">Нагороди</h1>
       <!-- Вкладки «Мотивації» у шапці замість видимої назви — як фільтри (рішення автора 2026-11-19); раніше — зона 1 -->
       <nav aria-label="Вкладки «Мотивації»">
         <ul class="row mot-tabs">
-          <li><a class="btn" href="rewards-loading.html" aria-current="page">Нагороди і цілі</a></li>
-          <li><a class="btn" href="trophies-loading.html">Ачівки і Стіна пошани</a></li>
+          <li><a class="btn" href="rewards-loading.html" aria-current="page">Нагороди</a></li>
+          <li><a class="btn" href="trophies-loading.html">Ачівки</a></li>
           <li><a class="btn" href="praise-loading.html">Похвали</a></li>
         </ul>
       </nav>

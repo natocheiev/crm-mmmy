@@ -11,8 +11,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Дошка · порожній — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261119n">
-  <script src="_frame.js?v=20261119n" defer></script>
+  <link rel="stylesheet" href="_frame.css?v=20261130b">
+  <script src="_frame.js?v=20261130b" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -92,13 +92,15 @@
       <!-- Зона 2. Можливі задачі і стан джерел (sitemap.md: лічильник зверху дошки; Джерело — час синхронізації [?]) -->
       <section class="zone zone-incoming" aria-labelledby="z2">
       <p class="zone-label">Зона 2 · Вхідне з Telegram і стан джерел — <b>головна дія: розібрати можливі задачі</b></p>
-      <h2 id="z2">Підключи джерела — і задачі зберуться самі</h2>
+      <div class="incoming-head">
+        <h2 id="z2">Підключи джерела — і задачі зберуться самі</h2>
+        <ul class="sync-pairs" aria-label="Стан джерел: назва і час останнього оновлення">
+          <li class="sync-pair is-off" title="Trello не підключено"><span class="sp-name">Trello</span><span class="sp-time">—</span><span class="visually-hidden"> — Trello не підключено</span></li>
+          <li class="sync-pair is-off" title="бота ще не додано в робочий чат"><span class="sp-name">Telegram</span><span class="sp-time">—</span><span class="visually-hidden"> — бота ще не додано в робочий чат</span></li>
+        </ul>
+      </div>
       <p class="muted">Задачі з дошки Trello Genesis і з робочого чату Telegram з'являться тут без ручного перенесення.</p>
       <p class="row gap-top"><a class="btn primary" href="sources-empty.html">Підключити Trello і Telegram</a></p>
-      <ul class="list sync-list">
-      <li><span class="tag">Trello</span> Не підключено</li>
-      <li><span class="tag">Telegram</span> Бота ще не додано в робочий чат</li>
-      </ul>
       </section>
 
       <!-- Зона 4. Kanban без рамки, підписів і підказок — лише колонки статусів і задачі (рішення автора 2026-11-19) -->

@@ -14,8 +14,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Дошка · успіх — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261119n">
-  <script src="_frame.js?v=20261119n" defer></script>
+  <link rel="stylesheet" href="_frame.css?v=20261130b">
+  <script src="_frame.js?v=20261130b" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -109,13 +109,15 @@
       <!-- Зона 2. Можливі задачі і стан джерел (sitemap.md: лічильник зверху дошки; Джерело — час синхронізації [?]) -->
       <section class="zone zone-incoming" aria-labelledby="z2">
       <p class="zone-label">Зона 2 · Вхідне з Telegram і стан джерел — <b>головна дія: розібрати можливі задачі</b></p>
-      <h2 id="z2" class="stat"><span class="stat-num">3</span><span class="stat-label">можливі задачі з Telegram чекають розбору</span></h2>
+      <div class="incoming-head">
+        <h2 id="z2" class="stat"><span class="stat-num">3</span><span class="stat-label">можливі задачі з Telegram чекають розбору</span></h2>
+        <ul class="sync-pairs" aria-label="Стан джерел: назва і час останнього оновлення">
+          <li class="sync-pair" title="дошку Genesis синхронізовано о 09:12"><span class="sp-name">Trello</span><span class="sp-time">09:12</span><span class="visually-hidden"> — дошку Genesis синхронізовано о 09:12</span></li>
+          <li class="sync-pair" title="бот бачить усі повідомлення робочого чату, останнє о 09:40"><span class="sp-name">Telegram</span><span class="sp-time">09:40</span><span class="visually-hidden"> — бот бачить усі повідомлення робочого чату, останнє о 09:40</span></li>
+        </ul>
+      </div>
       <p class="muted">Повідомлення з робочого чату без відмітки. Найстаріше — «Можеш глянути макет картки товару до вечора?», 2 год тому.</p>
       <p class="row gap-top"><a class="btn" href="inbox-loading.html">Розібрати 3</a></p>
-      <ul class="list sync-list">
-      <li><span class="tag">Trello</span> Дошка Genesis — синхронізовано о 09:12</li>
-      <li><span class="tag">Telegram</span> Бот у робочому чаті бачить усі повідомлення — останнє о 09:40</li>
-      </ul>
       </section>
 
       <!-- Зона 4. Kanban без рамки, підписів і підказок — лише колонки статусів і задачі (рішення автора 2026-11-19) -->

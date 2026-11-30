@@ -10,8 +10,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Дошка · завантаження — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261119n">
-  <script src="_frame.js?v=20261119n" defer></script>
+  <link rel="stylesheet" href="_frame.css?v=20261130b">
+  <script src="_frame.js?v=20261130b" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -84,14 +84,16 @@
       <!-- Зона 2. Можливі задачі і стан джерел (sitemap.md: лічильник зверху дошки; Джерело — час синхронізації [?]) -->
       <section class="zone zone-incoming" aria-labelledby="z2">
       <p class="zone-label">Зона 2 · Вхідне з Telegram і стан джерел — <b>чекаю на дані — дія «розібрати можливі задачі» зʼявиться після завантаження</b></p>
-      <h2 id="z2">Синхронізація з Trello і Telegram…</h2>
+      <div class="incoming-head">
+        <h2 id="z2">Синхронізація з Trello і Telegram…</h2>
+        <ul class="sync-pairs" aria-label="Стан джерел: назва і час останнього оновлення">
+          <li class="sync-pair is-wait" title="отримую картки з дошки Genesis"><span class="sp-name">Trello</span><span class="sp-time">…</span><span class="visually-hidden"> — отримую картки з дошки Genesis</span></li>
+          <li class="sync-pair is-wait" title="перевіряю бота в робочому чаті"><span class="sp-name">Telegram</span><span class="sp-time">…</span><span class="visually-hidden"> — перевіряю бота в робочому чаті</span></li>
+        </ul>
+      </div>
       <p class="placeholder ph-line" aria-hidden="true"></p>
       <p class="placeholder ph-line short" aria-hidden="true"></p>
       <p class="placeholder ph-button gap-top" aria-hidden="true"></p>
-      <ul class="list sync-list">
-      <li><span class="tag">Trello</span> Отримую картки з дошки Genesis…</li>
-      <li><span class="tag">Telegram</span> Перевіряю бота в робочому чаті…</li>
-      </ul>
       </section>
 
       <!-- Зона 4. Kanban без рамки, підписів і підказок — лише колонки статусів і задачі (рішення автора 2026-11-19) -->

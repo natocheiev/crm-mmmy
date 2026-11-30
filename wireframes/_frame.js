@@ -60,7 +60,7 @@
       { n: "Monolead", share: 25, v: [10, 10, 0, 0, 30, 0, 10, 0, 25, 10, 5, 15] },
       { n: "Особисте", share: 1, v: [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }
     ],
-    status: { s: ["Tasks", "In Progress", "In Review", "Approved"], g: [60, 100, 120, 30], m: [60, 10, 20, 15], o: [5, 0, 0, 0] }
+    status: { s: ["Задачі", "В роботі", "На ревʼю", "Апрув"], g: [60, 100, 120, 30], m: [60, 10, 20, 15], o: [5, 0, 0, 0] }
   };
   function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
   function smooth(p) {

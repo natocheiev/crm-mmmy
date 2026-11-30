@@ -22,7 +22,7 @@
 | `дія: …` | та сама дія — різні назви кнопок | 67 |
 | `тон: оклик` | AI-кліше, бадьорий тон, зайві оклики, емодзі | 2 |
 | `система` | канцелярит і мова системи: статуси й підписи, як їх пише бекенд, внутрішні ключі | 19 |
-| `заглушка` | текст-заглушка: позначки `[?]`, `N`, сірі блоки-плейсхолдери, «колір 1» | 81 |
+| `заглушка` | текст-заглушка: позначки `[?]`, `N`, сірі блоки-плейсхолдери, «колір 1» | 74 |
 
 **Групи «назва»** (той самий предмет):
 
@@ -86,16 +86,16 @@
 | `board.dashboard.title_xp_za_misiatsiamy` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | XP за місяцями | заголовок | наш |  |
 | `board.dashboard.title_trendy_hrup` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | Тренди груп | заголовок | наш |  |
 | `board.dashboard.title_xp_za_statusamy` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | XP за статусами | заголовок | наш |  |
-| `board.dashboard.label_den_hod_khv` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | {день} — {год:хв} · пунктир — середнє | підпис поля | наш | заглушка |
-| `board.dashboard.label_hrupa_n_zadach` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | {група} — {N} задач, {N} XP | підпис поля | наш | заглушка |
-| `board.dashboard.label_marker_koly_n` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | маркер: {коли} — {N} XP | підпис поля | наш | заглушка |
+| `board.dashboard.label_den_hod_khv` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | {день} — {год:хв} · пунктир — середнє | підпис поля | наш |  |
+| `board.dashboard.label_hrupa_n_zadach` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | {група} — {N} задач, {N} XP | підпис поля | наш |  |
+| `board.dashboard.label_marker_koly_n` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | маркер: {коли} — {N} XP | підпис поля | наш |  |
 | `board.dashboard.label_u_serednomu` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | у середньому | підпис поля | наш |  |
 | `board.dashboard.label_minimum` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | мінімум | підпис поля | наш |  |
 | `board.dashboard.label_maksymum` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | максимум | підпис поля | наш |  |
-| `board.dashboard.label_misiats_n_zadach` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | {місяць} · {N} задач закрито · місяць триває (пунктир) · лінія — кількість задач | підпис поля | наш | заглушка |
-| `board.dashboard.label_hrupa_chastka_xp` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | {група} — частка XP за 12 днів | підпис поля | наш | заглушка |
-| `board.dashboard.label_n_xp_za` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | {N}% XP за 12 днів | підпис поля | наш | заглушка |
-| `board.dashboard.label_status_genesis_n` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | {статус} · Genesis {N} (суцільне) · Monolead {N} (штрих) | підпис поля | змішаний — наш підпис + дані: назва групи — задає користувач | заглушка |
+| `board.dashboard.label_misiats_n_zadach` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | {місяць} · {N} задач закрито · місяць триває (пунктир) · лінія — кількість задач | підпис поля | наш |  |
+| `board.dashboard.label_hrupa_chastka_xp` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | {група} — частка XP за 12 днів | підпис поля | наш |  |
+| `board.dashboard.label_n_xp_za` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | {N}% XP за 12 днів | підпис поля | наш |  |
+| `board.dashboard.label_status_genesis_n` | Дошка · усі стани (текст з wireframes/_frame.js) | dashboard | {статус} · Genesis {N} (суцільне) · Monolead {N} (штрих) | підпис поля | змішаний — наш підпис + дані: назва групи — задає користувач |  |
 | `board.header.title_doshka` | Дошка · board-achievement, board-approved, board-bot-warn, board-counter, board-drag, порожній, помилка, board-link-error, завантаження, board-login-error, board-login-sent, board-login, board-mood-error, board-mood-skip, board-mood, board-new-task, board-nudge, board-pending, board-review, board-source-off, успіх, board-sync-pending, board-timer, board-waiting, board-xp-pending, board-xp, базова | header | Дошка *(прихований заголовок)* | заголовок | наш |  |
 | `board.header.btn_usi_0` | Дошка · порожній | header | Усі · 0 | кнопка | наш |  |
 | `board.header.btn_genesis_0` | Дошка · порожній | header | Genesis · 0 | кнопка | змішаний — наш підпис + дані: назва групи — задає користувач |  |

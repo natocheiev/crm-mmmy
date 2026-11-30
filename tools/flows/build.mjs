@@ -93,6 +93,13 @@ function mapNode(label, kind) {
                : { page: "wireframes/" + f, status: "variant", screen: screen.name, state: STATE_UA[state], note: "сторінка стану показує інший варіант; цей — у коментарі сторінки" };
 }
 
+// Сторінки окремих станів flow: <meta name="flow-node" content="ID ..."> у вайрфреймі (рішення автора 2026-11-30).
+const FLOW_PAGES = {};
+for (const f of fs.readdirSync(WF).filter((x) => x.endsWith(".html"))) {
+  const m = fs.readFileSync(path.join(WF, f), "utf8").match(/<meta name="flow-node" content="([^"]+)">/);
+  if (m) for (const id of m[1].split(/\s+/)) FLOW_PAGES[id] = f;
+}
+
 // ---------- flows.md ----------
 const md = read("flows.md");
 const CW = 7.0, LH = 18;
@@ -150,6 +157,9 @@ async function layoutFlow(part) {
     else if (n.kind === "q") { n.w = 232; n.h = Math.max(104, wrapLines(n.label, 128) * LH * 2 + 40); }
     else { n.w = 236; n.h = wrapLines(n.label, 236 - 28) * LH + 26; }
     n.map = mapNode(n.label, n.kind);
+    const own = FLOW_PAGES[n.id];
+    if (own && n.map && (n.map.status === "part" || n.map.status === "variant") && own.startsWith(byName[n.map.screen].base + "-"))
+      n.map = { ...n.map, page: "wireframes/" + own, status: "done", note: "окрема сторінка цього стану" };
     if (n.map && n.kind !== "q") n.h += 0; // місце під мітку — над вузлом
   }
   const elk = new ELK();

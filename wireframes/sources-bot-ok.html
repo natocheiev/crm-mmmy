@@ -1,0 +1,132 @@
+<!doctype html>
+<!--
+  Вайрфрейм: Групи і джерела (sources.html). Стан з flows.md: SOURCES_OK — «Групи і джерела: бот працює — пропущене за період перешли боту вручну».
+  Окрема сторінка цього стану (рішення автора 2026-11-30: кожен крок flow — своя сторінка; _conventions.md §7).
+  Зроблено з sources.html: структура, шапка, навігація і зони ті самі; зверху — зона стану.
+  Переходи — за flows.md (рядок «Далі за flow» над рамкою).
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="flow-node" content="SOURCES_OK">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Групи і джерела · бот працює — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261130j">
+  <script src="_frame.js?v=20261130j" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Групи і джерела»"><p>Стани екрана «Групи і джерела»:</p><ul><li><a href="sources.html">Базова</a></li><li><a href="sources-empty.html">Порожній</a></li><li><a href="sources-error.html">Помилка</a></li><li><a href="sources-loading.html">Завантаження</a></li><li><a href="sources-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="sources-bot-error.html">Бот: інструкція</a></li><li><a href="sources-bot-ok.html" aria-current="page">Бот працює</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Далі за flows.md:</p><p><a href="board.html">Дошка</a></p></nav>
+<div class="device">
+
+  <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
+  <nav class="app-nav" aria-label="Глобальна навігація">
+    <div class="nav-top">
+      <a class="nav-logo" href="board.html" title="CRM-MMMY — на дошку"><span class="logo-mark" aria-hidden="true">CM</span><span class="nav-text">CRM-MMMY</span></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="app-nav-items" title="Розгорнути навігацію"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M14 10l2 2-2 2"/></svg><span class="nav-text">Згорнути</span></button>
+    </div>
+    <ul class="nav-items" id="app-nav-items">
+      <li><a class="nav-add" href="capture-loading.html" title="Додати задачу — голосом або полем"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="nav-text">Додати</span></a></li>
+      <li><a href="board.html" title="Дошка" data-key="board"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg><span class="nav-text">Дошка</span></a></li>
+      <li><a href="inbox.html" title="Можливі задачі" data-key="inbox"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg><span class="nav-text">Можливі задачі</span><span class="count">3</span></a></li>
+      <li><a href="day.html" title="День" data-key="day"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg><span class="nav-text">День</span></a></li>
+      <li><a href="rewards.html" title="Мотивація" data-key="rewards"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 21h6M10 17h4"/></svg><span class="nav-text">Мотивація</span><span class="count">240 XP</span></a></li>
+    </ul>
+    <ul class="nav-bottom" aria-label="Налаштування">
+      <li><a href="sources.html" title="Групи і джерела" data-key="sources" aria-current="page"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="nav-text">Групи і джерела</span></a></li>
+      <li><a href="theme.html" title="Кольори і теми" data-key="theme"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="nav-text">Кольори і теми</span></a></li>
+    </ul>
+  </nav>
+
+  <div class="app-body">
+    <header class="app-header">
+      <h1>Групи і джерела</h1>
+      <p class="today">Вівторок, 17 листопада</p>
+    </header>
+
+    <main class="app-main">
+
+      <section class="zone zone-state" aria-labelledby="zs">
+        <p class="zone-label">Стан · Групи і джерела: бот працює — пропущене за період перешли боту вручну — <b>головна дія: переслати пропущене</b></p>
+        <h2 id="zs">Бот працює</h2>
+        <p class="muted">Повідомлення, які прийшли, поки бот не бачив чат, сам не підтягну. Перешли їх боту в особисті — стануть задачами.</p>
+        <p class="row gap-top"><a class="btn primary" href="board.html">На дошку</a></p>
+      </section>
+
+      <div class="split split-2">
+      <section class="zone" aria-labelledby="z1">
+        <p class="zone-label">Зона 1 · Trello — <b>головна дія: підключити або зберегти</b></p>
+        <div class="incoming-head">
+          <h2 id="z1">Genesis · Trello</h2>
+          <ul class="sync-pairs" aria-label="Стан джерела: назва і час останнього оновлення">
+            <li class="sync-pair" title="підключено, синхронізовано о 09:12"><span class="sp-name">Trello</span><span class="sp-time">09:12</span><span class="visually-hidden"> — підключено, синхронізовано о 09:12</span></li>
+          </ul>
+        </div>
+        <form class="form gap-top">
+          <div class="field">
+            <label for="tr-token">Ключ доступу Trello</label>
+            <input id="tr-token" name="token" type="password" value="••••••••••••3f9a" autocomplete="off">
+            <p class="hint">Створи ключ і токен у налаштуваннях Trello для розробників і встав сюди. Ключ зберігається зашифрованим.</p>
+          </div>
+          <fieldset class="field">
+            <legend>Колонки дошки «Genesis — дизайн» і статуси CRM</legend>
+            <table>
+              <thead><tr><th scope="col">Колонка в Trello</th><th scope="col">Статус у CRM</th></tr></thead>
+              <tbody>
+                <tr><td>To Do · 5 карток</td><td><select aria-label="Статус для To Do"><option selected>Tasks</option><option>In Progress</option><option>In Review</option><option>Approved</option></select></td></tr>
+                <tr><td>Doing · 1 картка</td><td><select aria-label="Статус для Doing"><option>Tasks</option><option selected>In Progress</option><option>In Review</option><option>Approved</option></select></td></tr>
+                <tr><td>Review · 1 картка</td><td><select aria-label="Статус для Review"><option>Tasks</option><option>In Progress</option><option selected>In Review</option><option>Approved</option></select></td></tr>
+                <tr><td>Done · 5 карток</td><td><select aria-label="Статус для Done"><option>Tasks</option><option>In Progress</option><option>In Review</option><option selected>Approved</option></select></td></tr>
+              </tbody>
+            </table>
+            <p class="hint">Звір з колонками на своїй дошці Trello: кількість карток — як там зараз.</p>
+          </fieldset>
+
+          <p class="row"><a class="btn primary" href="sources-loading.html">Зберегти</a></p>
+        </form>
+      </section>
+      <section class="zone" aria-labelledby="z2">
+        <p class="zone-label">Зона 2 · Telegram — <b>головна дія: перевірити бота</b></p>
+        <div class="incoming-head">
+          <h2 id="z2">Monolead · Telegram</h2>
+          <ul class="sync-pairs" aria-label="Стан джерела: назва і час останнього оновлення">
+            <li class="sync-pair" title="бот у робочому чаті, privacy mode вимкнено, останнє повідомлення о 09:40"><span class="sp-name">Telegram</span><span class="sp-time">09:40</span><span class="visually-hidden"> — бот у робочому чаті, privacy mode вимкнено, останнє повідомлення о 09:40</span></li>
+          </ul>
+        </div>
+        <ul class="list">
+          <li>Бот у робочому чаті: <b>так</b></li>
+          <li>Privacy mode: <b>вимкнено</b> — бот бачить усі повідомлення</li>
+        </ul>
+        <form class="form gap-top">
+          <div class="field">
+            <label for="tg-user">Твій @username у робочому чаті</label>
+            <input id="tg-user" name="username" value="@designer_me">
+            <p class="hint">Повідомлення з відміткою цього імені і відповіді на твої повідомлення стають задачами одразу. Решта — у «Можливі задачі».</p>
+          </div>
+          <p class="row"><a class="btn primary" href="sources-loading.html">Перевірити бота</a></p>
+        </form>
+      </section>
+      </div>
+      <section class="zone" aria-labelledby="z3">
+        <p class="zone-label">Зона 3 · Групи — <b>головна дія: задати пріоритет групи</b></p>
+        <h2 id="z3">Групи</h2>
+        <table>
+          <thead><tr><th scope="col">Група</th><th scope="col">Тип</th><th scope="col">Джерело</th><th scope="col">Пріоритет</th><th scope="col">Колір та іконка</th></tr></thead>
+          <tbody>
+            <tr><td>Genesis</td><td>робота</td><td>Trello</td><td><select aria-label="Пріоритет: Genesis"><option selected>1</option><option>2</option><option>3</option></select></td><td><span class="placeholder ph-swatch">колір · іконка</span></td></tr>
+            <tr><td>Monolead</td><td>робота</td><td>Telegram</td><td><select aria-label="Пріоритет: Monolead"><option>1</option><option selected>2</option><option>3</option></select></td><td><span class="placeholder ph-swatch">колір · іконка</span></td></tr>
+            <tr><td>Особисте</td><td>особисте</td><td>у CRM</td><td><select aria-label="Пріоритет: Особисте"><option>1</option><option>2</option><option selected>3</option></select></td><td><span class="placeholder ph-swatch">колір · іконка</span></td></tr>
+          </tbody>
+        </table>
+        <p class="muted gap-top">Категорії «Особистого»: побут, навчання, спорт, ідеї, пошук роботи, лікар.</p>
+      </section>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

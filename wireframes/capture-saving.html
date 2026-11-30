@@ -1,0 +1,117 @@
+<!doctype html>
+<!--
+  Вайрфрейм: Швидке додавання (capture.html). Стан з flows.md: CAPTURE_SAVING — «Швидке додавання: loading — зберігаю».
+  Окрема сторінка цього стану (рішення автора 2026-11-30: кожен крок flow — своя сторінка; _conventions.md §7).
+  Зроблено з capture-loading.html: структура, шапка, навігація і зони ті самі; зверху — зона стану.
+  Переходи — за flows.md (рядок «Далі за flow» над рамкою).
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="flow-node" content="CAPTURE_SAVING">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Швидке додавання · зберігаю — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261130j">
+  <script src="_frame.js?v=20261130j" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Швидке додавання»"><p>Стани екрана «Швидке додавання»:</p><ul><li><a href="capture.html">Базова</a></li><li><a href="capture-error.html">Помилка</a></li><li><a href="capture-loading.html">Завантаження</a></li><li><a href="capture-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="capture-fallback.html">Поле для диктовки</a></li><li><a href="capture-heard-error.html">Не почув</a></li><li><a href="capture-parsed.html">Перевірка розпізнаного</a></li><li><a href="capture-edit.html">Правка</a></li><li><a href="capture-saving.html" aria-current="page">Зберігаю</a></li><li><a href="capture-offline.html">Збережено на пристрої</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Далі за flows.md:</p><p>Задачу збережено? так → <a href="capture-success.html">Швидке додавання: підтвердження і «Скасувати»</a> · Задачу збережено? ні → <a href="capture-offline.html">Швидке додавання: збережено на пристрої — відправлю, коли буде зʼєднання</a></p></nav>
+<div class="device">
+
+  <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
+  <nav class="app-nav" aria-label="Глобальна навігація">
+    <div class="nav-top">
+      <a class="nav-logo" href="board.html" title="CRM-MMMY — на дошку"><span class="logo-mark" aria-hidden="true">CM</span><span class="nav-text">CRM-MMMY</span></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="app-nav-items" title="Розгорнути навігацію"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M14 10l2 2-2 2"/></svg><span class="nav-text">Згорнути</span></button>
+    </div>
+    <ul class="nav-items" id="app-nav-items">
+      <li><a class="nav-add" href="capture-loading.html" title="Додати задачу — голосом або полем"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="nav-text">Додати</span></a></li>
+      <li><a href="board.html" title="Дошка" data-key="board"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg><span class="nav-text">Дошка</span></a></li>
+      <li><a href="inbox.html" title="Можливі задачі" data-key="inbox"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg><span class="nav-text">Можливі задачі</span><span class="count">3</span></a></li>
+      <li><a href="day.html" title="День" data-key="day"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg><span class="nav-text">День</span></a></li>
+      <li><a href="rewards.html" title="Мотивація" data-key="rewards"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 21h6M10 17h4"/></svg><span class="nav-text">Мотивація</span><span class="count">240 XP</span></a></li>
+    </ul>
+    <ul class="nav-bottom" aria-label="Налаштування">
+      <li><a href="sources.html" title="Групи і джерела" data-key="sources"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="nav-text">Групи і джерела</span></a></li>
+      <li><a href="theme.html" title="Кольори і теми" data-key="theme"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="nav-text">Кольори і теми</span></a></li>
+    </ul>
+  </nav>
+
+  <div class="app-body">
+    <header class="app-header">
+      <h1>Швидке додавання</h1>
+      <p class="today">Вівторок, 17 листопада</p>
+    </header>
+
+    <main class="app-main">
+
+      <section class="zone zone-state" aria-labelledby="zs">
+        <p class="zone-label">Стан · Швидке додавання: loading — зберігаю — <b>чекаю на збереження</b></p>
+        <h2 id="zs">Зберігаю…</h2>
+        <p class="muted">«Записатися до стоматолога» · Особисте · завтра</p>
+      </section>
+
+      <div class="split split-wide-right">
+      <section class="zone" aria-labelledby="z1">
+        <p class="zone-label">Зона 1 · Голос — <b>головна дія: договорити задачу і зупинити запис</b></p>
+        <h2 id="z1">Слухаю…</h2>
+        <p class="placeholder ph-wave" aria-hidden="true">хвиля голосу</p>
+        <p>Скажи задачу: що зробити, для якої групи і до коли.</p>
+        <p class="muted">Наприклад: «Завтра до обіду обкладинку для статті в блог, Genesis».</p>
+        <p class="row gap-top"><a class="btn" href="capture.html">Зупинити</a> <a class="btn" href="board.html">Скасувати</a></p>
+      </section>
+      <section class="zone" aria-labelledby="z2">
+        <p class="zone-label">Зона 2 · Поля задачі — <b>головна дія: ввести задачу вручну або перевірити те, що заповнилось з голосу</b></p>
+        <h2 id="z2">Задача</h2>
+        <p class="muted">Можна ввести вручну. Поки говориш, поля заповнюються з голосу — будь-що можна виправити.</p>
+        <form class="form" action="capture-success.html">
+          <div class="field">
+            <label for="t-name">Назва</label>
+            <input id="t-name" name="name" value="Обкладинка для статті…" placeholder="Що зробити?">
+            <p class="hint">Заповнюється з голосу — уже почуто «обкладинку для статті…»</p>
+          </div>
+          <div class="field">
+            <label for="t-group">Група</label>
+            <select id="t-group" name="group">
+              <option selected>Скажи або вибери групу</option>
+              <option>Genesis</option>
+              <option>Monolead</option>
+              <option>Особисте</option>
+            </select>
+            <p class="hint">Ще не почуто. Без групи поставлю «Особисте»</p>
+          </div>
+          <div class="field">
+            <label for="t-deadline">Дедлайн</label>
+            <input id="t-deadline" name="deadline" placeholder="Скажи «завтра», «до пʼятниці» — або введи">
+            <p class="hint">Необовʼязково</p>
+          </div>
+          <div class="field">
+            <label for="t-time">Приблизний час</label>
+            <input id="t-time" name="time" value="" placeholder="Наприклад, ~1 год">
+          </div>
+          <fieldset class="field">
+            <legend>XP за задачу</legend>
+            <div class="row" role="radiogroup" aria-label="Варіанти XP"><label class="xp-opt"><input type="radio" name="xp"> 10 XP</label><label class="xp-opt"><input type="radio" name="xp"> 20 XP</label><label class="xp-opt"><input type="radio" name="xp"> 30 XP</label><label class="xp-opt"><input type="radio" name="xp"> своє</label></div>
+            <p class="hint">Варіанти XP — за схожими задачами і часом; уточняться, коли договориш</p>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Тип</legend>
+            <label><input type="radio" name="type" checked> Задача</label>
+            <label><input type="radio" name="type"> Прохання — незаплановане, з таймером</label>
+          </fieldset>
+          <p class="row"><a class="btn primary" href="capture-success.html">Зберегти</a> <a class="btn" href="board.html">Скасувати</a></p>
+          <p class="muted">Зберегти можна будь-коли — навіть не договоривши.</p>
+        </form>
+      </section>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

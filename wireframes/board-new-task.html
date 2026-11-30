@@ -1,0 +1,214 @@
+<!doctype html>
+<!--
+  Вайрфрейм: Дошка (board.html). Стан з flows.md: BOARD_NEW — «Дошка: нова задача з Telegram».
+  Окрема сторінка цього стану (рішення автора 2026-11-30: кожен крок flow — своя сторінка; _conventions.md §7).
+  Зроблено з board.html: структура, шапка, навігація і зони ті самі; зверху — зона стану.
+  Переходи — за flows.md (рядок «Далі за flow» над рамкою).
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="flow-node" content="BOARD_NEW">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дошка · нова задача з telegram — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261130j">
+  <script src="_frame.js?v=20261130j" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Дошка»"><p>Стани екрана «Дошка»:</p><ul><li><a href="board.html">Базова</a></li><li><a href="board-empty.html">Порожній</a></li><li><a href="board-error.html">Помилка</a></li><li><a href="board-loading.html">Завантаження</a></li><li><a href="board-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="board-login.html">Немає сесії</a></li><li><a href="board-login-error.html">Хибний email</a></li><li><a href="board-login-sent.html">Лист надіслано</a></li><li><a href="board-link-error.html">Посилання прострочене</a></li><li><a href="board-source-off.html">Джерело відключено</a></li><li><a href="board-mood.html">Настрій не вибрано</a></li><li><a href="board-mood-skip.html">Настрій пропущено</a></li><li><a href="board-mood-error.html">Настрій не збережено</a></li><li><a href="board-counter.html">Лічильник +1</a></li><li><a href="board-drag.html">Картку перетягнуто</a></li><li><a href="board-sync-pending.html">Очікує синхронізації</a></li><li><a href="board-review.html">У In Review</a></li><li><a href="board-waiting.html">Чекає апрув</a></li><li><a href="board-approved.html">Approved — XP і конфеті</a></li><li><a href="board-timer.html">Таймер іде у віджеті</a></li><li><a href="board-bot-warn.html">Бот не бачить чат</a></li><li><a href="board-new-task.html" aria-current="page">Нова задача з Telegram</a></li><li><a href="board-nudge.html">Чекає понад 4 год</a></li><li><a href="board-pending.html">Очікує відправки</a></li><li><a href="board-xp-pending.html">XP донарахую пізніше</a></li><li><a href="board-achievement.html">Нова ачівка</a></li><li><a href="board-xp.html">Баланс XP оновлено</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Далі за flows.md:</p><p><a href="board.html">назад до базового екрана</a></p></nav>
+<div class="device">
+
+  <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
+  <nav class="app-nav" aria-label="Глобальна навігація">
+    <div class="nav-top">
+      <a class="nav-logo" href="board.html" title="CRM-MMMY — на дошку"><span class="logo-mark" aria-hidden="true">CM</span><span class="nav-text">CRM-MMMY</span></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="app-nav-items" title="Розгорнути навігацію"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M14 10l2 2-2 2"/></svg><span class="nav-text">Згорнути</span></button>
+    </div>
+    <ul class="nav-items" id="app-nav-items">
+      <li><a class="nav-add" href="capture-loading.html" title="Додати задачу — голосом або полем"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="nav-text">Додати</span></a></li>
+      <li><a href="board.html" title="Дошка" data-key="board" aria-current="page"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg><span class="nav-text">Дошка</span></a></li>
+      <li><a href="inbox.html" title="Можливі задачі" data-key="inbox"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg><span class="nav-text">Можливі задачі</span><span class="count">3</span></a></li>
+      <li><a href="day.html" title="День" data-key="day"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg><span class="nav-text">День</span></a></li>
+      <li><a href="rewards.html" title="Мотивація" data-key="rewards"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 21h6M10 17h4"/></svg><span class="nav-text">Мотивація</span><span class="count">240 XP</span></a></li>
+    </ul>
+    <ul class="nav-bottom" aria-label="Налаштування">
+      <li><a href="sources.html" title="Групи і джерела" data-key="sources"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="nav-text">Групи і джерела</span></a></li>
+      <li><a href="theme.html" title="Кольори і теми" data-key="theme"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="nav-text">Кольори і теми</span></a></li>
+    </ul>
+  </nav>
+
+  <div class="app-body">
+    <header class="app-header app-header-filters">
+      <h1 class="visually-hidden">Дошка</h1>
+      <!-- Фільтр груп у шапці замість видимої назви екрана (рішення автора 2026-11-19); раніше — зона 1 -->
+      <div class="row" role="group" aria-label="Фільтр за групою">
+      <button type="button" class="chip" aria-pressed="true">Усі · 10</button>
+      <button type="button" class="chip" aria-pressed="false">Genesis · 5</button>
+      <button type="button" class="chip" aria-pressed="false">Monolead · 4</button>
+      <button type="button" class="chip" aria-pressed="false">Особисте · 1</button>
+      </div>
+      <p class="today">Вівторок, 17 листопада</p>
+    </header>
+
+    <main class="app-main">
+
+      <section class="zone zone-state" aria-labelledby="zs">
+        <p class="zone-label">Стан · Дошка: нова задача з Telegram, підсвічена — <b>головна дія: глянути нову задачу</b></p>
+        <h2 id="zs">Нова задача: «Макет банера для сторіз»</h2>
+        <p class="muted">Monolead · повідомлення з відміткою — картку підсвічено в колонці Tasks.</p>
+        <p class="row gap-top"><a class="btn primary" href="board.html">Далі</a></p>
+      </section>
+
+
+      <div class="split split-today">
+        <!-- Зона 3. Що вже зроблено сьогодні (sitemap.md, «Головний екран»: «що вже зроблено сьогодні») -->
+        <aside class="zone" aria-labelledby="z3">
+          <p class="zone-label">Зона 3 · Сьогодні — <b>головна дія: відкрити підсумок дня</b></p>
+          <h2 id="z3">Сьогодні</h2>
+          <div class="stats">
+            <div><b>2</b><span>задачі закрито</span></div>
+            <div><b>1:50</b><span>год у роботі</span></div>
+            <div><b>+45<sup class="u">XP</sup></b><span>зароблено</span></div>
+          </div>
+          <div class="seg" role="img" aria-label="XP закритих задач: 30 і 15; ще 160 XP у плані">
+            <span class="dark s3" title="Сторінка 404">30 XP</span><span class="mid s2" title="Пост для каналу">15 XP</span><span class="rest s5">у плані ще 160 XP</span>
+          </div>
+          <footer class="gap-top">
+            <a href="day-loading.html">Підсумок дня</a> · <a href="rewards-loading.html">До нагород</a>
+          </footer>
+        </aside>
+        <!-- Зона 5. Таймер — окрема секція праворуч від «Сьогодні» (рішення автора 2026-11-19; вигляд — віджет за референсом автора) -->
+        <section class="zone zone-timer" aria-labelledby="z5">
+          <p class="zone-label">Зона 5 · Таймер — <b>головна дія: вибрати задачу і запустити таймер</b></p>
+          <h2 id="z5" class="visually-hidden">Таймер</h2>
+          <div class="timer-widget" role="group" aria-label="Таймер">
+            <div class="tw-top">
+              <span class="placeholder tw-ico" aria-hidden="true">іконка групи</span>
+              <div class="tw-task">
+                <label class="visually-hidden" for="timer-task">Задача для таймера</label>
+                <select id="timer-task" class="tw-select"><option selected>Іконки для мобільного меню</option><option>Допомогти програмісту з експортом SVG</option><option>Банер для email-розсилки</option></select>
+                <p class="tw-sub">Genesis · XP 100 · ~5 год</p>
+              </div>
+              <div class="tw-time" aria-live="polite"><b class="tw-clock">0:00:00</b><span class="tw-status">не запущено</span></div>
+              <button type="button" class="tw-play" aria-pressed="false" aria-label="Почати таймер" title="Почати таймер"><svg class="i-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+            </div>
+            <div class="tw-note">
+              <p class="tw-count">Чекліст задачі · 1 з 8</p>
+              <ul class="tw-list" tabindex="0" aria-label="Чекліст задачі «Іконки для мобільного меню» — гортається">
+              <li><label class="tw-check"><input type="checkbox" checked> Іконка «Кошик» — базова для стилю набору</label></li>
+              <li><label class="tw-check"><input type="checkbox"> Іконки «Профіль» і «Налаштування» — тонша лінія, як у кошика</label></li>
+              <li><label class="tw-check"><input type="checkbox"> Іконка «Пошук» у тому ж стилі</label></li>
+              <li><label class="tw-check"><input type="checkbox"> Активний і неактивний стан для кожної іконки</label></li>
+              <li><label class="tw-check"><input type="checkbox"> Розміри 24 і 32 px</label></li>
+              <li><label class="tw-check"><input type="checkbox"> Перевірити на темному меню</label></li>
+              <li><label class="tw-check"><input type="checkbox"> Експорт у SVG для розробника</label></li>
+              <li><label class="tw-check"><input type="checkbox"> Залити в картку Trello на рев'ю</label></li>
+              </ul>
+              <a class="tw-all" href="task.html">Усі задачі</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="split split-incoming">
+        <!-- Зона 2. Можливі задачі і стан джерел (sitemap.md: лічильник зверху дошки; Джерело — час синхронізації [?]) -->
+        <section class="zone zone-incoming" aria-labelledby="z2">
+        <p class="zone-label">Зона 2 · Вхідне з Telegram і стан джерел — <b>головна дія: розібрати можливі задачі</b></p>
+        <div class="incoming-head">
+          <h2 id="z2" class="stat"><span class="stat-num">3</span><span class="stat-label">можливі задачі з Telegram чекають розбору</span></h2>
+          <ul class="sync-pairs" aria-label="Стан джерел: назва і час останнього оновлення">
+            <li class="sync-pair" title="дошку Genesis синхронізовано о 09:12"><span class="sp-name">Trello</span><span class="sp-time">09:12</span><span class="visually-hidden"> — дошку Genesis синхронізовано о 09:12</span></li>
+            <li class="sync-pair" title="бот бачить усі повідомлення робочого чату, останнє о 09:40"><span class="sp-name">Telegram</span><span class="sp-time">09:40</span><span class="visually-hidden"> — бот бачить усі повідомлення робочого чату, останнє о 09:40</span></li>
+          </ul>
+        </div>
+        <p class="muted">Повідомлення з робочого чату без відмітки. Найстаріше — «Можеш глянути макет картки товару до вечора?», 2 год тому.</p>
+        <p class="row gap-top"><a class="btn primary" href="inbox-loading.html">Розібрати 3</a></p>
+        </section>
+        <!-- Зона 6. Панель приладів (рішення автора 2026-11-30): діаграми на даних задач, без задачі — поклацати, коли нудно; форми за референсами автора -->
+        <section class="zone zone-toy" aria-labelledby="z6">
+          <p class="zone-label">Зона 6 · Панель приладів — <b>без задачі: поклацати, коли нудно; дані з твоїх задач, ні на що не впливає</b></p>
+          <div class="toy" data-toy>
+            <div class="toy-head"><h2 id="z6">Робочий час, 7 днів</h2></div>
+            <div class="row toy-tabs" role="tablist" aria-label="Вид діаграми"></div>
+            <div class="toy-stage" role="tabpanel" aria-live="polite"><p class="muted">Діаграми зʼявляться тут.</p></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Зона 4. Kanban без рамки, підписів і підказок — лише колонки статусів і задачі (рішення автора 2026-11-19) -->
+      <section class="kanban-wrap" aria-labelledby="z4">
+        <h2 id="z4" class="visually-hidden">Задачі з Trello, Telegram і особисте за статусами</h2>
+        <div class="kanban">
+          <section aria-labelledby="c1">
+            <h3 id="c1">Tasks <span class="muted">4</span></h3>
+            <article class="card folder"><span class="folder-tab">Genesis</span>
+              <div class="card-top"><h4><a href="task.html">Банер для email-розсилки</a></h4><span class="xp">XP 40</span></div>
+              <p class="meta"><span class="tag">~2 год</span></p>
+              <a class="btn" href="task-loading.html" aria-label="Перемістити «Банер для email-розсилки» в In Progress">В роботу</a>
+            </article>
+            <article class="card folder"><span class="folder-tab">Genesis</span>
+              <div class="card-top"><h4><a href="task.html">Обкладинка для статті в блог</a></h4><span class="xp">XP 20</span></div>
+              <p class="meta"><span class="tag">~1 год</span></p>
+            </article>
+            <article class="card folder"><span class="folder-tab">Monolead</span>
+              <div class="card-top"><h4><a href="task.html">Макет картки товару</a></h4><span class="xp">XP 60</span></div>
+              <p class="meta"><span class="tag">~3 год</span></p>
+            </article>
+            <article class="card folder"><span class="folder-tab">Особисте</span>
+              <div class="card-top"><h4><a href="task.html">Записатися до стоматолога</a></h4><span class="xp">XP 5</span></div>
+              <p class="meta"><span class="tag">лікар</span><span class="tag">~15 хв</span></p>
+            </article>
+          </section>
+
+          <section aria-labelledby="c2">
+            <h3 id="c2">In Progress <span class="muted">2</span></h3>
+            <article class="card folder"><span class="folder-tab">Genesis</span>
+              <div class="card-top"><h4><a href="task.html">Іконки для мобільного меню</a></h4><span class="xp">XP 100</span></div>
+              <p class="meta"><span class="tag">~5 год</span></p>
+            </article>
+            <article class="card folder"><span class="folder-tab">Monolead</span>
+              <div class="card-top"><h4><a href="task.html">Допомогти програмісту з експортом SVG</a></h4><span class="xp">XP 10</span></div>
+              <p class="meta"><span class="tag">Прохання</span><span class="tag">~30 хв</span></p>
+            </article>
+          </section>
+
+          <section aria-labelledby="c3">
+            <h3 id="c3">In Review <span class="muted">2</span></h3>
+            <article class="card folder"><span class="folder-tab">Genesis</span>
+              <div class="card-top"><h4><a href="task.html">Лендинг акції «Чорна п'ятниця»</a></h4><span class="xp">XP 120</span></div>
+              <p class="meta"><span class="tag">~6 год</span></p>
+              <p class="note">Чекає апрув 2 дні</p>
+            </article>
+            <article class="card folder"><span class="folder-tab">Monolead</span>
+              <div class="card-top"><h4><a href="task.html">Банер для сторіз</a></h4><span class="xp">XP 20</span></div>
+              <p class="meta"><span class="tag">~1 год</span></p>
+              <p class="note">Чекає апрув 1 день</p>
+            </article>
+          </section>
+
+          <section aria-labelledby="c4">
+            <h3 id="c4">Approved <span class="muted">2</span></h3>
+            <article class="card folder"><span class="folder-tab">Genesis</span>
+              <div class="card-top"><h4><a href="task.html">Сторінка 404</a></h4><span class="xp">XP 30</span></div>
+              <p class="meta"></p>
+              <p class="note">Закрито сьогодні</p>
+            </article>
+            <article class="card folder"><span class="folder-tab">Monolead</span>
+              <div class="card-top"><h4><a href="task.html">Пост для каналу</a></h4><span class="xp">XP 15</span></div>
+              <p class="meta"></p>
+              <p class="note">Закрито сьогодні</p>
+            </article>
+          </section>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

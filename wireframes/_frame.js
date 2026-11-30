@@ -75,11 +75,11 @@
   function hm(h) { var m = Math.round(h * 60); return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); }
   var DEFS = '<defs><pattern id="toy-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e4e4e4"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9a9a9a" stroke-width="2"/></pattern></defs>';
   function svg(W, inner, label) { return '<svg class="toy-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + label + '">' + DEFS + inner + '</svg>'; }
-  function head(title, big, sub) { return '<div class="toy-kpi"><p class="toy-title">' + title + '</p><p><b class="toy-big">' + big + '</b> <span class="toy-sub">' + sub + '</span></p></div>'; }
+  function head(title, big, sub) { return '<div class="toy-kpi"><p><b class="toy-big">' + big + '</b> <span class="toy-sub">' + sub + '</span></p></div>'; }
   function cols(W, n, pad) { pad = pad || 8; var step = (W - pad * 2) / n; return function (i) { return pad + step * i + step / 2; }; }
 
   var CH = {
-    week: { tab: "Тиждень", sel: 6, draw: function (W, s) {
+    week: { tab: "Тиждень", title: "Робочий час, 7 днів", sel: 6, draw: function (W, s) {
       var D = DATA.week, cx = cols(W, 7), base = 98, o = "", max = 7;
       var avg = sum(D.h) / 7, ay = base - avg / max * 80;
       o += '<line x1="4" x2="' + (W - 4) + '" y1="' + ay + '" y2="' + ay + '" stroke="#c4c4c4" stroke-dasharray="3 4"/>';
@@ -93,7 +93,7 @@
       });
       return head("Робочий час, 7 днів", hm(sum(D.h)), (s.sel === 6 ? "сьогодні " : D.d[s.sel] + " — ") + hm(D.h[s.sel]) + " · пунктир — середнє") + svg(W, o, "Години роботи за 7 днів");
     } },
-    groups: { tab: "Групи", sel: 0, draw: function (W, s) {
+    groups: { tab: "Групи", title: "XP задач на Дошці", sel: 0, draw: function (W, s) {
       var D = DATA.groups, n = 3, gap = 10, bw = (W - 8 - gap * (n - 1)) / n, max = Math.max.apply(null, D.xp), o = "";
       D.xp.forEach(function (v, i) {
         var x = 4 + i * (bw + gap), h = 12 + v / max * 62, y = 92 - h, on = i === s.sel;
@@ -104,7 +104,7 @@
       });
       return head("XP задач на Дошці", sum(D.xp) + " XP", D.n[s.sel] + " — " + D.cnt[s.sel] + " задач, " + D.xp[s.sel] + " XP") + svg(W, o, "XP задач за групами");
     } },
-    wave: { tab: "XP за днями", sel: 13, draw: function (W, s) {
+    wave: { tab: "XP за днями", title: "XP за 14 днів", sel: 13, draw: function (W, s) {
       var v = DATA.xpDays, n = v.length, step = (W - 16) / (n - 1), p = v.map(function (x, i) { return [8 + i * step, 100 - x * 1.3]; });
       var d = smooth(p), sx = p[s.sel][0], sy = p[s.sel][1];
       var o = '<clipPath id="toy-clip"><rect x="0" y="0" width="' + sx + '" height="' + H + '"/></clipPath>' +
@@ -115,9 +115,9 @@
       [0, 7, 13].forEach(function (i) { o += '<text x="' + p[i][0] + '" y="126" text-anchor="' + (i === 0 ? "start" : i === 13 ? "end" : "middle") + '" class="toy-ax">' + (i === 13 ? "сьогодні" : (13 - i) + " дн. тому") + '</text>'; });
       o += '<rect class="toy-scrub" x="0" y="0" width="' + W + '" height="' + H + '" fill="transparent"/>';
       var nz = v.filter(function (x) { return x > 0; });
-      return '<div class="toy-kpi toy-trio"><p class="toy-title">XP за 14 днів · маркер: ' + (s.sel === 13 ? "сьогодні" : (13 - s.sel) + " дн. тому") + ' — ' + v[s.sel] + ' XP</p><p><b>' + Math.round(sum(v) / n) + ' XP</b><span>у середньому</span></p><p><b>' + Math.min.apply(null, nz) + ' XP</b><span>мінімум</span></p><p><b>' + Math.max.apply(null, v) + ' XP</b><span>максимум</span></p></div>' + svg(W, o, "XP за останні 14 днів");
+      return '<div class="toy-kpi toy-trio"><p class="toy-sub toy-note">маркер: ' + (s.sel === 13 ? "сьогодні" : (13 - s.sel) + " дн. тому") + ' — ' + v[s.sel] + ' XP</p><p><b>' + Math.round(sum(v) / n) + ' XP</b><span>у середньому</span></p><p><b>' + Math.min.apply(null, nz) + ' XP</b><span>мінімум</span></p><p><b>' + Math.max.apply(null, v) + ' XP</b><span>максимум</span></p></div>' + svg(W, o, "XP за останні 14 днів");
     } },
-    months: { tab: "Місяці", sel: 5, draw: function (W, s) {
+    months: { tab: "Місяці", title: "XP за місяцями", sel: 5, draw: function (W, s) {
       var D = DATA.months, n = D.m.length, cx = cols(W, n, 4), bw = Math.min(30, (W - 8) / n - 10), o = "";
       D.xp.forEach(function (v, i) {
         var x = cx(i) - bw / 2, on = i === s.sel, h = 16 + v / 300 * 90, y = 112 - h;
@@ -129,7 +129,7 @@
       o += '<path d="' + smooth(p) + '" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>';
       return head("XP за місяцями", D.xp[s.sel] + " XP", D.m[s.sel] + " · " + D.done[s.sel] + " задач закрито" + (s.sel === 5 ? " · місяць триває (пунктир)" : "") + " · лінія — кількість задач") + svg(W, o, "XP і закриті задачі за місяцями");
     } },
-    trends: { tab: "Тренди", sel: 0, draw: function (W, s) {
+    trends: { tab: "Тренди", title: "Тренди груп", sel: 0, draw: function (W, s) {
       var o = "", rh = 42, sw = Math.max(120, W * 0.5), x0 = W - sw - 4;
       DATA.trends.forEach(function (row, k) {
         var y0 = k * rh + 2, on = k === s.sel, mx = 60, step = sw / (row.v.length - 1);
@@ -144,7 +144,7 @@
       var r = DATA.trends[s.sel];
       return head("Тренди груп", r.share + "%", r.n + " — частка XP за 12 днів") + svg(W, o, "Мініграфіки XP за групами");
     } },
-    stack: { tab: "Статуси", sel: 2, draw: function (W, s) {
+    stack: { tab: "Статуси", title: "XP за статусами", sel: 2, draw: function (W, s) {
       var D = DATA.status, n = 4, cx = cols(W, n, 30), bw = Math.min(46, (W - 40) / n - 16), k = 0.62, o = "", i;
       for (i = 0; i <= 3; i++) { var gy = 108 - i * 50 * k; o += '<line x1="28" x2="' + (W - 2) + '" y1="' + gy + '" y2="' + gy + '" stroke="#e8e8e8" stroke-dasharray="3 4"/><text x="0" y="' + (gy + 4) + '" class="toy-ax">' + (i * 50) + '</text>'; }
       D.s.forEach(function (name, j) {
@@ -164,12 +164,13 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("[data-toy]").forEach(function (root) {
-      var tabs = root.querySelector(".toy-tabs"), stage = root.querySelector(".toy-stage"), cur = "week", st = {};
+      var tabs = root.querySelector(".toy-tabs"), stage = root.querySelector(".toy-stage"), h2 = root.querySelector(".toy-head h2"), cur = "week", st = {};
       ORDER.forEach(function (k) { st[k] = { sel: CH[k].sel }; });
       tabs.innerHTML = ORDER.map(function (k) { return '<button type="button" class="chip" role="tab" data-tab="' + k + '">' + CH[k].tab + "</button>"; }).join("");
       function draw() {
         var W = Math.max(240, Math.floor(stage.clientWidth));
         stage.innerHTML = CH[cur].draw(W, st[cur]);
+        if (h2) h2.textContent = CH[cur].title;   // назва секції — вибрана діаграма (рішення автора 2026-11-30)
         tabs.querySelectorAll("[data-tab]").forEach(function (b) { var on = b.dataset.tab === cur; b.setAttribute("aria-selected", String(on)); b.setAttribute("aria-pressed", String(on)); });
       }
       tabs.addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (!b) return; cur = b.dataset.tab; draw(); });

@@ -443,7 +443,7 @@ html.nav-wide a[aria-current="page"] .count { color: #555; }
 .toy-big { font-size: 20px; font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
 .toy-sub { font-size: 12px; color: var(--wf-muted); }
 .toy-trio { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 22px; }
-.toy-trio .toy-title { grid-column: 1 / -1; }
+.toy-trio .toy-note { grid-column: 1 / -1; }
 .toy-trio b { display: block; font-size: 15px; font-weight: 500; }
 .toy-trio span { font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--wf-muted); }
 .toy-svg { display: block; max-width: 100%; user-select: none; overflow: visible; }

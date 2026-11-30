@@ -10,8 +10,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Дошка · завантаження — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261130e">
-  <script src="_frame.js?v=20261130e" defer></script>
+  <link rel="stylesheet" href="_frame.css?v=20261130g">
+  <script src="_frame.js?v=20261130g" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -81,20 +81,31 @@
         </section>
       </div>
 
-      <!-- Зона 2. Можливі задачі і стан джерел (sitemap.md: лічильник зверху дошки; Джерело — час синхронізації [?]) -->
-      <section class="zone zone-incoming" aria-labelledby="z2">
-      <p class="zone-label">Зона 2 · Вхідне з Telegram і стан джерел — <b>чекаю на дані — дія «розібрати можливі задачі» зʼявиться після завантаження</b></p>
-      <div class="incoming-head">
-        <h2 id="z2">Синхронізація з Trello і Telegram…</h2>
-        <ul class="sync-pairs" aria-label="Стан джерел: назва і час останнього оновлення">
-          <li class="sync-pair is-wait" title="отримую картки з дошки Genesis"><span class="sp-name">Trello</span><span class="sp-time">…</span><span class="visually-hidden"> — отримую картки з дошки Genesis</span></li>
-          <li class="sync-pair is-wait" title="перевіряю бота в робочому чаті"><span class="sp-name">Telegram</span><span class="sp-time">…</span><span class="visually-hidden"> — перевіряю бота в робочому чаті</span></li>
-        </ul>
+      <div class="split split-incoming">
+        <!-- Зона 2. Можливі задачі і стан джерел (sitemap.md: лічильник зверху дошки; Джерело — час синхронізації [?]) -->
+        <section class="zone zone-incoming" aria-labelledby="z2">
+        <p class="zone-label">Зона 2 · Вхідне з Telegram і стан джерел — <b>чекаю на дані — дія «розібрати можливі задачі» зʼявиться після завантаження</b></p>
+        <div class="incoming-head">
+          <h2 id="z2">Синхронізація з Trello і Telegram…</h2>
+          <ul class="sync-pairs" aria-label="Стан джерел: назва і час останнього оновлення">
+            <li class="sync-pair is-wait" title="отримую картки з дошки Genesis"><span class="sp-name">Trello</span><span class="sp-time">…</span><span class="visually-hidden"> — отримую картки з дошки Genesis</span></li>
+            <li class="sync-pair is-wait" title="перевіряю бота в робочому чаті"><span class="sp-name">Telegram</span><span class="sp-time">…</span><span class="visually-hidden"> — перевіряю бота в робочому чаті</span></li>
+          </ul>
+        </div>
+        <p class="placeholder ph-line" aria-hidden="true"></p>
+        <p class="placeholder ph-line short" aria-hidden="true"></p>
+        <p class="placeholder ph-button gap-top" aria-hidden="true"></p>
+        </section>
+        <!-- Зона 6. Панель-іграшка (рішення автора 2026-11-30): діаграми на випадкових даних, без задачі — поклацати, коли нудно; форми за референсами автора -->
+        <section class="zone zone-toy" aria-labelledby="z6">
+          <p class="zone-label">Зона 6 · Панель-іграшка — <b>без задачі: поклацати, коли нудно; дані випадкові</b></p>
+          <div class="toy" data-toy>
+            <div class="toy-head"><h2 id="z6">Панель приладів</h2><button type="button" class="btn toy-shuffle">Перемішати</button></div>
+            <div class="row toy-tabs" role="tablist" aria-label="Вид діаграми"></div>
+            <div class="toy-stage" role="tabpanel" aria-live="polite"><p class="muted">Діаграми зʼявляться тут.</p></div>
+          </div>
+        </section>
       </div>
-      <p class="placeholder ph-line" aria-hidden="true"></p>
-      <p class="placeholder ph-line short" aria-hidden="true"></p>
-      <p class="placeholder ph-button gap-top" aria-hidden="true"></p>
-      </section>
 
       <!-- Зона 4. Kanban без рамки, підписів і підказок — лише колонки статусів і задачі (рішення автора 2026-11-19) -->
       <section class="kanban-wrap" aria-labelledby="z4">

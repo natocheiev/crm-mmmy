@@ -429,3 +429,32 @@ html.nav-wide a[aria-current="page"] .count { color: #555; }
 .sync-pair.is-off > span:not(.visually-hidden) { background: none; outline: 1px solid #d0d0d0; outline-offset: -1px; }
 .sync-pair.is-wait .sp-time { color: var(--wf-muted); }
 .sync-pair.is-error .sp-time, .sync-pair.is-off .sp-time { background: var(--wf-paper) !important; }   /* контурний чип часу не просвічує назву під собою */
+
+/* ---------- Дошка: «Вхідне з Telegram» і панель-іграшка поруч; панель — діаграми на випадкових даних (рішення автора 2026-11-30) ---------- */
+.split-incoming { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--wf-gap); align-items: stretch; }
+.toy-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.toy-head h2 { margin: 0; }
+.toy-tabs { gap: 6px; flex-wrap: wrap; }
+.toy-tabs .chip { padding: 6px 12px; font-size: 13px; }
+.toy-stage { display: grid; gap: 10px; min-height: 270px; margin-top: 8px; }
+.toy-kpi { display: grid; gap: 2px; }
+.toy-kpi p { margin: 0; }
+.toy-title { font-size: 13px; font-weight: 600; color: var(--wf-muted); }
+.toy-big { font-size: 34px; font-weight: 300; letter-spacing: -.03em; line-height: 1.1; }
+.toy-sub { font-size: 13px; color: var(--wf-muted); }
+.toy-trio { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 28px; }
+.toy-trio .toy-title { grid-column: 1 / -1; }
+.toy-trio b { display: block; font-size: 22px; font-weight: 400; }
+.toy-trio span { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--wf-muted); }
+.toy-svg { width: 100%; height: auto; display: block; user-select: none; overflow: visible; }
+.toy-svg text { font-family: inherit; }
+.toy-ax { font-size: 11px; fill: #8a8a8a; }
+.toy-ax.on, .toy-row.on { fill: #1e1e1e; font-weight: 700; }
+.toy-row { font-size: 14px; fill: #555; font-weight: 600; }
+.toy-val { font-size: 13px; fill: #8a8a8a; } .toy-val.on { fill: #1e1e1e; font-weight: 700; }
+.toy-pill { font-size: 13px; fill: #1e1e1e; } .toy-pill.on { fill: #fff; }
+.toy-badge { font-size: 10px; fill: #fff; font-weight: 600; }
+.toy-hit, .toy-play, .toy-scrub { cursor: pointer; }
+.toy-hit:hover rect:not([fill="transparent"]) { opacity: .85; }
+@media (prefers-reduced-motion: no-preference) { .toy-svg rect, .toy-svg circle { transition: opacity .15s; } }
+@media (max-width: 1100px) { .split-incoming { grid-template-columns: 1fr; } }

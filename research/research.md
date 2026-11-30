@@ -163,6 +163,40 @@
 
 **Чого в NotchOwl немає:** Telegram і чатів (J2), груп-робіт з кольорами, XP, нагород, ачівок, «Настрою дня», похвал (J8, J9, J11), веба і телефона без Apple. Це підтверджує нашу нішу з розділу 4.
 
+## 7. МОВА КОНКУРЕНТІВ
+
+Додано 2026-11-30 для [voice.md](../voice.md). У кабінети не заходили. Текст узято зі скрінів лендингів у `research/screens/` і з 12 публічних сторінок: довідки, інструкції до ключової задачі (вхідне → розбір → завершення) і відгуки в App Store [V1–V12]. **Не завантажились:** сторінка фіч Sunsama (з'єднання відхилено), сторінка Akiflow в App Store (404), відгуки Trello в Google Play (сторінка без відгуків). Відгуків з Google Play немає зовсім.
+
+### Як говорять продукти
+
+| Продукт | Лендинг (скріни) | Інтерфейс і довідка | Тон |
+|---|---|---|---|
+| **Akiflow** | «powered by AI», «Built for founders, operators, and obsessed doers», «Save hours every week» [скрін: `04-akiflow-home.png`] | «Connect all your tools with Akiflow», «Can't see your integration?», «7 days free. Cancel anytime.» [V3] | маркетинговий хайп, «engineered with cutting-edge performance» |
+| **Sunsama** | «Start each day right. End each day fulfilled.», «Never lose another day to distraction.» [скрін: `04-sunsama-planning-shutdown.png`] | «There is now a 'daily shutdown' ritual», «pack up and go home (or just stop working)» [V1] | спокійний, розмовний, на «you» |
+| **Trello** | «Escape the clutter and chaos—unleash your productivity», «Sign up - it's free!» [скрін: `04-trello-home.png`] | «Add card», «Archive card», «Deleting a card is permanent, and deleted cards can't be restored.» [V8, V9] | лендинг — хайп, довідка — суха інструкція |
+| **Trello українською** | «Невдовзі ваша продуктивність злетить до небес.», «Зареєструйтеся — це безкоштовно!», «Папка «Вхідні»» [V11] | — | на «ви», корпоративний хайп; переклад якісний, не машинний |
+| **Linear** | — | «Triage», «accept», «decline», «mark as duplicate», «snooze» [V6] | технічний, мова системи |
+| **Things 3** | «Organize your life», «The award-winning to-do app» [скрін: `04-things-appstore.png`] | «Inbox», «Logbook», «Someday», «x to-dos were moved out of the Inbox», «Ideally, start the day by quickly reviewing the list» [V4, V5] | спокійний і навчальний, на лендингу — «Beautiful.», «Magic.» |
+
+### Як говорять люди у відгуках
+
+App Store, своїми словами. Оцінки окремих відгуків у завантаженому тексті не видно.
+
+| Про що | Цитати |
+|---|---|
+| **Полегшення, емоції** | «I feel so regulated when I use the app.», «My stress levels? Halved.», «Holy cow, is this my literal lifeline.» (Sunsama [V2]); «This app is my life saver…» (Things [V7]) |
+| **Втрата даних і збої** | «I've lost so much data because of this» (Linear [V10]); «The app frequently freezes.» і застосунок видаляє заплановане (Sunsama [V2]) |
+| **Ведення задач — робота сама по собі** | «It became a procrastination tool.», «I could spend an hour entering dates, setting up filters», «time consuming to enter tasks» (Things [V7]) |
+| **Телефон слабший за десктоп** | «the app lags behind the desktop, literally and figuratively.» (Trello [V12]); «Underdeveloped mobile app for a pricey membership» (Sunsama [V2]); «the app just kind of falls flat» (Linear [V10]) |
+| **Відповіді розробників** | «We're sorry to hear you're running into issues with Trello.» (Trello [V12]); «Sorry for the trouble here…» (Linear [V10]); «Cheers!» (Things, Sunsama) |
+
+### Висновки для голосу
+
+1. **Конкуренти говорять двома голосами, і обидва не наші.** Лендинги обіцяють і хайпують («unleash your productivity», «злетить до небес», «powered by AI»). Інтерфейс і довідка говорять мовою системи: «Archive card», «Triage», «decline», «Logbook». Спокійно й по-людськи говорить тільки Sunsama.
+2. **Ніхто не говорить українською на «ти».** Українська є тільки в Trello, і там «ви» та корпоративний хайп.
+3. **Люди у відгуках говорять про почуття** («regulated», «stress halved», «lifeline») **і про страх втратити** («lost so much data», застосунок «delete it»). Продукти про це не говорять: їхні тексти — або обіцянка, або команда.
+4. **Ведення задач легко стає окремою роботою** («procrastination tool», «an hour entering dates»). Тексту, який вимагає уваги, має бути менше.
+
 ## Джерела
 
 Усі — публічні сторінки. Перелік за кроками — у [04-matrix](notes/04-matrix.md) і [05-benchmark](notes/05-benchmark.md); тут ідентифікатори перенумеровано, щоб не повторювались.
@@ -216,6 +250,20 @@
 
 **NotchOwl**
 - [N1] https://www.notchowl.com/ — лендинг: фічі, ціна, FAQ
+
+**Мова конкурентів** (розділ 7, завантажено 2026-11-30)
+- [V1] https://roadmap.sunsama.com/changelog/daily-shutdown
+- [V2] https://apps.apple.com/us/app/sunsama/id1475755747?see-all=reviews — відгуки
+- [V3] https://akiflow.com/integrations
+- [V4] https://culturedcode.com/things/support/articles/4001304/
+- [V5] https://culturedcode.com/things/features/
+- [V6] https://linear.app/docs/triage
+- [V7] https://apps.apple.com/us/app/things-3/id904237743?see-all=reviews — відгуки
+- [V8] https://support.atlassian.com/trello/docs/trello-inbox/
+- [V9] https://support.atlassian.com/trello/docs/archiving-and-deleting-cards/
+- [V10] https://apps.apple.com/us/app/linear-mobile/id1645587184?see-all=reviews — відгуки
+- [V11] https://trello.com/uk
+- [V12] https://apps.apple.com/us/app/trello-organize-anything/id461504587?see-all=reviews — відгуки
 
 **Скріни** (`research/screens/`, усі з публічних сторінок):
 - **04:** `04-akiflow-home`, `04-akiflow-integrations`, `04-sunsama-home`, `04-sunsama-planning-shutdown`, `04-sunsama-trello`, `04-trello-home`, `04-trello-templates`, `04-linear-home`, `04-linear-triage-docs`, `04-things-home`, `04-things-appstore`.

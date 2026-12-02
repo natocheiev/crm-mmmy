@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uk" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепт «Фігури» — CRM-MMMY</title>
+<link rel="stylesheet" href="../_nav/nav.css">
+<script src="../_nav/tree.js" defer></script>
+<script src="../_nav/nav.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+/* ——— Сторінка ——— */
+body.dirs-page main { max-width: 1440px; box-sizing: border-box; padding: 56px 24px 112px; }
+.dirs-page h1 { font-size: 56px; letter-spacing: -.03em; margin: 0 0 18px; }
+.dirs-page .lead { max-width: 820px; margin: 0 0 40px; }
+.dirs-page .small-h { font-size: 26px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 12px; }
+.dirs-page .compare, .dirs-page .checked, .dirs-page .sources { max-width: 1080px; margin: 0 0 48px; }
+.dirs-page .compare table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e6ee; border-radius: 14px; overflow: hidden; font-size: 15px; }
+.dirs-page .compare th, .dirs-page .compare td { text-align: left; padding: 12px 16px; vertical-align: top; }
+.dirs-page .compare tbody th { font-weight: 600; color: #2f3646; width: 22%; }
+.dirs-page .checked ul, .dirs-page .sources ul { padding-left: 20px; }
+.dirs-page .checked li, .dirs-page .sources li { margin: 6px 0; }
+.dirs-page .note { color: #5c708e; font-size: 14px; }
+
+.dir-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; max-width: 1392px; margin: 0 0 72px; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ——— Спільний каркас напряму; світ задають змінні ——— */
+.dirs-page .dir-band .dir {
+  box-sizing: border-box; margin: 0; padding: 28px 24px 32px; background: var(--bg); color: var(--ink);
+  font-family: var(--body); border-radius: var(--frame-r); min-width: 0;
+}
+.dir ::selection { background: var(--sel); color: var(--ink); }
+.dir .n { font-variant-numeric: tabular-nums lining-nums; }
+.dir .ic { width: 18px; height: 18px; flex: none; fill: currentColor; color: inherit; }
+.dirs-page .dir-band .dir h2 { font-family: var(--disp); font-size: 40px; line-height: 1; margin: 0 0 14px; letter-spacing: var(--disp-track); font-weight: var(--disp-w); color: var(--ink); }
+.dir .thesis { font-size: 16px; line-height: 1.5; margin: 0 0 16px; }
+.dir .facts { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; }
+.dir .facts dt { font-weight: 700; margin-top: 10px; }
+.dir .facts dd { margin: 2px 0 0; color: var(--muted); }
+.dirs-page .dir-band .dir .sub-h { font-family: var(--body); font-size: 15px; font-weight: 700; margin: 30px 0 12px; letter-spacing: 0; color: var(--ink); }
+.dir .raises { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+.dir .note { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+.dir code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: var(--ink); background: none; padding: 0; }
+
+.dir .palette { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dir .palette li { display: grid; grid-template-columns: 34px 1fr; grid-template-rows: auto auto; column-gap: 10px; font-size: 12.5px; line-height: 1.3; align-items: center; }
+.dir .palette .sw { grid-row: span 2; width: 34px; height: 34px; border-radius: var(--chip-r); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.dir .palette span:last-child { color: var(--muted); }
+
+.dir .fonts p { margin: 0 0 10px; }
+.dir .font-names { font-size: 14px; }
+.dir .font-sample { display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
+.dir .disp { font-family: var(--disp); font-weight: var(--num-w); font-size: 44px; line-height: 1; letter-spacing: var(--num-track); }
+.dir .font-table { font-family: var(--body); font-size: 15px; line-height: 1.6; }
+
+/* ——— Ключовий блок: спільна структура ——— */
+.kb { display: grid; gap: 12px; }
+.kb button { font: inherit; cursor: pointer; }
+.kb-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface); border: var(--line); border-radius: var(--pill-r); }
+.pill .ic { width: 16px; height: 16px; }
+.pill.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.kb-inbox { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 10px; align-items: center; padding: 16px; }
+.kb-inbox p { margin: 0; font-size: 14px; line-height: 1.35; font-weight: 600; }
+.kb-inbox .btn-primary { grid-column: 1 / -1; justify-self: start; }
+.inbox-num { display: flex; align-items: center; gap: 8px; }
+.inbox-num .big { font-family: var(--disp); font-weight: var(--num-w); font-size: 52px; line-height: .9; letter-spacing: var(--num-track); }
+.ic-inbox { width: 22px; height: 22px; }
+.btn-primary, .btn-second { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; font: 600 14px/1 var(--body); border-radius: var(--btn-r); cursor: pointer; }
+.btn-primary { background: var(--pri); color: var(--on-pri); border: 0; }
+.btn-second { background: transparent; color: var(--ink); border: var(--line-strong); }
+.btn-primary:focus-visible, .btn-second:focus-visible, .pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.btn-primary .ic, .btn-second .ic { width: 18px; height: 18px; }
+
+.kb-col { display: grid; gap: 8px; padding: 12px; background: var(--col); border-radius: var(--col-r); }
+.colhead { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--disp); font-weight: var(--colhead-w); font-size: var(--colhead-size); text-transform: var(--colhead-case); letter-spacing: var(--colhead-track); padding: 2px 4px 4px; }
+.tcard { position: relative; padding: 12px 14px; background: var(--surface); border-radius: var(--card-r); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.grp { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; }
+.grp .ic { width: 16px; height: 16px; }
+.tcard h4 { margin: 6px 0 4px; font-size: 15px; line-height: 1.3; font-weight: 600; font-family: var(--body); }
+.tcard .xp { font-family: var(--disp); font-weight: var(--xp-w); font-size: var(--xp-size); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tcard .meta { font-size: 12.5px; color: var(--muted-on-card, var(--muted)); }
+.colrest { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); padding: 4px 4px 0; }
+.colrest b { color: var(--ink); }
+
+.kb-chart { margin: 0; padding: 16px; background: var(--surface); border-radius: var(--card-r); border: var(--line); }
+.kb-chart figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.chart-title { font-size: 14px; font-weight: 700; }
+.chart-total { font-family: var(--disp); font-weight: var(--num-w); font-size: 22px; }
+.bar-name { font-size: 13px; font-weight: 600; }
+.bar-val { font-family: var(--disp); font-weight: var(--num-w); font-size: 18px; }
+.bar-sub { font-size: 12px; color: var(--muted); }
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.statuses { display: grid; gap: 10px; }
+.st-row { display: grid; gap: 6px; }
+.st-ent { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.st-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.st { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; font-size: 12.5px; font-weight: 600; }
+
+.empty { display: grid; gap: 12px; justify-items: start; }
+.plot { width: 100%; box-sizing: border-box; min-height: 170px; padding: 16px; display: grid; align-content: end; gap: 8px; border: 2px dashed var(--plot-line); border-radius: var(--card-r); background: var(--plot-bg); }
+.plot p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.plot-label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.empty-msg { margin: 0; font-family: var(--disp); font-weight: var(--colhead-w); font-size: 20px; line-height: 1.2; }
+
+.icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; }
+.icons li { display: grid; justify-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); text-align: center; }
+.ic-big { width: 28px !important; height: 28px !important; color: var(--ink) !important; }
+
+
+/* ——— Ж. Фігури ——— */
+.d-g {
+  --bg: #FBF3E6; --surface: #FFFCF6; --ink: #141414; --muted: #5E574C; --on-ink: #FFFFFF;
+  --pri: #141414; --on-pri: #FFFFFF; --focus: #141414; --sel: #F5D867;
+  --disp: "Jost", sans-serif; --body: "Nunito Sans", sans-serif;
+  --disp-w: 500; --disp-track: -.02em; --num-w: 500; --num-track: -.03em;
+  --frame-r: 28px; --chip-r: 999px; --pill-r: 999px; --btn-r: 999px; --card-r: 20px; --col-r: 26px;
+  --line: 0; --line-strong: 1.5px solid #141414;
+  --col: #F1E6D3; --colhead-w: 500; --colhead-size: 19px; --colhead-case: none; --colhead-track: 0;
+  --xp-w: 500; --xp-size: 15px; --plot-line: #141414; --plot-bg: #F1E6D3;
+  --gen: #F5D867; --mono: #B6CAEB; --pers: #F5B8DB; --olive: #9AAB63;
+}
+.d-g .g-genesis { --g: var(--gen); --shape: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M37%208%20H63%20V37%20H92%20V63%20H63%20V92%20H37%20V63%20H8%20V37%20H37Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"); --rot: -6deg; }
+.d-g .g-monolead { --g: var(--mono); --shape: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%206%20C68%2028%2088%2046%2088%2064%20C88%2083%2071%2095%2050%2095%20C29%2095%2012%2083%2012%2064%20C12%2046%2032%2028%2050%206Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"); --rot: 8deg; }
+.d-g .g-personal { --g: var(--pers); --shape: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%2090%20C20%2068%205%2050%205%2032%20C5%2017%2017%207%2030%207%20C39%207%2046%2012%2050%2020%20C54%2012%2061%207%2070%207%20C83%207%2095%2017%2095%2032%20C95%2050%2080%2068%2050%2090Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"); --rot: -10deg; }
+.d-g .pill { border: 0; background: #F1E6D3; }
+.d-g .pill.g-genesis, .d-g .pill.g-monolead, .d-g .pill.g-personal { background: var(--g); }
+.d-g .pill.on { background: #141414; color: #fff; }
+.d-g .kb-inbox { background: #F1E6D3; border-radius: 26px; padding: 18px 20px; }
+.d-g .inbox-num { position: relative; isolation: isolate; padding: 0 10px 0 0; }
+.d-g .inbox-num .big { position: relative; font-size: 46px; width: 74px; height: 74px; display: grid; place-items: center; }
+.d-g .inbox-num .big::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--olive); -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50.0%2C5.0%20L61.7%2C21.7%20L81.8%2C18.2%20L78.3%2C38.3%20L95.0%2C50.0%20L78.3%2C61.7%20L81.8%2C81.8%20L61.7%2C78.3%20L50.0%2C95.0%20L38.3%2C78.3%20L18.2%2C81.8%20L21.7%2C61.7%20L5.0%2C50.0%20L21.7%2C38.3%20L18.2%2C18.2%20L38.3%2C21.7Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50.0%2C5.0%20L61.7%2C21.7%20L81.8%2C18.2%20L78.3%2C38.3%20L95.0%2C50.0%20L78.3%2C61.7%20L81.8%2C81.8%20L61.7%2C78.3%20L50.0%2C95.0%20L38.3%2C78.3%20L18.2%2C81.8%20L21.7%2C61.7%20L5.0%2C50.0%20L21.7%2C38.3%20L18.2%2C18.2%20L38.3%2C21.7Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(12deg); }
+.d-g .tcard { padding: 14px 16px 14px 66px; min-height: 64px; }
+.d-g .tcard::before { content: ""; position: absolute; left: 10px; top: 10px; width: 46px; height: 46px; background: var(--g); -webkit-mask: var(--shape) center / contain no-repeat; mask: var(--shape) center / contain no-repeat; transform: rotate(var(--rot)); }
+.d-g .tcard .grp .ic { position: absolute; left: 24px; top: 24px; color: #141414; }
+.d-g .kb-chart { border: 0; background: #FFFCF6; border-radius: 26px; }
+.d-g .sh-note { margin: 0 0 6px; font-size: 12.5px; color: var(--muted); }
+.d-g .sh-field { position: relative; height: 170px; }
+.d-g .sh { position: absolute; width: var(--s); height: var(--s); display: grid; place-items: center; }
+.d-g .sh::before { content: ""; position: absolute; inset: 0; background: var(--g); -webkit-mask: var(--shape) center / contain no-repeat; mask: var(--shape) center / contain no-repeat; transform: rotate(var(--rot)); }
+.d-g .sh-val { position: relative; font-family: var(--disp); font-weight: 500; font-size: 30px; letter-spacing: -.03em; }
+.d-g .sh.g-monolead .sh-val { font-size: 22px; padding-top: 14px; }
+.d-g .sh.g-genesis { left: 8px; top: 10px; }
+.d-g .sh.g-monolead { left: 140px; top: 52px; }
+.d-g .sh.g-personal { left: 222px; top: 36px; }
+.d-g .sh-legend { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.d-g .sh-legend li { display: grid; grid-template-columns: 16px 80px 44px 1fr; align-items: center; gap: 8px; }
+.d-g .lg-dot { width: 16px; height: 16px; background: var(--g); -webkit-mask: var(--shape) center / contain no-repeat; mask: var(--shape) center / contain no-repeat; }
+.d-g .sh-legend .bar-val { text-align: right; }
+.d-g .st { background: #F1E6D3; border-radius: 999px; }
+.d-g .st-row:first-child .st-3, .d-g .st-row:nth-child(3) .st-2 { background: var(--olive); }
+.d-g .st-row:first-child .st-1, .d-g .st-row:nth-child(4) .st-0 { background: #141414; color: #fff; }
+.d-g .icons .ic-big { box-sizing: content-box; padding: 9px; border-radius: 999px; background: #F1E6D3; }
+.d-g .icons li:nth-child(1) .ic-big { background: var(--gen); }
+.d-g .icons li:nth-child(2) .ic-big { background: var(--mono); }
+.d-g .icons li:nth-child(3) .ic-big { background: var(--pers); }
+.d-g .icons li:nth-child(4) .ic-big { background: var(--olive); }
+.d-g .ic-big { color: #141414 !important; }
+
+/* ——— Окрема сторінка концепту ——— */
+.dirs-page .dir-band.solo-wrap { display: flex; justify-content: center; max-width: none; }
+.dirs-page .solo-wrap .dir { width: 448px; flex: none; }
+.dirs-page .concept-status { max-width: 760px; margin: 0 0 32px; }
+
+</style>
+<link rel="stylesheet" href="../_nav/theme.css">
+</head>
+<body class="dirs-page">
+<main>
+  <h1>Концепт «Фігури»</h1>
+  <p class="concept-status">Збережений концепт: не активний, але до нього можна повернутися будь-коли. Активний зараз — <a href="lis.html">Ліс</a>. Додано 2026-12-02 за галереєю Intelly на Behance, після вибору з шести, тому на сторінці <a href="directions.html">Напрями візуалу</a> його немає. Цей файл — окремий концепт зі своїми кольорами, шрифтами й стилями: правка тут не змінює інших.</p>
+  <div class="dir-band solo-wrap">
+    <section class="dir d-g" aria-labelledby="h-g">
+  <svg class="sprite" aria-hidden="true"><defs><symbol id="ig-case-round" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M10 12.5H14C14.2761 12.5 14.5 12.7239 14.5 13V15.1615C14.5 15.3659 14.3755 15.5498 14.1857 15.6257L13.4856 15.9058C12.5319 16.2872 11.4681 16.2872 10.5144 15.9058L9.8143 15.6257C9.62448 15.5498 9.5 15.3659 9.5 15.1615V13C9.5 12.7239 9.72386 12.5 10 12.5Z"/><path d="M9.1709 4C9.58273 2.83481 10.694 2 12.0002 2C13.3064 2 14.4177 2.83481 14.8295 4"/><path d="M21 12.2986C20.9991 15.9743 20.9652 19.6877 19.682 20.8284C18.3639 22 16.2426 22 12 22C7.75734 22 5.63601 22 4.318 20.8284C3.03474 19.6877 3.00089 15.9743 3 12.2986"/><path d="M14.5 14.2501L20.8579 12.3426C21.2688 12.2194 21.4743 12.1577 21.6264 12.0355C21.7592 11.9288 21.8626 11.7898 21.9266 11.6319C22 11.4511 22 11.2366 22 10.8077C22 9.12027 22 8.27658 21.6703 7.63268C21.3834 7.07242 20.9276 6.61659 20.3673 6.32971C19.7234 6 18.8797 6 17.1923 6H6.80765C5.12027 6 4.27658 6 3.63268 6.32971C3.07242 6.61659 2.61659 7.07242 2.32971 7.63268C2 8.27658 2 9.12027 2 10.8077C2 11.2366 2 11.4511 2.07336 11.6319C2.13743 11.7898 2.24079 11.9288 2.37363 12.0355C2.52574 12.1577 2.73118 12.2194 3.14206 12.3426L9.49988 14.25"/></g></symbol><symbol id="ig-chat-round-dots" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 12C22 17.5228 17.5228 22 12 22C10.4003 22 8.88837 21.6244 7.54753 20.9565C7.19121 20.7791 6.78393 20.72 6.39939 20.8229L4.17335 21.4185C3.20701 21.677 2.32295 20.793 2.58151 19.8267L3.17712 17.6006C3.28001 17.2161 3.22094 16.8088 3.04346 16.4525C2.37562 15.1116 2 13.5997 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/><path stroke-linejoin="round" d="M8 12H8.009M11.991 12H12M15.991 12H16"/></g></symbol><symbol id="ig-home-smile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.88403 3.86687L5.88403 5.10813C3.98695 6.28551 3.0384 6.87421 2.5192 7.82274C2 8.77128 2 9.91549 2 12.2039V13.725C2 17.6258 2 19.5763 3.17157 20.7881C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.7881C22 19.5763 22 17.6258 22 13.725V12.2039C22 9.91549 22 8.77128 21.4808 7.82274C20.9616 6.87421 20.0131 6.28551 18.116 5.10812L16.116 3.86687C14.1106 2.62229 13.1079 2 12 2C10.8921 2 9.88939 2.62229 7.88403 3.86687Z"/><path d="M9 16C9.85038 16.6303 10.8846 17 12 17C13.1154 17 14.1496 16.6303 15 16"/></g></symbol><symbol id="ig-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z"/><path d="M2 13H5.16026C6.06543 13 6.51802 13 6.91584 13.183C7.31367 13.3659 7.60821 13.7096 8.19729 14.3968L8.80271 15.1032C9.39179 15.7904 9.68633 16.1341 10.0842 16.317C10.482 16.5 10.9346 16.5 11.8397 16.5H12.1603C13.0654 16.5 13.518 16.5 13.9158 16.317C14.3137 16.1341 14.6082 15.7904 15.1973 15.1032L15.8027 14.3968C16.3918 13.7096 16.6863 13.3659 17.0842 13.183C17.482 13 17.9346 13 18.8397 13H22"/></g></symbol><symbol id="ig-stopwatch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M21 13C21 17.9706 16.9706 22 12 22C7.02944 22 3 17.9706 3 13C3 8.02944 7.02944 4 12 4C16.9706 4 21 8.02944 21 13Z"/><path stroke-linejoin="round" d="M12 13V9"/><path d="M10 2H14"/></g></symbol><symbol id="ig-star-shine" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M10.5766 8.70419C11.2099 7.56806 11.5266 7 12 7C12.4734 7 12.7901 7.56806 13.4234 8.70419L13.5873 8.99812C13.7672 9.32097 13.8572 9.48239 13.9975 9.5889C14.1378 9.69541 14.3126 9.73495 14.6621 9.81402L14.9802 9.88601C16.2101 10.1643 16.825 10.3034 16.9713 10.7739C17.1176 11.2443 16.6984 11.7345 15.86 12.715L15.643 12.9686C15.4048 13.2472 15.2857 13.3865 15.2321 13.5589C15.1785 13.7312 15.1965 13.9171 15.2325 14.2888L15.2653 14.6272C15.3921 15.9353 15.4554 16.5894 15.0724 16.8801C14.6894 17.1709 14.1137 16.9058 12.9622 16.3756L12.6643 16.2384C12.337 16.0878 12.1734 16.0124 12 16.0124C11.8266 16.0124 11.663 16.0878 11.3357 16.2384L11.0378 16.3756C9.88634 16.9058 9.31059 17.1709 8.92757 16.8801C8.54456 16.5894 8.60794 15.9353 8.7347 14.6272L8.76749 14.2888C8.80351 13.9171 8.82152 13.7312 8.76793 13.5589C8.71434 13.3865 8.59521 13.2472 8.35696 12.9686L8.14005 12.715C7.30162 11.7345 6.88241 11.2443 7.02871 10.7739C7.17501 10.3034 7.78993 10.1643 9.01977 9.88601L9.33794 9.81402C9.68743 9.73495 9.86217 9.69541 10.0025 9.5889C10.1428 9.48239 10.2328 9.32097 10.4127 8.99812L10.5766 8.70419Z"/><path d="M12 2V4"/><path d="M12 20V22"/><path d="M2 12L4 12"/><path d="M20 12L22 12"/><path d="M6 17.9999L6.34305 17.6568"/><path d="M17.6572 6.34314L18.0005 5.99988"/><path d="M18 18.0001L17.657 17.6571"/><path d="M6.34375 6.34326L6.00049 6"/></g></symbol><symbol id="ig-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 12H2"/><path d="M12 2V22"/><path d="M13 12C13 14.2091 14.7909 16 17 16"/><path d="M11 12C11 14.2091 9.20914 16 7 16"/><path d="M12 12.0001H13.9649C15.4548 12.0001 16.7535 10.9861 17.1148 9.5407C17.5158 7.93697 16.0631 6.48431 14.4594 6.88524C13.014 7.24659 12 8.54529 12 10.0352V12.0001Z"/><path d="M12.0001 12.0001H10.0352C8.54529 12.0001 7.24659 10.9861 6.88524 9.5407C6.48431 7.93697 7.93698 6.48431 9.5407 6.88524C10.9861 7.24659 12.0001 8.54529 12.0001 10.0352V12.0001Z"/><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z"/></g></symbol><symbol id="ig-add-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M15 12L12 12M12 12L9 12M12 12L12 9M12 12L12 15"/></g></symbol></defs></svg>
+  <header class="dir-head">
+    <h2 id="h-g">Фігури</h2>
+    <p class="thesis">Групи — не картки, а наліпки-фігури: хрест Genesis, крапля Monolead, серце Особистого. Наліпка приклеєна до кожної задачі, а XP групи видно за розміром її фігури — більша робота, більша фігура.</p>
+    <dl class="facts">
+      <dt>Світ</dt><dd>Behance: Intelly — Healthcare App UI &amp; Branding. Кремове тло, чотири пастельні кольори бренду, чорний для головного, дані всередині фігур (зірка, серце, крапля, хрест), заливка екрана кольором категорії.</dd>
+      <dt>Скільки кольору</dt><dd>Багато, але пастельно: чотири кольори бренду на кремовому, чорний лише для головного.</dd>
+      <dt>Форма</dt><dd>Наліпки-фігури чотирьох форм, злегка повернуті; картки задач — спокійні прямокутники з радіусом 20 px, щоб назви читалися рядами. Фільтри, статуси й кнопки — пігулки.</dd>
+      <dt>Прийом</dt><dd>Фігура групи — наліпка на кожній задачі; у діаграмі XP площа фігури дорівнює XP групи.</dd>
+      <dt>Чи вгадується палітра з теми</dt><dd>Для CRM — ні: категорія синя й фіолетова. Але пастельні рожевий, блакитний, жовтий і оливковий на кремовому — мова wellness- і медичних застосунків, тож людина може впізнати «застосунок про здоровʼя». Чесний ризик напряму.</dd>
+      <dt>Чесний ризик</dt><dd>Фігури, що наповзають одна на одну, як у галереї, на дошці заважали б читати задачі, тому на картках фігура лише наліпка, а вільна композиція — тільки в діаграмі й порожніх станах. Розмір фігури порівнювати важче, ніж довжину смуги, тож поруч завжди стоїть число. Обʼємні надувні фігури з галереї — рендери; тут вони плоскі, обʼєм — тема уроку 7.</dd>
+    </dl>
+    <h3 class="sub-h">Що взято в суперників</h3>
+    <ul class="raises"><li>Від Intelly: дані всередині фігур і чорний якір для головного. Палітру взято з галереї майже без змін — це вибір автора, а не відкриття.</li></ul>
+  </header>
+
+  <h3 class="sub-h">Палітра</h3>
+  <ul class="palette"><li><span class="sw" style="background:#FBF3E6"></span><code>#FBF3E6</code><span>Тло: кремове</span></li><li><span class="sw" style="background:#F1E6D3"></span><code>#F1E6D3</code><span>Плитки й колонка</span></li><li><span class="sw" style="background:#FFFCF6"></span><code>#FFFCF6</code><span>Картки задач</span></li><li><span class="sw" style="background:#141414"></span><code>#141414</code><span>Чорний: текст, головна кнопка, навігація</span></li><li><span class="sw" style="background:#5E574C"></span><code>#5E574C</code><span>Приглушений текст</span></li><li><span class="sw" style="background:#F5D867"></span><code>#F5D867</code><span>Genesis — жовтий хрест</span></li><li><span class="sw" style="background:#B6CAEB"></span><code>#B6CAEB</code><span>Monolead — блакитна крапля</span></li><li><span class="sw" style="background:#F5B8DB"></span><code>#F5B8DB</code><span>Особисте — рожеве серце</span></li><li><span class="sw" style="background:#9AAB63"></span><code>#9AAB63</code><span>Оливковий: лічильник, «Апрув»</span></li></ul>
+
+  <h3 class="sub-h">Шрифти</h3>
+  <div class="fonts">
+    <p class="font-names"><b>Jost</b> — заголовки й числа<br><b>Nunito Sans</b> — текст</p>
+    <p class="font-sample"><span class="disp n">310</span><span class="disp n">1:50</span><span class="disp n">+45 XP</span></p>
+    <p class="font-table n">XP 120 · XP 100 · XP 40<br>XP 111 · XP 888 · XP 005</p>
+    <p class="note">Jost — геометричний гротеск на заміну Acorn з галереї (Acorn без кирилиці й платний): круглі «о» і «а», виразні великі числа. Nunito Sans — мʼякий текст на заміну TT Commons. Обидва безкоштовні, з кирилицею і табличними цифрами.</p>
+  </div>
+
+  <h3 class="sub-h">Ключовий блок Дошки</h3>
+  <p class="note">Фільтр груп, лічильник Можливих задач, колонка «Задачі» і діаграма «XP задач на Дошці» — main job: усі задачі разом і одразу видно групу.</p>
+  <div class="kb">
+  <div class="kb-filter" role="group" aria-label="Фільтр за групою">
+    <button class="pill on" aria-pressed="true">Усі · <span class="n">10</span></button><button class="pill g-genesis" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ig-case-round"/></svg>Genesis · <span class="n">5</span></button><button class="pill g-monolead" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ig-chat-round-dots"/></svg>Monolead · <span class="n">4</span></button><button class="pill g-personal" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ig-home-smile"/></svg>Особисте · <span class="n">1</span></button>
+  </div>
+  <div class="kb-inbox">
+    <div class="inbox-num"><svg class="ic ic-inbox" aria-hidden="true"><use href="#ig-inbox"/></svg><span class="n big">3</span></div>
+    <p>можливі задачі з Telegram ще не розібрані</p>
+    <button class="btn-primary">Розібрати · 3</button>
+  </div>
+  <div class="kb-col">
+    <div class="colhead"><span>Задачі</span><span class="n">4</span></div>
+    <article class="tcard g-genesis"><div class="card-top"><span class="grp"><svg class="ic" aria-hidden="true"><use href="#ig-case-round"/></svg>Genesis</span><span class="xp">XP 40</span></div><h4>Банер для email-розсилки</h4><span class="meta">~2 год</span></article><article class="tcard g-genesis"><div class="card-top"><span class="grp"><svg class="ic" aria-hidden="true"><use href="#ig-case-round"/></svg>Genesis</span><span class="xp">XP 20</span></div><h4>Обкладинка для статті в блог</h4><span class="meta">~1 год</span></article><article class="tcard g-monolead"><div class="card-top"><span class="grp"><svg class="ic" aria-hidden="true"><use href="#ig-chat-round-dots"/></svg>Monolead</span><span class="xp">XP 60</span></div><h4>Макет картки товару</h4><span class="meta">~3 год</span></article><article class="tcard g-personal"><div class="card-top"><span class="grp"><svg class="ic" aria-hidden="true"><use href="#ig-home-smile"/></svg>Особисте</span><span class="xp">XP 5</span></div><h4>Записатися до стоматолога</h4><span class="meta">лікар ~15 хв</span></article>
+    <div class="colrest"><span>В роботі <b class="n">2</b></span><span>На ревʼю <b class="n">2</b></span><span>Апрув <b class="n">2</b></span></div>
+  </div>
+  <figure class="kb-chart">
+    <figcaption><span class="chart-title">XP задач на Дошці</span><span class="chart-total n">420 XP</span></figcaption>
+    <p class="sh-note">Площа фігури — XP групи</p><div class="sh-field" aria-hidden="true"><span class="sh g-genesis" style="--s:150px"><span class="sh-val n">310</span></span><span class="sh g-monolead" style="--s:87px"><span class="sh-val n">105</span></span><span class="sh g-personal" style="--s:22px"></span></div><ul class="sh-legend"><li class="g-genesis"><span class="lg-dot" aria-hidden="true"></span><span class="bar-name">Genesis</span><span class="bar-val n">310</span><span class="bar-sub">5 задач</span></li><li class="g-monolead"><span class="lg-dot" aria-hidden="true"></span><span class="bar-name">Monolead</span><span class="bar-val n">105</span><span class="bar-sub">4 задачі</span></li><li class="g-personal"><span class="lg-dot" aria-hidden="true"></span><span class="bar-name">Особисте</span><span class="bar-val n">5</span><span class="bar-sub">1 задача</span></li></ul>
+  </figure>
+</div>
+
+  <h3 class="sub-h">Головна дія і статуси</h3>
+  <div class="actions"><button class="btn-primary">Розібрати · 3</button><button class="btn-second"><svg class="ic" aria-hidden="true"><use href="#ig-add-circle"/></svg>Додати свою задачу</button></div>
+  <div class="statuses"><div class="st-row"><span class="st-ent">Задача</span><div class="st-chips"><span class="st st-0">Задачі</span><span class="st st-1">В роботі</span><span class="st st-2">На ревʼю</span><span class="st st-3">Апрув</span></div></div><div class="st-row"><span class="st-ent">Можлива задача</span><div class="st-chips"><span class="st st-0">нова</span><span class="st st-1">перетворена на задачу</span><span class="st st-2">відхилена</span></div></div><div class="st-row"><span class="st-ent">Нагорода</span><div class="st-chips"><span class="st st-0">бажана</span><span class="st st-1">доступна</span><span class="st st-2">отримана</span></div></div><div class="st-row"><span class="st-ent">Запис часу</span><div class="st-chips"><span class="st st-0">іде</span><span class="st st-1">зупинено</span></div></div></div>
+
+  <h3 class="sub-h">Порожній стан Дошки</h3>
+  <div class="empty">
+    <div class="plot" role="img" aria-label="Місце для ілюстрації: Чотири порожні наліпки — хрест, крапля, серце й зірка — лише контуром, розкидані по кремовому полю й трохи наповзають одна на одну, як у галереї. Їх ще нічим не заповнено: задачі зʼявляться, і фігури заллються кольором.">
+      <span class="plot-label">Ілюстрація — урок 7</span>
+      <p>Чотири порожні наліпки — хрест, крапля, серце й зірка — лише контуром, розкидані по кремовому полю й трохи наповзають одна на одну, як у галереї. Їх ще нічим не заповнено: задачі зʼявляться, і фігури заллються кольором.</p>
+    </div>
+    <p class="empty-msg">Додай задачу або підключи джерело</p>
+    <button class="btn-primary"><svg class="ic" aria-hidden="true"><use href="#ig-add-circle"/></svg>Додати свою задачу</button>
+  </div>
+
+  <h3 class="sub-h">Іконки: Solar linear</h3>
+  <ul class="icons"><li><svg class="ic ic-big" aria-hidden="true"><use href="#ig-case-round"/></svg><span>Genesis</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#ig-chat-round-dots"/></svg><span>Monolead</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#ig-home-smile"/></svg><span>Особисте</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#ig-inbox"/></svg><span>Можливі задачі</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#ig-stopwatch"/></svg><span>Таймер</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#ig-star-shine"/></svg><span>XP</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#ig-gift"/></svg><span>Нагороди</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#ig-add-circle"/></svg><span>Додати</span></li></ul>
+</section>
+  </div>
+</main>
+</body>
+</html>

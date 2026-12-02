@@ -38,6 +38,7 @@ window.NAV_TREE = [
           { title: "Бенто", href: "concept/bento.html" },
           { title: "Помаранч", href: "concept/pomaranch.html" },
           { title: "Ніч", href: "concept/nich.html" },
+          { title: "Фігури", href: "concept/figury.html" },
         ],
       },
     ],

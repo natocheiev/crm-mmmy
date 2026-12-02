@@ -93,7 +93,7 @@
 
 ## Концепти
 
-Шість візуальних концептів, створених 2026-12-02. Автору подобаються всі шість, тож усі збережено; працюємо з одним (рішення автора, 2026-12-02).
+Сім візуальних концептів, створених 2026-12-02. Автору подобаються всі, тож усі збережено; працюємо з одним (рішення автора, 2026-12-02).
 
 | Концепт | Сторінка | Стан |
 |---|---|---|
@@ -103,8 +103,9 @@
 | Бенто — мова мудборду, пастельні картки, лайм; Onest; Solar bold-duotone | [concept/bento.html](./concept/bento.html) | збережений |
 | Помаранч — помаранчеве поле, білі картки; Geologica; Solar outline | [concept/pomaranch.html](./concept/pomaranch.html) | збережений |
 | Ніч — темне еспресо, один абрикосовий акцент; Exo 2 + Golos Text; Solar broken | [concept/nich.html](./concept/nich.html) | збережений |
+| Фігури — групи як наліпки-фігури (хрест, крапля, серце), пастель на кремовому, площа фігури = XP; Jost + Nunito Sans; Solar linear у кольорових колах. За галереєю [Intelly на Behance](https://www.behance.net/gallery/191973409/Intelly-Healthcare-App-UI-Branding), додано після вибору | [concept/figury.html](./concept/figury.html) | збережений |
 
-Усі шість поруч, у вигляді, в якому їх обирали, — [concept/directions.html](./concept/directions.html). Кожна сторінка концепту — окремий файл зі своїм CSS: вона не підключає стилів інших концептів.
+Перші шість поруч, у вигляді, в якому їх обирали, — [concept/directions.html](./concept/directions.html); «Фігури» додано пізніше, тож там їх немає. Кожна сторінка концепту — окремий файл зі своїм CSS: вона не підключає стилів інших концептів.
 
 **Ризики активного концепту**, які автор прийняв, обравши Ліс:
 - він темний, а бриф просив переважно світлу тему — бриф оновлено (CLAUDE.md §7);
@@ -121,7 +122,8 @@
 
 ## Джерела
 
-- [concept/directions.html](./concept/directions.html) і сторінки концептів — шість візуальних напрямів, активний — Ліс.
+- [concept/directions.html](./concept/directions.html) і сторінки концептів — сім візуальних концептів, активний — Ліс.
+- [Intelly — Healthcare App UI & Branding](https://www.behance.net/gallery/191973409/Intelly-Healthcare-App-UI-Branding) (Behance) — джерело концепту «Фігури».
 - [concept/references.md](./concept/references.md) — референси: основа стилю, прийоми, екрани ключового блоку Дошки; посилання і тривоги, які кожен прийом знімає.
 - [research/moodboard.md](./research/moodboard.md) — мудборд автора, таблиця «Візуальна мова, яку любить автор».
 - [personas.md](./personas.md), [JTBD.md](./JTBD.md), [voice.md](./voice.md), [research/research.md](./research/research.md) — рядки даних, з яких випливають атрибути.

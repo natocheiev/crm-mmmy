@@ -15,14 +15,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Дошка · помилка — вайрфрейм</title>
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261202f">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261202g">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261202g">
   <link rel="stylesheet" href="_frame.css?v=20261202a">
-  <!-- Обраний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css (DESIGN.md, «Напрями і вибір») -->
+  <!-- Активний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css, іконки — design-system/icons.css (DESIGN.md, «Напрями і вибір») -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="_visual.css?v=20261202f">
-  <script src="_frame.js?v=20261202f" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="_visual.css?v=20261202g">
+  <script src="_frame.js?v=20261202g" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -77,8 +78,8 @@
             <div><b>1:50</b><span>год у роботі</span></div>
             <div><b>+45<sup class="u">XP</sup></b><span>зароблено</span></div>
           </div>
-          <div class="seg" role="img" aria-label="XP закритих задач: 30 і 15; ще 160 XP у плані">
-            <span class="dark s3" title="Сторінка 404">30 XP</span><span class="mid s2" title="Пост для каналу">15 XP</span><span class="rest s5">у плані ще 160 XP</span>
+          <div class="seg" role="img" aria-label="XP закритих задач: 30 у Genesis і 15 у Monolead; ще 160 XP у плані">
+            <span class="dark s3" data-group="genesis" title="Сторінка 404">30 XP</span><span class="mid s2" data-group="monolead" title="Пост для каналу">15 XP</span><span class="rest s5">у плані ще 160 XP</span>
           </div>
           <footer class="gap-top">
             <a href="day-loading.html">Підсумок дня</a> · <a href="rewards-loading.html">До нагород</a>
@@ -90,7 +91,7 @@
           <h2 id="z5" class="visually-hidden">Таймер</h2>
           <div class="timer-widget" role="group" aria-label="Таймер">
             <div class="tw-top">
-              <span class="placeholder tw-ico" data-group="genesis" aria-hidden="true">іконка групи</span>
+              <span class="placeholder tw-ico" data-group="genesis" aria-hidden="true"></span>
               <div class="tw-task">
                 <label class="visually-hidden" for="timer-task">Задача для таймера</label>
                 <select id="timer-task" class="tw-select"><option selected>Іконки для мобільного меню</option><option>Допомогти програмісту з експортом SVG</option><option>Банер для email-розсилки</option></select>

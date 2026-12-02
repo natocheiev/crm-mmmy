@@ -28,7 +28,7 @@ window.NAV_TREE = [
   {
     branch: "Концепт",
     items: [
-      { title: "Три напрями візуалу", href: "concept/directions.html" },
+      { title: "Напрями візуалу", href: "concept/directions.html" },
     ],
   },
   {

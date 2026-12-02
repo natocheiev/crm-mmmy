@@ -20,6 +20,7 @@ Vercel Hobby + Supabase Free: **$0/міс**. Проєкт self-hostable: фор�
 - [PRODUCT.md](./PRODUCT.md) — стислий контекст продукту для скіла impeccable: користувач, мета, позиціонування, обмеження, доступність WCAG 2.2 AA. Джерело правди — CLAUDE.md
 - [DESIGN.md](./DESIGN.md) — смак дизайнера («Подобається» / «Не хочу») і 5 атрибутів вигляду продукту з рядками даних і прийомами; розбіжності даних і смаку вирішено автором 2026-12-02
 - [concept/directions.html](./concept/directions.html) — шість візуальних напрямів, по три в ряд на 1440 px: Квиток, Сітка, Бенто, Помаранч, Ніч, Ліс; палітри з hex, шрифти, ключовий блок Дошки, статуси, порожній стан, іконки Solar ([на сайті](https://natocheiev.github.io/crm-mmmy/concept/directions.html))
+- [design-system/tokens.css](./design-system/tokens.css) — токени обраного напряму «Ліс»: кольори, статуси, шрифти, форма, графік; екрани беруть значення тільки звідти
 - [concept/lis.html](./concept/lis.html) — **активний** концепт «Ліс»; збережені: [Квиток](./concept/kvytok.html), [Сітка](./concept/sitka.html), [Бенто](./concept/bento.html), [Помаранч](./concept/pomaranch.html), [Ніч](./concept/nich.html), [Фігури](./concept/figury.html). Кожен — окремий файл зі своїм CSS
 - [concept/references.md](./concept/references.md) — референси концепту: основа стилю (мудборд), прийоми monday.com, Habitica, Habitify, екрани Trello, Linear, GitHub; які тривоги персони знімає кожен
 - [voice.md](./voice.md) — голос продукту, повний: контекст, принципи, словник, заборонене і правила мікрокопі за типами елементів. Весь текст пишемо за ним

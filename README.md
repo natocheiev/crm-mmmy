@@ -18,6 +18,8 @@ Vercel Hobby + Supabase Free: **$0/міс**. Проєкт self-hostable: фор�
 ## Індекс артефактів
 - [CLAUDE.md](./CLAUDE.md) — повний продуктовий бриф і правила роботи з репо
 - [PRODUCT.md](./PRODUCT.md) — стислий контекст продукту для скіла impeccable: користувач, мета, позиціонування, обмеження, доступність WCAG 2.2 AA. Джерело правди — CLAUDE.md
+- [DESIGN.md](./DESIGN.md) — смак дизайнера («Подобається» / «Не хочу») і 5 атрибутів вигляду продукту з рядками даних і прийомами; розбіжності даних і смаку — на рішення автора
+- [concept/references.md](./concept/references.md) — референси концепту: основа стилю (мудборд), прийоми monday.com, Habitica, Habitify, екрани Trello, Linear, GitHub; які тривоги персони знімає кожен
 - [voice.md](./voice.md) — голос продукту, повний: контекст, принципи, словник, заборонене і правила мікрокопі за типами елементів. Весь текст пишемо за ним
 - [microcopy.md](./microcopy.md) — джерело правди для тексту інтерфейсу: усі рядки вайрфреймів з ключами `екран.зона.елемент`, разом з атрибутами (`aria-label`, `title`, `placeholder`) і рядками з JS; колонки «було → стало» для кожного виправленого рядка ([виправлення дефектів 2026-11-30](./microcopy.md#таблиця))
 - [JTBD.md](./JTBD.md) — Jobs-to-be-Done: головна робота, карта роботи, сили прогресу, job stories, бажані результати
@@ -36,7 +38,7 @@ Vercel Hobby + Supabase Free: **$0/міс**. Проєкт self-hostable: фор�
 - [_nav/tree.js](./_nav/tree.js) — дерево сторінок навігатора
 - [research/](./research/) — дослідження
 - [research/notes/people.md](./research/notes/people.md) — що research.md знає про людей і чого не знає
-- [research/moodboard.md](./research/moodboard.md) — мудборд: 6 референсів автора і які патерни структури беремо у вайрфрейми
+- [research/moodboard.md](./research/moodboard.md) — мудборд: 14 референсів автора, візуальна мова, яку він любить, і патерни структури для вайрфреймів
 - [research/research.md](./research/research.md) — зведення дослідження: конкуренти, бенчмарк, патерни, гіпотези
 - [research/research.html](./research/research.html) — те саме односторінковою HTML-сторінкою ([на сайті](https://natocheiev.github.io/crm-mmmy/research/research.html))
 - [research/notes/03-competitors.md](./research/notes/03-competitors.md) — конкуренти: хард, софт, аспіраційні

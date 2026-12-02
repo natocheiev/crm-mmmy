@@ -73,7 +73,7 @@
     return d;
   }
   function hm(h) { var m = Math.round(h * 60); return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); }
-  var DEFS = '<defs><pattern id="toy-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e4e4e4"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9a9a9a" stroke-width="2"/></pattern></defs>';
+  var DEFS = '<defs><pattern id="toy-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="t-hatch-bg" width="5" height="5" fill="#e4e4e4"/><line class="t-hatch-line" x1="0" y1="0" x2="0" y2="5" stroke="#9a9a9a" stroke-width="2"/></pattern></defs>';
   function svg(W, inner, label) { return '<svg class="toy-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + label + '">' + DEFS + inner + '</svg>'; }
   function head(title, big, sub) { return '<div class="toy-kpi"><p><b class="toy-big">' + big + '</b> <span class="toy-sub">' + sub + '</span></p></div>'; }
   function cols(W, n, pad) { pad = pad || 8; var step = (W - pad * 2) / n; return function (i) { return pad + step * i + step / 2; }; }
@@ -82,14 +82,14 @@
     week: { tab: "Тиждень", title: "Робочий час, 7 днів", sel: 6, draw: function (W, s) {
       var D = DATA.week, cx = cols(W, 7), base = 98, o = "", max = 7;
       var avg = sum(D.h) / 7, ay = base - avg / max * 80;
-      o += '<line x1="4" x2="' + (W - 4) + '" y1="' + ay + '" y2="' + ay + '" stroke="#c4c4c4" stroke-dasharray="3 4"/>';
+      o += '<line class="t-avg" x1="4" x2="' + (W - 4) + '" y1="' + ay + '" y2="' + ay + '" stroke="#c4c4c4" stroke-dasharray="3 4"/>';
       D.h.forEach(function (v, i) {
         var x = cx(i), top = base - Math.max(v, 0.3) / max * 80, on = i === s.sel, wk = i === 3 || i === 4;
         o += '<g class="toy-hit" data-i="' + i + '"><rect x="' + (x - 18) + '" y="0" width="36" height="' + H + '" fill="transparent"/>' +
-          '<rect x="' + (x - 4) + '" y="' + top + '" width="8" height="' + (base - top) + '" rx="4" fill="' + (on ? "#1e1e1e" : wk ? "#e0e0e0" : "#8f8f8f") + '"/>' +
-          '<circle cx="' + x + '" cy="108" r="2.5" fill="' + (wk && !on ? "#d0d0d0" : "#1e1e1e") + '"/>' +
+          '<rect class="t-bar' + (on ? " t-on" : wk ? " t-soft" : "") + '" x="' + (x - 4) + '" y="' + top + '" width="8" height="' + (base - top) + '" rx="4" fill="' + (on ? "#1e1e1e" : wk ? "#e0e0e0" : "#8f8f8f") + '"/>' +
+          '<circle class="t-dot' + (wk && !on ? " t-soft" : "") + '" cx="' + x + '" cy="108" r="2.5" fill="' + (wk && !on ? "#d0d0d0" : "#1e1e1e") + '"/>' +
           '<text x="' + x + '" y="126" text-anchor="middle" class="toy-ax' + (on ? " on" : "") + '">' + D.d[i] + '</text></g>';
-        if (on) o += '<rect x="' + (x - 24) + '" y="' + Math.max(0, top - 22) + '" width="48" height="16" rx="8" fill="#1e1e1e"/><text x="' + x + '" y="' + (Math.max(0, top - 22) + 11.5) + '" text-anchor="middle" class="toy-badge">' + hm(v) + '</text>';
+        if (on) o += '<rect class="t-badge-bg" x="' + (x - 24) + '" y="' + Math.max(0, top - 22) + '" width="48" height="16" rx="8" fill="#1e1e1e"/><text x="' + x + '" y="' + (Math.max(0, top - 22) + 11.5) + '" text-anchor="middle" class="toy-badge">' + hm(v) + '</text>';
       });
       return head("Робочий час, 7 днів", hm(sum(D.h)), (s.sel === 6 ? "сьогодні " : D.d[s.sel] + " — ") + hm(D.h[s.sel]) + " · пунктир — середнє") + svg(W, o, "Години роботи за 7 днів");
     } },
@@ -97,9 +97,9 @@
       var D = DATA.groups, n = 3, gap = 10, bw = (W - 8 - gap * (n - 1)) / n, max = Math.max.apply(null, D.xp), o = "";
       D.xp.forEach(function (v, i) {
         var x = 4 + i * (bw + gap), h = 12 + v / max * 62, y = 92 - h, on = i === s.sel;
-        o += '<g class="toy-hit" data-i="' + i + '"><rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="12" fill="' + (on ? "#1e1e1e" : i === 1 ? "#9a9a9a" : "#d4d4d4") + '"/>' +
+        o += '<g class="toy-hit" data-i="' + i + '"><rect class="t-bar t-g' + i + (on ? " t-on" : "") + '" x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="12" fill="' + (on ? "#1e1e1e" : i === 1 ? "#9a9a9a" : "#d4d4d4") + '"/>' +
           '<text x="' + (x + bw / 2) + '" y="' + (y - 6) + '" text-anchor="middle" class="toy-val' + (on ? " on" : "") + '">' + v + ' XP</text>' +
-          '<rect x="' + x + '" y="102" width="' + bw + '" height="24" rx="12" fill="' + (on ? "#1e1e1e" : "#fff") + '" stroke="#1e1e1e"/>' +
+          '<rect class="t-pill-bg' + (on ? " t-on" : "") + '" x="' + x + '" y="102" width="' + bw + '" height="24" rx="12" fill="' + (on ? "#1e1e1e" : "#fff") + '" stroke="#1e1e1e"/>' +
           '<text x="' + (x + bw / 2) + '" y="118" text-anchor="middle" class="toy-pill' + (on ? " on" : "") + '">' + D.n[i] + '</text></g>';
       });
       return head("XP задач на Дошці", sum(D.xp) + " XP", D.n[s.sel] + " — " + D.cnt[s.sel] + " задач, " + D.xp[s.sel] + " XP") + svg(W, o, "XP задач за групами");
@@ -108,10 +108,10 @@
       var v = DATA.xpDays, n = v.length, step = (W - 16) / (n - 1), p = v.map(function (x, i) { return [8 + i * step, 100 - x * 1.3]; });
       var d = smooth(p), sx = p[s.sel][0], sy = p[s.sel][1];
       var o = '<clipPath id="toy-clip"><rect x="0" y="0" width="' + sx + '" height="' + H + '"/></clipPath>' +
-        '<path d="' + d + '" fill="none" stroke="#cfcfcf" stroke-width="1.5"/>' +
-        '<path d="' + d + '" fill="none" stroke="#1e1e1e" stroke-width="2" clip-path="url(#toy-clip)"/>' +
-        '<line x1="' + sx + '" x2="' + sx + '" y1="' + sy + '" y2="110" stroke="#1e1e1e" stroke-dasharray="2 3"/>' +
-        '<circle cx="' + sx + '" cy="' + sy + '" r="4" fill="#1e1e1e"/>';
+        '<path class="t-line-muted" d="' + d + '" fill="none" stroke="#cfcfcf" stroke-width="1.5"/>' +
+        '<path class="t-line" d="' + d + '" fill="none" stroke="#1e1e1e" stroke-width="2" clip-path="url(#toy-clip)"/>' +
+        '<line class="t-marker" x1="' + sx + '" x2="' + sx + '" y1="' + sy + '" y2="110" stroke="#1e1e1e" stroke-dasharray="2 3"/>' +
+        '<circle class="t-dot t-on" cx="' + sx + '" cy="' + sy + '" r="4" fill="#1e1e1e"/>';
       [0, 7, 13].forEach(function (i) { o += '<text x="' + p[i][0] + '" y="126" text-anchor="' + (i === 0 ? "start" : i === 13 ? "end" : "middle") + '" class="toy-ax">' + (i === 13 ? "сьогодні" : (13 - i) + " дн. тому") + '</text>'; });
       o += '<rect class="toy-scrub" x="0" y="0" width="' + W + '" height="' + H + '" fill="transparent"/>';
       var nz = v.filter(function (x) { return x > 0; });
@@ -121,12 +121,12 @@
       var D = DATA.months, n = D.m.length, cx = cols(W, n, 4), bw = Math.min(30, (W - 8) / n - 10), o = "";
       D.xp.forEach(function (v, i) {
         var x = cx(i) - bw / 2, on = i === s.sel, h = 16 + v / 300 * 90, y = 112 - h;
-        o += '<g class="toy-hit" data-i="' + i + '">' + (i === 5 ? '<rect x="' + x + '" y="6" width="' + bw + '" height="106" rx="' + bw / 2 + '" fill="none" stroke="#9a9a9a" stroke-dasharray="4 3"/>' : "") +
-          '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="' + bw / 2 + '" fill="' + (on ? "#bdbdbd" : "#e6e6e6") + '"/>' +
+        o += '<g class="toy-hit" data-i="' + i + '">' + (i === 5 ? '<rect class="t-current" x="' + x + '" y="6" width="' + bw + '" height="106" rx="' + bw / 2 + '" fill="none" stroke="#9a9a9a" stroke-dasharray="4 3"/>' : "") +
+          '<rect class="t-bar t-soft' + (on ? " t-on" : "") + '" x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="' + bw / 2 + '" fill="' + (on ? "#bdbdbd" : "#e6e6e6") + '"/>' +
           '<text x="' + cx(i) + '" y="126" text-anchor="middle" class="toy-ax' + (on ? " on" : "") + '">' + D.m[i] + '</text></g>';
       });
       var p = D.done.map(function (v, i) { return [cx(i), 104 - v * 7]; });
-      o += '<path d="' + smooth(p) + '" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>';
+      o += '<path class="t-line" d="' + smooth(p) + '" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>';
       return head("XP за місяцями", D.xp[s.sel] + " XP", D.m[s.sel] + " · " + D.done[s.sel] + " задач закрито" + (s.sel === 5 ? " · місяць триває (пунктир)" : "") + " · лінія — кількість задач") + svg(W, o, "XP і закриті задачі за місяцями");
     } },
     trends: { tab: "Тренди", title: "Тренди груп", sel: 0, draw: function (W, s) {
@@ -135,25 +135,25 @@
         var y0 = k * rh + 2, on = k === s.sel, mx = 60, step = sw / (row.v.length - 1);
         var p = row.v.map(function (v, i) { return [x0 + i * step, y0 + rh - 6 - v / mx * (rh - 12)]; });
         o += '<g class="toy-hit" data-i="' + k + '"><rect x="0" y="' + y0 + '" width="' + W + '" height="' + rh + '" fill="transparent"/>' +
-          (k ? '<line x1="0" x2="' + W + '" y1="' + y0 + '" y2="' + y0 + '" stroke="#e8e8e8"/>' : "") +
+          (k ? '<line class="t-grid" x1="0" x2="' + W + '" y1="' + y0 + '" y2="' + y0 + '" stroke="#e8e8e8"/>' : "") +
           '<text x="2" y="' + (y0 + 18) + '" class="toy-row' + (on ? " on" : "") + '">' + row.n + '</text>' +
           '<text x="2" y="' + (y0 + 33) + '" class="toy-ax">' + row.share + '% XP за 12 днів</text>' +
-          '<path d="' + smooth(p) + ' L' + (x0 + sw) + ',' + (y0 + rh - 4) + ' L' + x0 + ',' + (y0 + rh - 4) + ' Z" fill="' + (on ? "#e4e4e4" : "#f3f3f3") + '"/>' +
-          '<path d="' + smooth(p) + '" fill="none" stroke="' + (on ? "#1e1e1e" : "#a0a0a0") + '" stroke-width="1.5"/></g>';
+          '<path class="t-area t-g' + k + (on ? " t-on" : "") + '" d="' + smooth(p) + ' L' + (x0 + sw) + ',' + (y0 + rh - 4) + ' L' + x0 + ',' + (y0 + rh - 4) + ' Z" fill="' + (on ? "#e4e4e4" : "#f3f3f3") + '"/>' +
+          '<path class="t-trend' + (on ? " t-on" : "") + '" d="' + smooth(p) + '" fill="none" stroke="' + (on ? "#1e1e1e" : "#a0a0a0") + '" stroke-width="1.5"/></g>';
       });
       var r = DATA.trends[s.sel];
       return head("Тренди груп", r.share + "%", r.n + " — частка XP за 12 днів") + svg(W, o, "Мініграфіки XP за групами");
     } },
     stack: { tab: "Статуси", title: "XP за статусами", sel: 2, draw: function (W, s) {
       var D = DATA.status, n = 4, cx = cols(W, n, 30), bw = Math.min(46, (W - 40) / n - 16), k = 0.62, o = "", i;
-      for (i = 0; i <= 3; i++) { var gy = 108 - i * 50 * k; o += '<line x1="28" x2="' + (W - 2) + '" y1="' + gy + '" y2="' + gy + '" stroke="#e8e8e8" stroke-dasharray="3 4"/><text x="0" y="' + (gy + 4) + '" class="toy-ax">' + (i * 50) + '</text>'; }
+      for (i = 0; i <= 3; i++) { var gy = 108 - i * 50 * k; o += '<line class="t-grid" x1="28" x2="' + (W - 2) + '" y1="' + gy + '" y2="' + gy + '" stroke="#e8e8e8" stroke-dasharray="3 4"/><text x="0" y="' + (gy + 4) + '" class="toy-ax">' + (i * 50) + '</text>'; }
       D.s.forEach(function (name, j) {
         var x = cx(j) - bw / 2, on = j === s.sel, g = D.g[j] * k, m = D.m[j] * k, ob = D.o[j] * k;
         var yg = 108 - g, ym = yg - m, yo = ym - ob;
         o += '<g class="toy-hit" data-i="' + j + '">' +
-          (ob ? '<rect x="' + x + '" y="' + yo + '" width="' + bw + '" height="' + (ob + 4) + '" rx="4" fill="#fff" stroke="#9a9a9a"/>' : "") +
-          (m ? '<rect x="' + x + '" y="' + ym + '" width="' + bw + '" height="' + (m + 6) + '" rx="5" fill="url(#toy-hatch)"/>' : "") +
-          '<rect x="' + x + '" y="' + yg + '" width="' + bw + '" height="' + g + '" rx="5" fill="' + (on ? "#1e1e1e" : "#5a5a5a") + '"' + (on ? ' stroke="#1e1e1e"' : "") + '/>' +
+          (ob ? '<rect class="t-seg t-g2" x="' + x + '" y="' + yo + '" width="' + bw + '" height="' + (ob + 4) + '" rx="4" fill="#fff" stroke="#9a9a9a"/>' : "") +
+          (m ? '<rect class="t-seg t-g1" x="' + x + '" y="' + ym + '" width="' + bw + '" height="' + (m + 6) + '" rx="5" fill="url(#toy-hatch)"/>' : "") +
+          '<rect class="t-seg t-g0' + (on ? " t-on" : "") + '" x="' + x + '" y="' + yg + '" width="' + bw + '" height="' + g + '" rx="5" fill="' + (on ? "#1e1e1e" : "#5a5a5a") + '"' + (on ? ' stroke="#1e1e1e"' : "") + '/>' +
           '<text x="' + cx(j) + '" y="126" text-anchor="middle" class="toy-ax' + (on ? " on" : "") + '">' + name + '</text></g>';
       });
       var t = D.g[s.sel] + D.m[s.sel] + D.o[s.sel];

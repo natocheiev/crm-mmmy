@@ -11,8 +11,14 @@
   <meta name="flow-node" content="LOGIN_ERR">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Дошка · хибна адреса пошти — вайрфрейм</title>
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261202f">
   <link rel="stylesheet" href="_frame.css?v=20261202a">
-  <script src="_frame.js?v=20261202a" defer></script>
+  <!-- Обраний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css (DESIGN.md, «Напрями і вибір») -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="_visual.css?v=20261202f">
+  <script src="_frame.js?v=20261202f" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -50,7 +56,7 @@
 
     <main class="app-main">
 
-      <section class="zone zone-state" aria-labelledby="zs">
+      <section class="zone zone-state" data-state="error" aria-labelledby="zs">
         <p class="zone-label">Стан · Дошка: error — хибна адреса пошти — <b>головна дія: виправити email</b></p>
         <h2 id="zs">Вхід у CRM-MMMY</h2>
         <div class="field"><label for="login-email">Пошта</label><input id="login-email" value="designer@"></div>

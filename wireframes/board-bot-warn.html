@@ -11,8 +11,14 @@
   <meta name="flow-node" content="BOARD_BOT_WARN">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Дошка · бот не бачить чат — вайрфрейм</title>
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261202f">
   <link rel="stylesheet" href="_frame.css?v=20261202a">
-  <script src="_frame.js?v=20261202a" defer></script>
+  <!-- Обраний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css (DESIGN.md, «Напрями і вибір») -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="_visual.css?v=20261202f">
+  <script src="_frame.js?v=20261202f" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -48,16 +54,16 @@
       <!-- Фільтр груп у шапці замість видимої назви екрана (рішення автора 2026-11-19); раніше — зона 1 -->
       <div class="row" role="group" aria-label="Фільтр за групою">
       <button type="button" class="chip" aria-pressed="true">Усі · 10</button>
-      <button type="button" class="chip" aria-pressed="false">Genesis · 5</button>
-      <button type="button" class="chip" aria-pressed="false">Monolead · 4</button>
-      <button type="button" class="chip" aria-pressed="false">Особисте · 1</button>
+      <button type="button" class="chip" data-group="genesis" aria-pressed="false">Genesis · 5</button>
+      <button type="button" class="chip" data-group="monolead" aria-pressed="false">Monolead · 4</button>
+      <button type="button" class="chip" data-group="personal" aria-pressed="false">Особисте · 1</button>
       </div>
       <p class="today">Вівторок, 17 листопада</p>
     </header>
 
     <main class="app-main">
 
-      <section class="zone zone-state" aria-labelledby="zs">
+      <section class="zone zone-state" data-state="error" aria-labelledby="zs">
         <p class="zone-label">Стан · Дошка: попередження — бот не бачить чат, повідомлення можуть губитись — <b>головна дія: полагодити бота</b></p>
         <h2 id="zs">Бот не бачить робочий чат</h2>
         <p class="error-text" role="alert"><b>Бот не отримує нових повідомлень з чату Monolead.</b> Його видалили з чату або ввімкнено privacy mode. Повідомлення, написані, поки бот їх не бачив, перешли боту вручну.</p>
@@ -88,7 +94,7 @@
           <h2 id="z5" class="visually-hidden">Таймер</h2>
           <div class="timer-widget" role="group" aria-label="Таймер">
             <div class="tw-top">
-              <span class="placeholder tw-ico" aria-hidden="true">іконка групи</span>
+              <span class="placeholder tw-ico" data-group="genesis" aria-hidden="true">іконка групи</span>
               <div class="tw-task">
                 <label class="visually-hidden" for="timer-task">Задача для таймера</label>
                 <select id="timer-task" class="tw-select"><option selected>Іконки для мобільного меню</option><option>Допомогти програмісту з експортом SVG</option><option>Банер для email-розсилки</option></select>
@@ -146,20 +152,20 @@
         <div class="kanban">
           <section aria-labelledby="c1">
             <h3 id="c1">Задачі <span class="muted">4</span></h3>
-            <article class="card folder"><span class="folder-tab">Genesis</span>
+            <article class="card folder" data-group="genesis"><span class="folder-tab">Genesis</span>
               <div class="card-top"><h4><a href="task.html">Банер для email-розсилки</a></h4><span class="xp">XP 40</span></div>
               <p class="meta"><span class="tag">~2 год</span></p>
               <a class="btn" href="task-loading.html" aria-label="В роботу: «Банер для email-розсилки»">В роботу</a>
             </article>
-            <article class="card folder"><span class="folder-tab">Genesis</span>
+            <article class="card folder" data-group="genesis"><span class="folder-tab">Genesis</span>
               <div class="card-top"><h4><a href="task.html">Обкладинка для статті в блог</a></h4><span class="xp">XP 20</span></div>
               <p class="meta"><span class="tag">~1 год</span></p>
             </article>
-            <article class="card folder"><span class="folder-tab">Monolead</span>
+            <article class="card folder" data-group="monolead"><span class="folder-tab">Monolead</span>
               <div class="card-top"><h4><a href="task.html">Макет картки товару</a></h4><span class="xp">XP 60</span></div>
               <p class="meta"><span class="tag">~3 год</span></p>
             </article>
-            <article class="card folder"><span class="folder-tab">Особисте</span>
+            <article class="card folder" data-group="personal"><span class="folder-tab">Особисте</span>
               <div class="card-top"><h4><a href="task.html">Записатися до стоматолога</a></h4><span class="xp">XP 5</span></div>
               <p class="meta"><span class="tag">лікар</span><span class="tag">~15 хв</span></p>
             </article>
@@ -167,11 +173,11 @@
 
           <section aria-labelledby="c2">
             <h3 id="c2">В роботі <span class="muted">2</span></h3>
-            <article class="card folder"><span class="folder-tab">Genesis</span>
+            <article class="card folder" data-group="genesis"><span class="folder-tab">Genesis</span>
               <div class="card-top"><h4><a href="task.html">Іконки для мобільного меню</a></h4><span class="xp">XP 100</span></div>
               <p class="meta"><span class="tag">~5 год</span></p>
             </article>
-            <article class="card folder"><span class="folder-tab">Monolead</span>
+            <article class="card folder" data-group="monolead"><span class="folder-tab">Monolead</span>
               <div class="card-top"><h4><a href="task.html">Допомогти програмісту з експортом SVG</a></h4><span class="xp">XP 10</span></div>
               <p class="meta"><span class="tag">Прохання</span><span class="tag">~30 хв</span></p>
             </article>
@@ -179,12 +185,12 @@
 
           <section aria-labelledby="c3">
             <h3 id="c3">На ревʼю <span class="muted">2</span></h3>
-            <article class="card folder"><span class="folder-tab">Genesis</span>
+            <article class="card folder" data-group="genesis"><span class="folder-tab">Genesis</span>
               <div class="card-top"><h4><a href="task.html">Лендинг акції «Чорна п'ятниця»</a></h4><span class="xp">XP 120</span></div>
               <p class="meta"><span class="tag">~6 год</span></p>
               <p class="note">Чекає апрув 2 дні</p>
             </article>
-            <article class="card folder"><span class="folder-tab">Monolead</span>
+            <article class="card folder" data-group="monolead"><span class="folder-tab">Monolead</span>
               <div class="card-top"><h4><a href="task.html">Банер для сторіз</a></h4><span class="xp">XP 20</span></div>
               <p class="meta"><span class="tag">~1 год</span></p>
               <p class="note">Чекає апрув 1 день</p>
@@ -193,12 +199,12 @@
 
           <section aria-labelledby="c4">
             <h3 id="c4">Апрув <span class="muted">2</span></h3>
-            <article class="card folder"><span class="folder-tab">Genesis</span>
+            <article class="card folder" data-group="genesis"><span class="folder-tab">Genesis</span>
               <div class="card-top"><h4><a href="task.html">Сторінка 404</a></h4><span class="xp">XP 30</span></div>
               <p class="meta"></p>
               <p class="note">Закрито сьогодні</p>
             </article>
-            <article class="card folder"><span class="folder-tab">Monolead</span>
+            <article class="card folder" data-group="monolead"><span class="folder-tab">Monolead</span>
               <div class="card-top"><h4><a href="task.html">Пост для каналу</a></h4><span class="xp">XP 15</span></div>
               <p class="meta"></p>
               <p class="note">Закрито сьогодні</p>

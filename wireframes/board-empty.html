@@ -11,8 +11,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Дошка · порожній — вайрфрейм</title>
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261202f">
   <link rel="stylesheet" href="_frame.css?v=20261202a">
-  <script src="_frame.js?v=20261202a" defer></script>
+  <!-- Обраний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css (DESIGN.md, «Напрями і вибір») -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="_visual.css?v=20261202f">
+  <script src="_frame.js?v=20261202f" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -47,9 +53,9 @@
       <!-- Фільтр груп у шапці замість видимої назви екрана (рішення автора 2026-11-19); раніше — зона 1 -->
       <div class="row" role="group" aria-label="Фільтр за групою">
       <button type="button" class="chip" aria-pressed="true">Усі · 0</button>
-      <button type="button" class="chip" aria-pressed="false">Genesis · 0</button>
-      <button type="button" class="chip" aria-pressed="false">Monolead · 0</button>
-      <button type="button" class="chip" aria-pressed="false">Особисте · 0</button>
+      <button type="button" class="chip" data-group="genesis" aria-pressed="false">Genesis · 0</button>
+      <button type="button" class="chip" data-group="monolead" aria-pressed="false">Monolead · 0</button>
+      <button type="button" class="chip" data-group="personal" aria-pressed="false">Особисте · 0</button>
       </div>
       <p class="today">Вівторок, 17 листопада</p>
     </header>
@@ -59,7 +65,7 @@
 
       <div class="split split-today">
         <!-- Зона 3. Що вже зроблено сьогодні (sitemap.md, «Головний екран»: «що вже зроблено сьогодні») -->
-        <aside class="zone" aria-labelledby="z3">
+        <aside class="zone" data-state="empty-today" aria-labelledby="z3">
           <p class="zone-label">Зона 3 · Сьогодні — <b>головна дія: відкрити підсумок дня</b></p>
           <h2 id="z3">Сьогодні ще нічого не закрито</h2>
           <p class="muted">Закриєш задачу — тут зʼявиться, скільки XP і часу на неї пішло.</p>
@@ -91,7 +97,7 @@
 
       <div class="split split-incoming">
         <!-- Зона 2. Можливі задачі і стан джерел (sitemap.md: лічильник зверху дошки; Джерело — час синхронізації [?]) -->
-        <section class="zone zone-incoming" aria-labelledby="z2">
+        <section class="zone zone-incoming" data-state="empty-sources" aria-labelledby="z2">
         <p class="zone-label">Зона 2 · Вхідне з Telegram і стан джерел — <b>головна дія: розібрати можливі задачі</b></p>
         <div class="incoming-head">
           <h2 id="z2">Підключи джерела — і задачі зберуться самі</h2>
@@ -118,8 +124,12 @@
       <section class="kanban-wrap" aria-labelledby="z4">
         <h2 id="z4" class="visually-hidden">Задачі з Trello, Telegram і особисте за статусами</h2>
         <div class="kanban">
-          <section aria-labelledby="c1">
+          <section aria-labelledby="c1" data-state="empty">
             <h3 id="c1">Задачі <span class="muted">0</span></h3>
+            <!-- Плейсхолдер ілюстрації порожнього стану: сюжет підписано, власні візуали — урок 7 -->
+            <figure class="plot" role="img" aria-label="Місце для ілюстрації: чотири порожні наліпки — хрест, крапля, серце й зірка — лише контуром, ще нічим не заповнені">
+              <figcaption><span class="plot-label">Ілюстрація — урок 7</span> Чотири порожні наліпки — хрест, крапля, серце й зірка — лише контуром, розкидані по колонці й трохи наповзають одна на одну. Задачі зʼявляться — і фігури заллються кольором.</figcaption>
+            </figure>
             <p class="muted">Додай задачу або підключи джерело</p>
             <p><a class="btn" href="capture-loading.html">Додати свою задачу</a></p>
           </section>

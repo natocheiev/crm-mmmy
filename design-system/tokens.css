@@ -1,108 +1,109 @@
 /*
-  CRM-MMMY — дизайн-токени напряму «Ліс» (рішення автора, 2026-12-02).
+  CRM-MMMY — дизайн-токени напряму «Фігури» (рішення автора, 2026-12-02; до того активним був Ліс —
+  його токени в історії git, коміт bc64fc6).
   Звідки кожне значення — DESIGN.md, розділ «Напрями і вибір».
   Екрани беруть значення тільки звідси. Пласкі змінні, один блок :root, без посилань на інші змінні.
   Статус ніколи не позначаємо лише кольором: поруч завжди текст або іконка.
 */
 :root {
   /* ——— Колір: основа ——— */
-  --color-bg: #0F3B2E;               /* тло екрана: темно-зелене поле */
-  --color-surface: #17503F;          /* колонки, плитки, діаграма */
-  --color-surface-raised: #1E5E4A;   /* поле вводу, меню поверх поверхні */
-  --color-border: #2E6B56;           /* розділювачі, рамка поля вводу */
-  --color-text: #F3EEDC;             /* основний текст: кремовий */
-  --color-text-muted: #CDE6B4;       /* другорядний текст, підписи */
-  --color-focus: #D7F171;            /* кільце фокусу */
+  --color-bg: #FBF3E6;               /* тло екрана: кремове */
+  --color-tile: #F1E6D3;             /* плитки, колонки, фільтри, теги */
+  --color-surface: #FFFCF6;          /* картки задач, поле вводу, діаграма */
+  --color-border: #DCCDB4;           /* розділювачі (декор, не межа елемента) */
+  --color-border-strong: #8A8070;    /* рамка поля вводу і контурних кнопок: межа елемента, 3:1 */
+  --color-text: #141414;             /* основний текст */
+  --color-text-muted: #5E574C;       /* другорядний текст, підписи */
+  --color-focus: #141414;            /* кільце фокусу */
 
   /* ——— Колір: основний і акцентний ——— */
-  --color-primary: #D7F171;          /* основний: головна дія, активний фільтр — лайм */
-  --color-on-primary: #0F3B2E;
-  --color-accent: #F3EEDC;           /* акцентний: лічильник Можливих задач, підсвітка важливого — кремова капсула */
-  --color-on-accent: #0F3B2E;
+  --color-primary: #141414;          /* основний: головна дія, активний фільтр, навігація — чорний якір */
+  --color-on-primary: #FFFCF6;
+  --color-primary-soft: #2A2A2A;     /* наведення на чорне, неактивні пункти навігації */
+  --color-on-primary-muted: #CFC6B6; /* другорядний текст на чорному */
+  --color-accent: #9AAB63;           /* акцентний: лічильник Можливих задач (оливкова зірка), завершене */
+  --color-on-accent: #141414;
 
-  /* ——— Колір: нейтральні (зелена шкала) ——— */
-  --color-neutral-950: #0A2A21;
-  --color-neutral-900: #0F3B2E;
-  --color-neutral-800: #17503F;
-  --color-neutral-700: #1E5E4A;
-  --color-neutral-600: #2E6B56;
-  --color-neutral-400: #6F9A86;
-  --color-neutral-200: #CDE6B4;
-  --color-neutral-50: #F3EEDC;
+  /* ——— Колір: нейтральні (тепла шкала) ——— */
+  --color-neutral-0: #FFFCF6;
+  --color-neutral-50: #FBF3E6;
+  --color-neutral-100: #F1E6D3;
+  --color-neutral-200: #DCCDB4;
+  --color-neutral-500: #8A8070;
+  --color-neutral-700: #5E574C;
+  --color-neutral-900: #141414;
 
-  /* ——— Колір: групи (картка залита кольором групи; іконка групи завжди поруч з назвою) ——— */
-  --color-group-genesis: #F3EEDC;
-  --color-on-group-genesis: #0F3B2E;
-  --color-group-monolead: #8FD694;
-  --color-on-group-monolead: #0F3B2E;
-  --color-group-personal: #276B4E;
-  --color-on-group-personal: #F3EEDC;
+  /* ——— Колір: групи. Фігура-наліпка групи на картці; назва й іконка групи завжди поруч ——— */
+  --color-group-genesis: #F5D867;
+  --color-group-monolead: #B6CAEB;
+  --color-group-personal: #F5B8DB;
+  --color-on-group: #141414;
 
   /* ——— Колір: статуси сутностей (sitemap.md). Фон чипа і текст на ньому ——— */
   /* Задача: Задачі → В роботі → На ревʼю → Апрув */
-  --status-task-todo-bg: #2E6B56;
-  --status-task-todo-text: #F3EEDC;
-  --status-task-progress-bg: #F4D35E;
-  --status-task-progress-text: #0F3B2E;
-  --status-task-review-bg: #A9D6F5;
-  --status-task-review-text: #0F3B2E;
-  --status-task-approved-bg: #D7F171;
-  --status-task-approved-text: #0F3B2E;
+  --status-task-todo-bg: #F1E6D3;
+  --status-task-todo-text: #141414;
+  --status-task-progress-bg: #F9D3AE;
+  --status-task-progress-text: #141414;
+  --status-task-review-bg: #CDE5D3;
+  --status-task-review-text: #141414;
+  --status-task-approved-bg: #9AAB63;
+  --status-task-approved-text: #141414;
   /* Можлива задача: нова → перетворена на задачу / відхилена */
-  --status-candidate-new-bg: #F3EEDC;
-  --status-candidate-new-text: #0F3B2E;
-  --status-candidate-converted-bg: #D7F171;
-  --status-candidate-converted-text: #0F3B2E;
-  --status-candidate-rejected-bg: #17503F;
-  --status-candidate-rejected-text: #CDE6B4;
+  --status-candidate-new-bg: #141414;
+  --status-candidate-new-text: #FFFCF6;
+  --status-candidate-converted-bg: #9AAB63;
+  --status-candidate-converted-text: #141414;
+  --status-candidate-rejected-bg: #FBF3E6;
+  --status-candidate-rejected-text: #5E574C;
   /* Джерело [?]: підключено / помилка синхронізації / відключено */
-  --status-source-connected-bg: #D7F171;
-  --status-source-connected-text: #0F3B2E;
-  --status-source-error-bg: #FFA48F;
-  --status-source-error-text: #0F3B2E;
-  --status-source-off-bg: #17503F;
-  --status-source-off-text: #CDE6B4;
+  --status-source-connected-bg: #F1E6D3;
+  --status-source-connected-text: #141414;
+  --status-source-error-bg: #FDE7E0;
+  --status-source-error-text: #9E3422;
+  --status-source-off-bg: #FBF3E6;
+  --status-source-off-text: #5E574C;
   /* Запис часу: іде → зупинено */
-  --status-time-running-bg: #F4D35E;
-  --status-time-running-text: #0F3B2E;
-  --status-time-stopped-bg: #2E6B56;
-  --status-time-stopped-text: #F3EEDC;
+  --status-time-running-bg: #F9D3AE;
+  --status-time-running-text: #141414;
+  --status-time-stopped-bg: #F1E6D3;
+  --status-time-stopped-text: #141414;
   /* День [?]: настрій не вибрано → триває → підсумовано */
-  --status-day-nomood-bg: #F4D35E;
-  --status-day-nomood-text: #0F3B2E;
-  --status-day-ongoing-bg: #A9D6F5;
-  --status-day-ongoing-text: #0F3B2E;
-  --status-day-summed-bg: #D7F171;
-  --status-day-summed-text: #0F3B2E;
+  --status-day-nomood-bg: #141414;
+  --status-day-nomood-text: #FFFCF6;
+  --status-day-ongoing-bg: #CDE5D3;
+  --status-day-ongoing-text: #141414;
+  --status-day-summed-bg: #9AAB63;
+  --status-day-summed-text: #141414;
   /* Нагорода: бажана → доступна → отримана */
-  --status-reward-wanted-bg: #2E6B56;
-  --status-reward-wanted-text: #F3EEDC;
-  --status-reward-available-bg: #F4D35E;
-  --status-reward-available-text: #0F3B2E;
-  --status-reward-got-bg: #D7F171;
-  --status-reward-got-text: #0F3B2E;
+  --status-reward-wanted-bg: #F1E6D3;
+  --status-reward-wanted-text: #141414;
+  --status-reward-available-bg: #141414;
+  --status-reward-available-text: #FFFCF6;
+  --status-reward-got-bg: #9AAB63;
+  --status-reward-got-text: #141414;
   /* Ачівка: не отримана → отримана */
-  --status-achievement-locked-bg: #17503F;
-  --status-achievement-locked-text: #CDE6B4;
-  --status-achievement-got-bg: #D7F171;
-  --status-achievement-got-text: #0F3B2E;
+  --status-achievement-locked-bg: #FBF3E6;
+  --status-achievement-locked-text: #5E574C;
+  --status-achievement-got-bg: #9AAB63;
+  --status-achievement-got-text: #141414;
   /* Ціль [?]: активна → досягнута */
-  --status-goal-active-bg: #A9D6F5;
-  --status-goal-active-text: #0F3B2E;
-  --status-goal-done-bg: #D7F171;
-  --status-goal-done-text: #0F3B2E;
+  --status-goal-active-bg: #CDE5D3;
+  --status-goal-active-text: #141414;
+  --status-goal-done-bg: #9AAB63;
+  --status-goal-done-text: #141414;
 
   /* ——— Колір: стан помилки (спокійно, але прямо: пара 4) ——— */
-  --color-error: #FFA48F;            /* фон плашки помилки, рамка поля з помилкою */
-  --color-on-error: #0F3B2E;
-  --color-error-text: #FFC2B5;       /* текст помилки прямо на тлі чи поверхні */
+  --color-error: #FDE7E0;            /* фон плашки помилки: світлий корал з рамкою кольору тексту помилки — не плутається з рожевим «Особистого» */
+  --color-on-error: #141414;
+  --color-error-text: #9E3422;       /* текст, іконка і рамка помилки */
 
   /* ——— Шрифти ——— */
-  --font-display: "Rubik", system-ui, sans-serif;   /* заголовки й числа */
-  --font-body: "Rubik", system-ui, sans-serif;      /* текст */
+  --font-display: "Jost", system-ui, sans-serif;          /* заголовки й числа */
+  --font-body: "Nunito Sans", system-ui, sans-serif;      /* текст */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
-  --font-weight-bold: 600;
+  --font-weight-bold: 700;
   --font-size-xs: 12px;
   --font-size-sm: 13px;
   --font-size-md: 15px;
@@ -112,30 +113,41 @@
   --font-size-3xl: 40px;
   --line-height-tight: 1.15;
   --line-height-body: 1.45;
-  /* Ключові числа: лічильник, XP дня, таймер */
-  --font-num-key-family: "Rubik", system-ui, sans-serif;
+  /* Ключові числа: лічильник, підсумок дня, таймер */
+  --font-num-key-family: "Jost", system-ui, sans-serif;
   --font-num-key-size: 52px;
+  --font-num-key-size-sm: 30px;      /* ключові числа в ряду плиток («Сьогодні», таймер) */
   --font-num-key-weight: 500;
-  --font-num-key-tracking: -0.02em;
+  --font-num-key-tracking: -0.03em;
   --font-num-key-variant: tabular-nums lining-nums;
-  /* Цифри в таблиці і списках: XP на картці, години, підсумки */
-  --font-num-table-family: "Rubik", system-ui, sans-serif;
-  --font-num-table-size: 15px;
-  --font-num-table-weight: 500;
+  /* Цифри в таблиці і списках: XP на картці, години, час синхронізації */
+  --font-num-table-family: "Nunito Sans", system-ui, sans-serif;
+  --font-num-table-size: 13px;
+  --font-num-table-weight: 700;
   --font-num-table-variant: tabular-nums lining-nums;
 
   /* ——— Форма: радіуси ——— */
   --radius-sm: 12px;
-  --radius-input: 20px;
-  --radius-card: 28px;
-  --radius-column: 32px;
-  --radius-frame: 32px;
+  --radius-input: 16px;
+  --radius-card: 20px;
+  --radius-tile: 26px;
+  --radius-frame: 28px;
   --radius-pill: 999px;
 
-  /* ——— Форма: тіні (на темному — лише для того, що лежить поверх) ——— */
+  /* ——— Форма: фігури-наліпки груп і лічильника (маски) ——— */
+  --shape-genesis: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M37%208%20H63%20V37%20H92%20V63%20H63%20V92%20H37%20V63%20H8%20V37%20H37Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E");
+  --shape-monolead: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%206%20C68%2028%2088%2046%2088%2064%20C88%2083%2071%2095%2050%2095%20C29%2095%2012%2083%2012%2064%20C12%2046%2032%2028%2050%206Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E");
+  --shape-personal: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%2090%20C20%2068%205%2050%205%2032%20C5%2017%2017%207%2030%207%20C39%207%2046%2012%2050%2020%20C54%2012%2061%207%2070%207%20C83%207%2095%2017%2095%2032%20C95%2050%2080%2068%2050%2090Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E");
+  --shape-accent: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50.0%2C5.0%20L61.7%2C21.7%20L81.8%2C18.2%20L78.3%2C38.3%20L95.0%2C50.0%20L78.3%2C61.7%20L81.8%2C81.8%20L61.7%2C78.3%20L50.0%2C95.0%20L38.3%2C78.3%20L18.2%2C81.8%20L21.7%2C61.7%20L5.0%2C50.0%20L21.7%2C38.3%20L18.2%2C18.2%20L38.3%2C21.7Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E");
+  --shape-genesis-rotate: -6deg;
+  --shape-monolead-rotate: 8deg;
+  --shape-personal-rotate: -10deg;
+  --shape-accent-rotate: 12deg;
+
+  /* ——— Форма: тіні (на світлому — мʼякі, лише для того, що піднято) ——— */
   --shadow-none: none;
-  --shadow-raised: 0 8px 24px rgba(5, 26, 20, 0.45);
-  --shadow-overlay: 0 16px 48px rgba(5, 26, 20, 0.6);
+  --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.06);
+  --shadow-raised: 0 8px 24px rgba(20, 20, 20, 0.10);
 
   /* ——— Форма: відступи ——— */
   --space-1: 4px;
@@ -149,13 +161,22 @@
   --space-12: 48px;
   --space-16: 64px;
 
+  /* ——— Іконки: Solar linear, у кольоровому колі або фігурі ——— */
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --icon-badge-size: 40px;           /* коло чи фігура під іконкою */
+
   /* ——— Графік ——— */
-  --chart-bg: #17503F;
-  --chart-series-genesis: #F3EEDC;
-  --chart-series-monolead: #8FD694;
-  --chart-series-personal: #276B4E;
-  --chart-series-outline: #F3EEDC;   /* обведення 1.5 px на стовпчиках: Особисте майже зливається з тлом */
-  --chart-label: #F3EEDC;            /* значення і назви серій */
-  --chart-axis-label: #CDE6B4;       /* підписи осей */
-  --chart-grid: #2E6B56;
+  --chart-bg: #FFFCF6;
+  --chart-series-genesis: #F5D867;
+  --chart-series-monolead: #B6CAEB;
+  --chart-series-personal: #F5B8DB;
+  --chart-series-outline: #141414;   /* обведення 1.5 px: пастельні серії на світлому не дають 3:1 */
+  --chart-highlight: #141414;        /* вибраний стовпчик, лінія, маркер */
+  --chart-muted: #8A8070;            /* невибрані стовпчики */
+  --chart-muted-soft: #DCCDB4;       /* вихідні дні, фон-доріжка: декор, поруч завжди підпис */
+  --chart-label: #141414;            /* значення і назви серій */
+  --chart-axis-label: #5E574C;       /* підписи осей */
+  --chart-grid: #DCCDB4;
 }

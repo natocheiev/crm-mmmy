@@ -1,0 +1,275 @@
+/* Обраний напрям «Фігури» поверх сірого каркаса _frame.css.
+   Підключено лише на екранах, перенесених на візуал (зараз — Дошка і всі її стани).
+   Колір, шрифт, форма, тіні й відступи — тільки var() з design-system/tokens.css; значень тут немає.
+   Іконки — Solar linear з design-system/icons/ (DESIGN.md, «Напрями і вибір» → «Іконки»).
+   Статус ніколи не лише кольором: поруч текст або іконка. */
+
+/* ---------- 1. Сірі змінні каркаса → токени напряму ---------- */
+:root {
+  --wf-bg: var(--color-neutral-100);
+  --wf-paper: var(--color-surface);
+  --wf-zone: var(--color-tile);
+  --wf-fill: var(--color-tile);
+  --wf-line: var(--color-border);
+  --wf-line-strong: var(--color-border-strong);
+  --wf-text: var(--color-text);
+  --wf-muted: var(--color-text-muted);
+  --wf-note: var(--color-text-muted);
+  --wf-canvas: var(--color-bg);
+  --wf-anchor: var(--color-primary);
+  --wf-anchor-soft: var(--color-primary-soft);
+  --wf-card-line: var(--color-border);
+  --wf-gap: var(--space-4);
+  --r-xl: var(--radius-frame); --r-lg: var(--radius-tile); --r-md: var(--radius-card); --r-sm: var(--radius-sm); --r-pill: var(--radius-pill);
+}
+html { background: var(--color-neutral-100); }
+body { font-family: var(--font-body); color: var(--color-text); }
+::selection { background: var(--color-group-genesis); color: var(--color-on-group); }
+.device { background: var(--color-bg); }
+.device h1, .device h2, .device h3, .device h4 { font-family: var(--font-display); font-weight: var(--font-weight-medium); letter-spacing: 0; }
+a { color: var(--color-text); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.tw-list, .device { scrollbar-color: var(--color-border-strong) transparent; }
+
+/* ---------- 2. Іконки Solar: маска з файлу набору, колір — колір тексту ---------- */
+.device .app-nav a::before, .device .nav-toggle::before, .chip[data-group]::before, .folder-tab::before,
+.tw-play::before, .zone[data-state] h2::before, .zone-state[data-state] h2::before, .kanban [data-state] h3::before, .error-text::before, .tw-ico::after {
+  content: ""; flex: none; display: inline-block; width: var(--icon-size-md); height: var(--icon-size-md);
+  background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+}
+.app-nav .ico, .tw-play svg { display: none; }
+.nav-toggle { --ico: url("../design-system/icons/sidebar-minimalistic-linear.svg"); }
+.app-nav a.nav-add { --ico: url("../design-system/icons/add-circle-linear.svg"); }
+.app-nav a[data-key="board"] { --ico: url("../design-system/icons/widget-4-linear.svg"); }
+.app-nav a[data-key="inbox"] { --ico: url("../design-system/icons/inbox-linear.svg"); }
+.app-nav a[data-key="day"] { --ico: url("../design-system/icons/calendar-mark-linear.svg"); }
+.app-nav a[data-key="rewards"] { --ico: url("../design-system/icons/cup-star-linear.svg"); }
+.app-nav a[data-key="sources"] { --ico: url("../design-system/icons/link-round-linear.svg"); }
+.app-nav a[data-key="theme"] { --ico: url("../design-system/icons/pallete-2-linear.svg"); }
+.app-nav a.nav-logo::before { display: none; }
+.app-nav a.nav-add::before { width: var(--icon-size-lg); height: var(--icon-size-lg); }
+[data-group="genesis"] { --ico: url("../design-system/icons/case-round-linear.svg"); --g: var(--color-group-genesis); --shape: var(--shape-genesis); --rot: var(--shape-genesis-rotate); }
+[data-group="monolead"] { --ico: url("../design-system/icons/chat-round-dots-linear.svg"); --g: var(--color-group-monolead); --shape: var(--shape-monolead); --rot: var(--shape-monolead-rotate); }
+[data-group="personal"] { --ico: url("../design-system/icons/home-smile-linear.svg"); --g: var(--color-group-personal); --shape: var(--shape-personal); --rot: var(--shape-personal-rotate); }
+
+/* ---------- 3. Навігація — чорний якір ---------- */
+.app-nav { background: var(--color-primary); color: var(--color-on-primary); }
+.app-nav a, .nav-logo { color: var(--color-on-primary); }
+.nav-logo { font-family: var(--font-display); font-weight: var(--font-weight-medium); }
+.logo-mark { background: var(--color-surface); color: var(--color-text); font-family: var(--font-display); border-radius: var(--radius-sm); }
+.nav-toggle { border-color: var(--color-primary-soft); color: var(--color-on-primary-muted); }
+.nav-toggle:hover { background: var(--color-primary-soft); color: var(--color-on-primary); }
+.nav-items a, .nav-bottom a { background: var(--color-primary-soft); color: var(--color-on-primary); }
+.nav-items a:hover, .nav-bottom a:hover { background: var(--color-neutral-700); }
+.nav-items a[aria-current="page"], .nav-bottom a[aria-current="page"] { background: var(--color-surface); color: var(--color-text); }
+.nav-items a.nav-add { background: var(--color-surface); color: var(--color-text); }
+.nav-bottom { border-top-color: var(--color-primary-soft); }
+.count { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-primary); font-family: var(--font-num-table-family); font-weight: var(--font-num-table-weight); font-variant-numeric: var(--font-num-table-variant); }
+html.nav-wide .count { background: transparent; color: var(--color-on-primary-muted); }
+html.nav-wide a[aria-current="page"] .count { color: var(--color-text-muted); }
+
+/* ---------- 4. Шапка і фільтр груп ---------- */
+.app-header .today { background: var(--color-surface); border-color: var(--color-border); color: var(--color-text-muted); }
+button, a.btn { font-family: var(--font-body); font-weight: var(--font-weight-bold); border-radius: var(--radius-pill); }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); background: var(--color-tile); border: 0; color: var(--color-text); }
+.chip[data-group] { background: var(--g); color: var(--color-on-group); }
+.chip[data-group]::before { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--color-primary); color: var(--color-on-primary); }
+.chip:hover:not([aria-pressed="true"]):not([aria-selected="true"]) { box-shadow: var(--shadow-raised); }
+
+/* ---------- 5. Кнопки: однакові на всіх сторінках ---------- */
+a.btn, button:not(.chip):not(.nav-toggle):not(.tw-play) { background: transparent; color: var(--color-text); border: 1.5px solid var(--color-text); padding: var(--space-2) var(--space-4); }
+a.btn.primary, button.primary { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
+a.btn:hover, button:not(.chip):not(.nav-toggle):not(.tw-play):hover { box-shadow: var(--shadow-raised); }
+.card .btn { padding: var(--space-1) var(--space-3); font-size: var(--font-size-xs); }
+
+/* ---------- 6. Зони: плитки на кремовому ---------- */
+.zone { background: var(--color-surface); border: 0; border-radius: var(--radius-tile); box-shadow: var(--shadow-card); }
+.zone-label { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.zone-label b { color: var(--color-text-muted); }
+.zone h2 { font-size: var(--font-size-lg); }
+.muted, .hint, .tw-sub, .tw-count, .tw-all { color: var(--color-text-muted); }
+.zone-state { border: 1.5px solid var(--color-primary); }
+.tag { background: var(--color-tile); color: var(--color-text); font-size: var(--font-size-xs); }
+
+/* ---------- 7. Ключові числа: однакові всюди ---------- */
+.stat-num, .stats b, .tw-time b, .toy-big, .big {
+  font-family: var(--font-num-key-family); font-weight: var(--font-num-key-weight);
+  letter-spacing: var(--font-num-key-tracking); font-variant-numeric: var(--font-num-key-variant);
+}
+.stat-num { font-size: var(--font-num-key-size); }
+.stats b, .tw-time b, .toy-big { font-size: var(--font-num-key-size-sm); }
+.stats > div { background: var(--color-tile); border-radius: var(--radius-card); }
+.stats span { color: var(--color-text-muted); }
+/* цифри в списках і таблицях */
+.xp, .sp-time, .kanban h3 .muted, .toy-trio b, .tw-count {
+  font-family: var(--font-num-table-family); font-weight: var(--font-num-table-weight); font-variant-numeric: var(--font-num-table-variant);
+}
+.xp { font-size: var(--font-num-table-size); color: var(--color-text); }
+
+/* сегментна смуга XP за сьогодні */
+.seg .dark { background: var(--color-primary); color: var(--color-on-primary); }
+.seg .mid { background: var(--color-accent); color: var(--color-on-accent); }
+.seg .rest { background: repeating-linear-gradient(135deg, var(--color-tile) 0 6px, var(--color-surface) 6px 12px); color: var(--color-text-muted); box-shadow: inset 0 0 0 1px var(--color-border); }
+
+/* ---------- 8. Лічильник Можливих задач — число на оливковій зірці ---------- */
+.zone-incoming .stat-num { position: relative; isolation: isolate; display: inline-grid; place-items: center; min-width: calc(var(--font-num-key-size) * 1.7); aspect-ratio: 1; color: var(--color-on-accent); }
+.zone-incoming .stat-num::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-accent); -webkit-mask: var(--shape-accent) center / contain no-repeat; mask: var(--shape-accent) center / contain no-repeat; transform: rotate(var(--shape-accent-rotate)); }
+.zone-incoming .stat-label { color: var(--color-text); }
+
+/* стан джерел: назва | час — статуси джерела */
+.sync-pair { color: var(--color-text); }
+.sync-pair > span:not(.visually-hidden) { background: var(--status-source-connected-bg); color: var(--status-source-connected-text); }
+.sync-pair .sp-time { background: var(--color-surface) !important; box-shadow: 0 0 0 4px var(--color-surface); }
+.sync-pair.is-error > span:not(.visually-hidden) { background: var(--status-source-error-bg); color: var(--status-source-error-text); outline: 0; }
+.sync-pair.is-error .sp-time { color: var(--color-error-text); outline: 1.5px solid var(--color-error-text); outline-offset: -1.5px; }
+.sync-pair.is-off > span:not(.visually-hidden) { background: var(--status-source-off-bg); color: var(--status-source-off-text); outline: 1px solid var(--color-border-strong); outline-offset: -1px; }
+.sync-pair.is-wait .sp-time { color: var(--color-text-muted); }
+
+/* ---------- 9. Таймер ---------- */
+.placeholder.tw-ico { position: relative; isolation: isolate; width: var(--icon-badge-size); height: var(--icon-badge-size); background: transparent; color: var(--color-on-group); font-size: 0; padding: 0; display: grid; place-items: center; border-radius: 0; }
+.tw-ico::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--g, var(--color-tile)); -webkit-mask: var(--shape, none) center / contain no-repeat; mask: var(--shape, none) center / contain no-repeat; transform: rotate(var(--rot, 0deg)); border-radius: var(--radius-pill); }
+.tw-ico:not([data-group])::before { -webkit-mask: none; mask: none; }
+.tw-ico:not([data-group])::after { display: none; }
+.tw-ico[data-group]::after { position: relative; }
+.tw-select { font-family: var(--font-display); color: var(--color-text); }
+.tw-time span { color: var(--color-text-muted); }
+.tw-status { display: inline-block; padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--status-time-stopped-bg); color: var(--status-time-stopped-text); }
+.timer-widget.is-running .tw-status { background: var(--status-time-running-bg); color: var(--status-time-running-text); }
+.tw-play { background: var(--color-primary); color: var(--color-on-primary); --ico: url("../design-system/icons/play-linear.svg"); }
+.tw-play[aria-pressed="true"] { --ico: url("../design-system/icons/pause-linear.svg"); }
+.tw-play::before { width: var(--icon-size-lg); height: var(--icon-size-lg); }
+.tw-play[disabled] { background: var(--color-tile); color: var(--color-text-muted); }
+.tw-note { border-top-color: var(--color-border); }
+input[type="radio"], input[type="checkbox"], progress { accent-color: var(--color-primary); }
+
+/* ---------- 10. Поля вводу ---------- */
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { background: var(--color-surface); color: var(--color-text); border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-input); font-family: var(--font-body); }
+.tw-select { border: 0; background: transparent; }
+
+/* ---------- 11. Kanban: колонки-плитки, статус колонки — чип зі словом, картки з наліпкою групи ---------- */
+.kanban-wrap .kanban > section { background: var(--color-tile); border-radius: var(--radius-tile); }
+.kanban h3 { justify-self: start; display: inline-flex; gap: var(--space-2); align-items: center; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); font-size: var(--font-size-md); }
+.kanban h3 .muted { color: inherit; }
+.kanban [aria-labelledby="c1"] h3 { background: var(--status-task-todo-bg); color: var(--status-task-todo-text); box-shadow: inset 0 0 0 1.5px var(--color-border-strong); }
+.kanban [aria-labelledby="c2"] h3 { background: var(--status-task-progress-bg); color: var(--status-task-progress-text); }
+.kanban [aria-labelledby="c3"] h3 { background: var(--status-task-review-bg); color: var(--status-task-review-text); }
+.kanban [aria-labelledby="c4"] h3 { background: var(--status-task-approved-bg); color: var(--status-task-approved-text); }
+.card { background: var(--color-surface); border: 0; border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.card h4 { font-family: var(--font-display); font-size: var(--font-size-md); font-weight: var(--font-weight-medium); }
+.card .note { color: var(--color-text-muted); }
+/* вушко папки — колір групи, іконка і назва групи */
+.folder-tab { display: inline-flex; align-items: center; gap: var(--space-1); background: var(--g, var(--color-surface)); color: var(--color-on-group); border: 0; font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); letter-spacing: 0; padding-left: var(--space-2); }
+.folder-tab::before { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.folder-tab::after { display: none; }
+.card.folder { border-top-left-radius: 0; overflow: visible; }
+/* наліпка-фігура групи в правому нижньому куті картки */
+.card.folder[data-group]::after { content: ""; position: absolute; right: var(--space-3); bottom: var(--space-3); width: calc(var(--icon-badge-size) * .7); height: calc(var(--icon-badge-size) * .7); background: var(--g); -webkit-mask: var(--shape) center / contain no-repeat; mask: var(--shape) center / contain no-repeat; transform: rotate(var(--rot)); pointer-events: none; }
+.card.folder .meta { padding-right: var(--icon-badge-size); }
+
+/* ---------- 12. Стани: помилка, відключено, порожньо — іконка з набору; ілюстрація — підписаний плейсхолдер ---------- */
+.zone[data-state] h2, .zone-state[data-state] h2, .kanban [data-state] h3 { display: flex; align-items: center; gap: var(--space-2); }
+/* помилка без плашки (джерело не відповідає): іконка і колір помилки на заголовку; з плашкою — іконка в плашці, заголовок звичайний */
+.zone[data-state="error"]:not(:has(.error-text)) h2 { color: var(--color-error-text); --ico: url("../design-system/icons/danger-circle-linear.svg"); }
+.zone-state[data-state="error"]:has(.error-text) h2::before { display: none; }
+.zone-state .error-text { margin-top: var(--space-2); }
+.zone-state[data-state="off"] h2 { --ico: url("../design-system/icons/cloud-cross-linear.svg"); }
+.zone[data-state="empty-today"] h2 { --ico: url("../design-system/icons/star-shine-linear.svg"); }
+.zone[data-state="empty-sources"] h2 { --ico: url("../design-system/icons/link-round-linear.svg"); }
+.kanban [data-state="empty"] h3::before { --ico: url("../design-system/icons/inbox-linear.svg"); width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.kanban [data-state="empty"] h3 { display: inline-flex; }
+.error-text { display: flex; gap: var(--space-2); align-items: flex-start; background: var(--color-error); color: var(--color-on-error); border: 0; border-radius: var(--radius-card); padding: var(--space-3) var(--space-4); --ico: url("../design-system/icons/danger-triangle-linear.svg"); }
+.error-text b { font-weight: var(--font-weight-bold); }
+/* плейсхолдер ілюстрації: рамка з підписом сюжету */
+.plot, .placeholder.ph-box { margin: 0; display: grid; gap: var(--space-2); align-content: end; min-height: calc(var(--space-16) * 2); padding: var(--space-4); background: var(--color-tile); color: var(--color-text); border: 2px dashed var(--color-border-strong); border-radius: var(--radius-card); font-size: var(--font-size-sm); text-align: left; place-items: initial; }
+.plot figcaption { line-height: var(--line-height-body); }
+.plot-label, .placeholder.ph-box::before { display: block; font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); color: var(--color-text-muted); }
+.placeholder.ph-box::before { content: "Ілюстрація — урок 7"; }
+/* заглушки завантаження — плитки того самого тону */
+.placeholder { background: var(--color-tile); color: var(--color-text-muted); }
+
+/* ---------- 13. Панель приладів — графік у кольорах напряму ---------- */
+.toy-tabs .chip { font-size: var(--font-size-xs); }
+.toy-svg { font-family: var(--font-body); }
+.toy-ax { fill: var(--chart-axis-label); }
+.toy-ax.on, .toy-row.on, .toy-val.on { fill: var(--chart-label); }
+.toy-row { fill: var(--chart-label); }
+.toy-val { fill: var(--chart-axis-label); }
+.toy-pill { fill: var(--chart-label); } .toy-pill.on, .toy-badge { fill: var(--color-on-primary); }
+.toy-sub, .toy-trio span, .toy-title { color: var(--color-text-muted); }
+.toy-svg .t-bar { fill: var(--chart-muted); }
+.toy-svg .t-bar.t-soft { fill: var(--chart-muted-soft); }
+.toy-svg .t-bar.t-on, .toy-svg .t-dot, .toy-svg .t-badge-bg { fill: var(--chart-highlight); }
+.toy-svg .t-dot.t-soft { fill: var(--chart-muted-soft); }
+.toy-svg .t-avg, .toy-svg .t-grid { stroke: var(--chart-grid); }
+.toy-svg .t-line { stroke: var(--chart-highlight); }
+.toy-svg .t-line-muted { stroke: var(--chart-muted-soft); }
+.toy-svg .t-marker { stroke: var(--chart-highlight); }
+.toy-svg .t-current { stroke: var(--chart-axis-label); }
+/* серії груп: колір групи + обведення, бо пастель на світлому не дає 3:1 */
+.toy-svg .t-g0 { fill: var(--chart-series-genesis); }
+.toy-svg .t-g1 { fill: var(--chart-series-monolead); }
+.toy-svg .t-g2 { fill: var(--chart-series-personal); }
+.toy-svg .t-bar.t-g0, .toy-svg .t-bar.t-g1, .toy-svg .t-bar.t-g2, .toy-svg .t-seg { stroke: var(--chart-series-outline); stroke-width: 1.5px; }
+.toy-svg .t-bar.t-g0.t-on, .toy-svg .t-bar.t-g1.t-on, .toy-svg .t-bar.t-g2.t-on, .toy-svg .t-seg.t-on { stroke-width: 3px; }
+.toy-svg .t-pill-bg { fill: var(--chart-bg); stroke: var(--chart-series-outline); }
+.toy-svg .t-pill-bg.t-on { fill: var(--chart-highlight); }
+.toy-svg .t-area { opacity: .55; }
+.toy-svg .t-area.t-on { opacity: 1; }
+.toy-svg .t-trend { stroke: var(--chart-muted); }
+.toy-svg .t-trend.t-on { stroke: var(--chart-highlight); }
+.toy-svg .t-seg.t-g1 { fill: url(#toy-hatch); }
+.toy-svg .t-hatch-bg { fill: var(--chart-series-monolead); }
+.toy-svg .t-hatch-line { stroke: var(--chart-series-outline); }
+
+/* ---------- 14. Службове над рамкою (не продукт) — у тонах напряму, щоб не різало ---------- */
+.state-nav a { background: var(--color-surface); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* =====================================================================
+   Виправлення за /impeccable critique, 2026-12-02
+   ===================================================================== */
+/* P0: у запущеному таймері — лише одна іконка набору (вбудовані SVG каркаса сховано з вищою вагою) */
+.timer-widget .tw-play svg, .timer-widget .tw-play[aria-pressed] svg { display: none; }
+
+/* P1: стани-панелі розрізняються за типом події, а не однією чорною рамкою */
+.zone-state { border: 1.5px solid var(--color-border-strong); }
+.zone-state[data-state="error"] { border-color: var(--color-error-text); }
+/* святкування: велике число і оливкова зірка поруч — олива означає «зароблено» */
+.zone-state[data-state="celebrate"] { border: 0; box-shadow: var(--shadow-raised); }
+.zone-state[data-state="celebrate"] h2 { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-num-key-family); font-size: var(--font-num-key-size-sm); font-weight: var(--font-num-key-weight); letter-spacing: var(--font-num-key-tracking); font-variant-numeric: var(--font-num-key-variant); }
+.zone-state[data-state="celebrate"] h2::before { content: ""; flex: none; width: var(--icon-badge-size); height: var(--icon-badge-size); background: var(--color-accent); -webkit-mask: var(--shape-accent) center / contain no-repeat; mask: var(--shape-accent) center / contain no-repeat; transform: rotate(var(--shape-accent-rotate)); }
+/* настрій дня: найемоційніший момент ранку — великий заголовок, без службової рамки */
+.zone-state[data-state="mood"] { border: 0; box-shadow: var(--shadow-raised); }
+.zone-state[data-state="mood"] h2 { font-size: var(--font-size-xl); }
+.zone-state[data-state="mood"] .chip { padding: var(--space-3) var(--space-5); font-size: var(--font-size-md); background: var(--color-tile); }
+.zone-state[data-state="mood"] .chip[aria-pressed="true"] { background: var(--color-primary); color: var(--color-on-primary); }
+
+/* P1: менше ролей у чорного й оливи. Смуга XP — частки кольором групи (прийом С4.1) з обведенням; олива — лише лічильник і «зароблено» */
+.seg .dark { background: var(--chart-series-genesis); color: var(--color-on-group); box-shadow: inset 0 0 0 1.5px var(--chart-series-outline); }
+.seg .mid { background: var(--chart-series-monolead); color: var(--color-on-group); box-shadow: inset 0 0 0 1.5px var(--chart-series-outline); }
+/* «Додати» в навігації ≠ поточна сторінка: «Додати» — контурне коло на чорному, поточна — світла пігулка */
+.nav-items a.nav-add { background: var(--color-primary); color: var(--color-on-primary); box-shadow: inset 0 0 0 2px var(--color-on-primary); }
+.nav-items a.nav-add:hover { background: var(--color-primary-soft); }
+
+/* P2: помилка — світлий корал з рамкою кольору тексту помилки, не плутається з рожевим «Особистого» */
+.error-text { background: var(--color-error); color: var(--color-text); box-shadow: inset 0 0 0 1.5px var(--color-error-text); }
+.error-text::before { color: var(--color-error-text); }
+.error-text b { color: var(--color-error-text); }
+/* пара «джерело | час» — одна пігулка з двох частин, без «пелюстки» */
+.sync-pair .sp-name { border-radius: var(--radius-pill) 0 0 var(--radius-pill); padding-right: var(--space-3) !important; }
+.sync-pair .sp-time { margin-left: 2px; box-shadow: none; border-radius: 0 var(--radius-pill) var(--radius-pill) 0; background: var(--status-source-connected-bg) !important; }
+.sync-pair.is-error .sp-time { background: var(--status-source-error-bg) !important; color: var(--status-source-error-text); outline: 0; }
+.sync-pair.is-error .sp-name { box-shadow: inset 0 0 0 1.5px var(--color-error-text); }
+.sync-pair.is-error .sp-time { box-shadow: inset 0 0 0 1.5px var(--color-error-text); }
+.sync-pair.is-off .sp-time { background: var(--status-source-off-bg) !important; }
+/* назва задачі в таймері вміщується, чекліст не обривається посеред рядка */
+.tw-select { font-size: var(--font-size-md); }
+.zone-timer .tw-list { -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent); mask-image: linear-gradient(to bottom, black 75%, transparent); padding-bottom: var(--space-4); }
+/* ієрархія заголовків: крок від назви зони до картки ≥ 1.25 */
+.zone h2 { font-size: var(--font-size-xl); }
+/* «Панель приладів» — іграшка, тихіша за робочі зони */
+.zone-toy { box-shadow: var(--shadow-none); background: transparent; border: 1.5px solid var(--color-border); }
+/* наліпка на картці — менша: вона третя ознака групи після вушка й іконки */
+.card.folder[data-group]::after { width: calc(var(--icon-badge-size) * .55); height: calc(var(--icon-badge-size) * .55); }

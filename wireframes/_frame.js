@@ -171,9 +171,16 @@
         var W = Math.max(240, Math.floor(stage.clientWidth));
         stage.innerHTML = CH[cur].draw(W, st[cur]);
         if (h2) h2.textContent = CH[cur].title;   // назва секції — вибрана діаграма (рішення автора 2026-11-30)
-        tabs.querySelectorAll("[data-tab]").forEach(function (b) { var on = b.dataset.tab === cur; b.setAttribute("aria-selected", String(on)); b.setAttribute("aria-pressed", String(on)); });
+        tabs.querySelectorAll("[data-tab]").forEach(function (b) { var on = b.dataset.tab === cur; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
       }
       tabs.addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (!b) return; cur = b.dataset.tab; draw(); });
+      // Вкладки з клавіатури: Tab заходить один раз, далі ← → Home End (патерн ARIA Tabs)
+      tabs.addEventListener("keydown", function (e) {
+        var i = ORDER.indexOf(cur), n = ORDER.length, j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: n - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault(); cur = ORDER[(j + n) % n]; draw();
+        tabs.querySelector('[data-tab="' + cur + '"]').focus();
+      });
       stage.addEventListener("click", function (e) {
         var s = st[cur], hit = e.target.closest(".toy-hit");
         if (hit) { s.sel = +hit.dataset.i; draw(); return; }

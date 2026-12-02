@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uk" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепт «Помаранч» — CRM-MMMY</title>
+<link rel="stylesheet" href="../_nav/nav.css">
+<script src="../_nav/tree.js" defer></script>
+<script src="../_nav/nav.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+/* ——— Сторінка ——— */
+body.dirs-page main { max-width: 1440px; box-sizing: border-box; padding: 56px 24px 112px; }
+.dirs-page h1 { font-size: 56px; letter-spacing: -.03em; margin: 0 0 18px; }
+.dirs-page .lead { max-width: 820px; margin: 0 0 40px; }
+.dirs-page .small-h { font-size: 26px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 12px; }
+.dirs-page .compare, .dirs-page .checked, .dirs-page .sources { max-width: 1080px; margin: 0 0 48px; }
+.dirs-page .compare table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e6ee; border-radius: 14px; overflow: hidden; font-size: 15px; }
+.dirs-page .compare th, .dirs-page .compare td { text-align: left; padding: 12px 16px; vertical-align: top; }
+.dirs-page .compare tbody th { font-weight: 600; color: #2f3646; width: 22%; }
+.dirs-page .checked ul, .dirs-page .sources ul { padding-left: 20px; }
+.dirs-page .checked li, .dirs-page .sources li { margin: 6px 0; }
+.dirs-page .note { color: #5c708e; font-size: 14px; }
+
+.dir-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; max-width: 1392px; margin: 0 0 72px; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ——— Спільний каркас напряму; світ задають змінні ——— */
+.dirs-page .dir-band .dir {
+  box-sizing: border-box; margin: 0; padding: 28px 24px 32px; background: var(--bg); color: var(--ink);
+  font-family: var(--body); border-radius: var(--frame-r); min-width: 0;
+}
+.dir ::selection { background: var(--sel); color: var(--ink); }
+.dir .n { font-variant-numeric: tabular-nums lining-nums; }
+.dir .ic { width: 18px; height: 18px; flex: none; fill: currentColor; color: inherit; }
+.dirs-page .dir-band .dir h2 { font-family: var(--disp); font-size: 40px; line-height: 1; margin: 0 0 14px; letter-spacing: var(--disp-track); font-weight: var(--disp-w); color: var(--ink); }
+.dir .thesis { font-size: 16px; line-height: 1.5; margin: 0 0 16px; }
+.dir .facts { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; }
+.dir .facts dt { font-weight: 700; margin-top: 10px; }
+.dir .facts dd { margin: 2px 0 0; color: var(--muted); }
+.dirs-page .dir-band .dir .sub-h { font-family: var(--body); font-size: 15px; font-weight: 700; margin: 30px 0 12px; letter-spacing: 0; color: var(--ink); }
+.dir .raises { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+.dir .note { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+.dir code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: var(--ink); background: none; padding: 0; }
+
+.dir .palette { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dir .palette li { display: grid; grid-template-columns: 34px 1fr; grid-template-rows: auto auto; column-gap: 10px; font-size: 12.5px; line-height: 1.3; align-items: center; }
+.dir .palette .sw { grid-row: span 2; width: 34px; height: 34px; border-radius: var(--chip-r); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.dir .palette span:last-child { color: var(--muted); }
+
+.dir .fonts p { margin: 0 0 10px; }
+.dir .font-names { font-size: 14px; }
+.dir .font-sample { display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
+.dir .disp { font-family: var(--disp); font-weight: var(--num-w); font-size: 44px; line-height: 1; letter-spacing: var(--num-track); }
+.dir .font-table { font-family: var(--body); font-size: 15px; line-height: 1.6; }
+
+/* ——— Ключовий блок: спільна структура ——— */
+.kb { display: grid; gap: 12px; }
+.kb button { font: inherit; cursor: pointer; }
+.kb-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface); border: var(--line); border-radius: var(--pill-r); }
+.pill .ic { width: 16px; height: 16px; }
+.pill.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.kb-inbox { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 10px; align-items: center; padding: 16px; }
+.kb-inbox p { margin: 0; font-size: 14px; line-height: 1.35; font-weight: 600; }
+.kb-inbox .btn-primary { grid-column: 1 / -1; justify-self: start; }
+.inbox-num { display: flex; align-items: center; gap: 8px; }
+.inbox-num .big { font-family: var(--disp); font-weight: var(--num-w); font-size: 52px; line-height: .9; letter-spacing: var(--num-track); }
+.ic-inbox { width: 22px; height: 22px; }
+.btn-primary, .btn-second { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; font: 600 14px/1 var(--body); border-radius: var(--btn-r); cursor: pointer; }
+.btn-primary { background: var(--pri); color: var(--on-pri); border: 0; }
+.btn-second { background: transparent; color: var(--ink); border: var(--line-strong); }
+.btn-primary:focus-visible, .btn-second:focus-visible, .pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.btn-primary .ic, .btn-second .ic { width: 18px; height: 18px; }
+
+.kb-col { display: grid; gap: 8px; padding: 12px; background: var(--col); border-radius: var(--col-r); }
+.colhead { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--disp); font-weight: var(--colhead-w); font-size: var(--colhead-size); text-transform: var(--colhead-case); letter-spacing: var(--colhead-track); padding: 2px 4px 4px; }
+.tcard { position: relative; padding: 12px 14px; background: var(--surface); border-radius: var(--card-r); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.grp { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; }
+.grp .ic { width: 16px; height: 16px; }
+.tcard h4 { margin: 6px 0 4px; font-size: 15px; line-height: 1.3; font-weight: 600; font-family: var(--body); }
+.tcard .xp { font-family: var(--disp); font-weight: var(--xp-w); font-size: var(--xp-size); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tcard .meta { font-size: 12.5px; color: var(--muted-on-card, var(--muted)); }
+.colrest { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); padding: 4px 4px 0; }
+.colrest b { color: var(--ink); }
+
+.kb-chart { margin: 0; padding: 16px; background: var(--surface); border-radius: var(--card-r); border: var(--line); }
+.kb-chart figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.chart-title { font-size: 14px; font-weight: 700; }
+.chart-total { font-family: var(--disp); font-weight: var(--num-w); font-size: 22px; }
+.bar-name { font-size: 13px; font-weight: 600; }
+.bar-val { font-family: var(--disp); font-weight: var(--num-w); font-size: 18px; }
+.bar-sub { font-size: 12px; color: var(--muted); }
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.statuses { display: grid; gap: 10px; }
+.st-row { display: grid; gap: 6px; }
+.st-ent { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.st-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.st { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; font-size: 12.5px; font-weight: 600; }
+
+.empty { display: grid; gap: 12px; justify-items: start; }
+.plot { width: 100%; box-sizing: border-box; min-height: 170px; padding: 16px; display: grid; align-content: end; gap: 8px; border: 2px dashed var(--plot-line); border-radius: var(--card-r); background: var(--plot-bg); }
+.plot p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.plot-label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.empty-msg { margin: 0; font-family: var(--disp); font-weight: var(--colhead-w); font-size: 20px; line-height: 1.2; }
+
+.icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; }
+.icons li { display: grid; justify-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); text-align: center; }
+.ic-big { width: 28px !important; height: 28px !important; color: var(--ink) !important; }
+
+/* ——— Спільні смуги для нових напрямів ——— */
+.bars-h { display: grid; gap: 10px; }
+.bars-h .bar-row { display: grid; grid-template-columns: 74px 1fr 46px; grid-template-rows: auto auto; column-gap: 10px; align-items: center; }
+.bars-h .bar { height: 14px; width: max(6px, calc(var(--v) / 310 * 100%)); background: var(--g); border-radius: 999px; }
+.bars-h .bar-val { text-align: right; }
+.bars-h .bar-sub { grid-column: 2 / -1; }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; height: 190px; }
+.cols .col { display: grid; grid-template-rows: auto 1fr auto auto; height: 100%; align-items: end; gap: 4px; }
+.cols .col-val { font-family: var(--disp); font-weight: var(--num-w); font-size: 30px; letter-spacing: -.03em; line-height: 1; }
+.cols .col-bar { height: max(10px, calc(var(--v) / 310 * 100%)); background: var(--g); border-radius: 18px; align-self: end; }
+.dir .st { border-radius: var(--pill-r); }
+
+/* ——— Г. Помаранч ——— */
+.dirs-page .dir-band .d-d { background: linear-gradient(180deg, #FF6B1A 0%, #FF9A3D 100%); }
+.d-d {
+  --bg: #FF6B1A; --surface: #FFFFFF; --ink: #1A1208; --muted: #3D2A17; --on-ink: #FFFFFF;
+  --pri: #1A1208; --on-pri: #FFFFFF; --focus: #1A1208; --sel: #FFD84D;
+  --disp: "Geologica", sans-serif; --body: "Geologica", sans-serif;
+  --disp-w: 500; --disp-track: -.03em; --num-w: 300; --num-track: -.04em;
+  --frame-r: 28px; --chip-r: 10px; --pill-r: 999px; --btn-r: 999px; --card-r: 20px; --col-r: 24px;
+  --line: 0; --line-strong: 1.5px solid #1A1208;
+  --col: rgba(255,255,255,.22); --colhead-w: 500; --colhead-size: 18px; --colhead-case: none; --colhead-track: -.01em;
+  --xp-w: 500; --xp-size: 14px; --plot-line: #1A1208; --plot-bg: rgba(255,255,255,.25); --muted-on-card: #6B5A4A;
+  --gen: #FFD84D; --mono: #FFB3C7; --pers: #9EE6C9;
+}
+.d-d .g-genesis { --g: var(--gen); } .d-d .g-monolead { --g: var(--mono); } .d-d .g-personal { --g: var(--pers); }
+.d-d .grp { background: var(--g); padding: 3px 10px 3px 8px; border-radius: 999px; }
+.d-d .pill { border: 0; }
+.d-d .pill.g-genesis, .d-d .pill.g-monolead, .d-d .pill.g-personal { background: #fff; }
+.d-d .pill.g-genesis .ic { color: #A86E00; } .d-d .pill.g-monolead .ic { color: #B8325C; } .d-d .pill.g-personal .ic { color: #1F7A57; }
+.d-d .kb-inbox { background: #fff; border-radius: 24px; }
+.d-d .kb-inbox .big { color: #D9520B; }
+.d-d .kb-chart { border: 0; }
+.d-d .bar-sub, .d-d .tcard .meta { color: #6B5A4A; }
+.d-d .colrest b { color: #1A1208; }
+.d-d .st { background: #fff; }
+.d-d .st-row:first-child .st-3 { background: #1A1208; color: #fff; }
+.d-d .plot p { color: #1A1208; }
+
+
+/* ——— Окрема сторінка концепту ——— */
+.dirs-page .dir-band.solo-wrap { display: flex; justify-content: center; max-width: none; }
+.dirs-page .solo-wrap .dir { width: 448px; flex: none; }
+.dirs-page .concept-status { max-width: 760px; margin: 0 0 32px; }
+
+</style>
+<link rel="stylesheet" href="../_nav/theme.css">
+</head>
+<body class="dirs-page">
+<main>
+  <h1>Концепт «Помаранч»</h1>
+  <p class="concept-status">Збережений концепт: не активний, але до нього можна повернутися будь-коли. Активний зараз — <a href="lis.html">Ліс</a>. Цей файл — окремий концепт зі своїми кольорами, шрифтами й стилями: правка тут не змінює інших пʼять. Усі шість поруч — <a href="directions.html">Напрями візуалу</a>.</p>
+  <div class="dir-band solo-wrap">
+    <section class="dir d-d" aria-labelledby="h-d">
+  <svg class="sprite" aria-hidden="true"><defs><symbol id="id-case-round" viewBox="0 0 24 24"><g fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"><path d="M6.77575 5.25H17.2249C18.0413 5.24999 18.6997 5.24999 19.2328 5.29373C19.7817 5.33876 20.2638 5.43392 20.7095 5.66214C21.4098 6.02074 21.9796 6.59053 22.3382 7.29084C22.5664 7.73655 22.6616 8.21861 22.7066 8.76754C22.7504 9.30066 22.7503 9.9591 22.7503 10.7754V10.8077C22.7503 10.8363 22.7504 10.8651 22.7505 10.894C22.7515 11.2321 22.7525 11.5921 22.622 11.9139C22.5098 12.1902 22.329 12.4333 22.0965 12.6201C21.9904 12.7054 21.873 12.7729 21.7498 12.8293C21.7469 14.4416 21.7263 16.0708 21.5816 17.4664C21.4967 18.2856 21.3663 19.0548 21.1596 19.7105C20.9562 20.3557 20.6559 20.9665 20.1806 21.389C19.3572 22.1209 18.3208 22.4436 17.0271 22.5983C15.7571 22.75 14.1295 22.75 12.0515 22.75H11.9491C9.8712 22.75 8.24353 22.75 6.97362 22.5983C5.67989 22.4436 4.64352 22.1209 3.82008 21.389C3.34474 20.9665 3.04444 20.3557 2.84108 19.7105C2.63435 19.0548 2.50401 18.2856 2.41909 17.4664C2.2744 16.0708 2.25377 14.4416 2.25083 12.8293C2.12769 12.7729 2.01023 12.7054 1.90419 12.6201C1.67172 12.4333 1.49084 12.1902 1.37872 11.9139C1.24815 11.5921 1.24919 11.2321 1.25017 10.894C1.25025 10.8651 1.25034 10.8363 1.25034 10.8077L1.25034 10.7754C1.25033 9.95908 1.25032 9.30065 1.29406 8.76754C1.3391 8.21861 1.43426 7.73655 1.66248 7.29084C2.02108 6.59053 2.59086 6.02074 3.29118 5.66214C3.73688 5.43392 4.21894 5.33876 4.76787 5.29373C5.30099 5.24999 5.95941 5.24999 6.77575 5.25ZM3.75243 13.3087C3.75923 14.7455 3.78815 16.1259 3.91109 17.3118C3.99092 18.0818 4.10771 18.7394 4.27168 19.2596C4.439 19.7904 4.63296 20.1046 4.81663 20.2679C5.31121 20.7075 5.99451 20.9706 7.15161 21.1089C8.32211 21.2487 9.86012 21.25 12.0003 21.25C14.1406 21.25 15.6786 21.2487 16.8491 21.1089C18.0062 20.9706 18.6895 20.7075 19.184 20.2679C19.3677 20.1046 19.5617 19.7904 19.729 19.2596C19.893 18.7394 20.0098 18.0818 20.0896 17.3118C20.2125 16.1259 20.2414 14.7455 20.2482 13.3087L15.2503 14.808V15.1615C15.2503 15.6726 14.9391 16.1322 14.4646 16.3221L13.7644 16.6021C12.632 17.0551 11.3687 17.0551 10.2362 16.6021L9.5361 16.3221C9.06153 16.1323 8.75034 15.6726 8.75034 15.1615V14.808L3.75243 13.3087ZM8.75034 13.242L3.35791 11.6242C3.14249 11.5596 3.018 11.5218 2.92673 11.4873C2.87078 11.4661 2.84851 11.4536 2.84272 11.45C2.81034 11.4237 2.78506 11.3897 2.76918 11.3512C2.76738 11.3446 2.76186 11.3197 2.75764 11.26C2.75077 11.1627 2.75034 11.0326 2.75034 10.8077C2.75034 9.95153 2.75093 9.35474 2.78904 8.89019C2.82643 8.43445 2.89613 8.17271 2.99762 7.97451C3.21278 7.55432 3.55465 7.21245 3.97484 6.99729C4.17305 6.89579 4.43479 6.82609 4.89053 6.7887C5.35508 6.75059 5.95187 6.75 6.80799 6.75H17.1927C18.0488 6.75 18.6456 6.75059 19.1101 6.7887C19.5659 6.82609 19.8276 6.89579 20.0258 6.99729C20.446 7.21245 20.7879 7.55432 21.0031 7.97451C21.1045 8.17271 21.1742 8.43445 21.2116 8.89019C21.2498 9.35474 21.2503 9.95153 21.2503 10.8077C21.2503 11.0326 21.2499 11.1627 21.243 11.26C21.2388 11.3197 21.2333 11.3446 21.2315 11.3512C21.2156 11.3897 21.1903 11.4237 21.158 11.45C21.1522 11.4536 21.1299 11.4661 21.0739 11.4873C20.9827 11.5218 20.8582 11.5596 20.6428 11.6242L15.2503 13.242V13C15.2503 12.3096 14.6907 11.75 14.0003 11.75H10.0003C9.30998 11.75 8.75034 12.3096 8.75034 13V13.242ZM21.1596 11.4489L21.158 11.45ZM21.2309 11.3531L21.2315 11.3512ZM2.76976 11.3531L2.76918 11.3512ZM2.84109 11.4489L2.84272 11.45ZM10.2503 13.25V14.9922L10.7933 15.2094C11.5682 15.5194 12.4325 15.5194 13.2074 15.2094L13.7503 14.9922V13.25H10.2503Z"/><path d="M12.0005 2.75C11.022 2.75 10.1876 3.37503 9.87837 4.24993C9.74033 4.64047 9.31184 4.84517 8.9213 4.70713C8.53076 4.56909 8.32607 4.1406 8.46411 3.75007C8.97854 2.29459 10.3666 1.25 12.0005 1.25C13.6345 1.25 15.0225 2.29459 15.537 3.75007C15.675 4.1406 15.4703 4.56909 15.0798 4.70713C14.6892 4.84517 14.2607 4.64047 14.1227 4.24993C13.8135 3.37503 12.979 2.75 12.0005 2.75Z"/></g></symbol><symbol id="id-chat-round-dots" viewBox="0 0 24 24"><path fill="currentColor" d="M9 12C9 12.5523 8.55228 13 8 13C7.44772 13 7 12.5523 7 12C7 11.4477 7.44772 11 8 11C8.55228 11 9 11.4477 9 12Z"/><path fill="currentColor" d="M13 12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12C11 11.4477 11.4477 11 12 11C12.5523 11 13 11.4477 13 12Z"/><path fill="currentColor" d="M17 12C17 12.5523 16.5523 13 16 13C15.4477 13 15 12.5523 15 12C15 11.4477 15.4477 11 16 11C16.5523 11 17 11.4477 17 12Z"/><path fill="currentColor" fill-rule="evenodd" d="M22.75 12C22.75 6.06294 17.9371 1.25 12 1.25C6.06294 1.25 1.25 6.06294 1.25 12C1.25 13.7183 1.65371 15.3445 2.37213 16.7869C2.47933 17.0021 2.50208 17.2219 2.4526 17.4068L1.857 19.6328C1.44927 21.1566 2.84337 22.5507 4.3672 22.143L6.59324 21.5474C6.77814 21.4979 6.99791 21.5207 7.21315 21.6279C8.65553 22.3463 10.2817 22.75 12 22.75C17.9371 22.75 22.75 17.9371 22.75 12ZM12 2.75C17.1086 2.75 21.25 6.89137 21.25 12C21.25 17.1086 17.1086 21.25 12 21.25C10.5189 21.25 9.12121 20.9025 7.88191 20.2852C7.38451 20.0375 6.78973 19.9421 6.20553 20.0984L3.97949 20.694C3.57066 20.8034 3.19663 20.4293 3.30602 20.0205L3.90163 17.7945C4.05794 17.2103 3.96254 16.6155 3.7148 16.1181C3.09752 14.8788 2.75 13.4811 2.75 12C2.75 6.89137 6.89137 2.75 12 2.75Z" clip-rule="evenodd"/></symbol><symbol id="id-home-smile" viewBox="0 0 24 24"><path fill="currentColor" d="M9.44661 15.3975C9.11385 15.1508 8.64413 15.2206 8.39748 15.5534C8.15082 15.8862 8.22062 16.3559 8.55339 16.6025C9.5258 17.3233 10.715 17.75 12 17.75C13.285 17.75 14.4742 17.3233 15.4466 16.6025C15.7794 16.3559 15.8492 15.8862 15.6025 15.5534C15.3559 15.2206 14.8862 15.1508 14.5534 15.3975C13.825 15.9373 12.9459 16.25 12 16.25C11.0541 16.25 10.175 15.9373 9.44661 15.3975Z"/><path fill="currentColor" fill-rule="evenodd" d="M12 1.25C11.2919 1.25 10.6485 1.45282 9.95055 1.79224C9.27585 2.12035 8.49642 2.60409 7.52286 3.20832L5.45628 4.4909C4.53509 5.06261 3.79744 5.5204 3.2289 5.95581C2.64015 6.40669 2.18795 6.86589 1.86131 7.46263C1.53535 8.05812 1.38857 8.69174 1.31819 9.4407C1.24999 10.1665 1.24999 11.0541 1.25 12.1672V13.7799C1.24999 15.6837 1.24998 17.1866 1.4027 18.3616C1.55937 19.567 1.88856 20.5401 2.63236 21.3094C3.37958 22.0824 4.33046 22.4277 5.50761 22.5914C6.64849 22.75 8.10556 22.75 9.94185 22.75H14.0581C15.8944 22.75 17.3515 22.75 18.4924 22.5914C19.6695 22.4277 20.6204 22.0824 21.3676 21.3094C22.1114 20.5401 22.4406 19.567 22.5973 18.3616C22.75 17.1866 22.75 15.6838 22.75 13.7799V12.1672C22.75 11.0541 22.75 10.1665 22.6818 9.4407C22.6114 8.69174 22.4646 8.05812 22.1387 7.46263C21.8121 6.86589 21.3599 6.40669 20.7711 5.95581C20.2026 5.5204 19.4649 5.06262 18.5437 4.49091L16.4771 3.20831C15.5036 2.60409 14.7241 2.12034 14.0494 1.79224C13.3515 1.45282 12.7081 1.25 12 1.25ZM8.27953 4.50412C9.29529 3.87371 10.0095 3.43153 10.6065 3.1412C11.1882 2.85833 11.6002 2.75 12 2.75C12.3998 2.75 12.8118 2.85833 13.3935 3.14119C13.9905 3.43153 14.7047 3.87371 15.7205 4.50412L17.7205 5.74537C18.6813 6.34169 19.3559 6.76135 19.8591 7.1467C20.3487 7.52164 20.6303 7.83106 20.8229 8.18285C21.0162 8.53589 21.129 8.94865 21.1884 9.58104C21.2492 10.2286 21.25 11.0458 21.25 12.2039V13.725C21.25 15.6959 21.2485 17.1012 21.1098 18.1683C20.9736 19.2163 20.717 19.8244 20.2892 20.2669C19.8649 20.7058 19.2871 20.9664 18.2858 21.1057C17.2602 21.2483 15.9075 21.25 14 21.25H10C8.09247 21.25 6.73983 21.2483 5.71422 21.1057C4.71286 20.9664 4.13514 20.7058 3.71079 20.2669C3.28301 19.8244 3.02642 19.2163 2.89019 18.1683C2.75149 17.1012 2.75 15.6959 2.75 13.725V12.2039C2.75 11.0458 2.75076 10.2286 2.81161 9.58104C2.87103 8.94865 2.98385 8.53589 3.17709 8.18285C3.36965 7.83106 3.65133 7.52164 4.14092 7.1467C4.6441 6.76135 5.31869 6.34169 6.27953 5.74537L8.27953 4.50412Z" clip-rule="evenodd"/></symbol><symbol id="id-inbox" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M11.9426 1.25H12.0574C14.3658 1.24999 16.1748 1.24998 17.5863 1.43975C19.031 1.63399 20.1711 2.03933 21.0659 2.93414C21.9607 3.82895 22.366 4.96897 22.5603 6.41371C22.75 7.82519 22.75 9.63423 22.75 11.9426V12.0574C22.75 12.3718 22.75 12.6769 22.7495 12.9731C22.7498 12.982 22.75 12.991 22.75 13C22.75 13.0099 22.7498 13.0197 22.7494 13.0296C22.746 14.8816 22.7225 16.3793 22.5603 17.5863C22.366 19.031 21.9607 20.1711 21.0659 21.0659C20.1711 21.9607 19.031 22.366 17.5863 22.5603C16.1748 22.75 14.3658 22.75 12.0574 22.75H11.9426C9.63423 22.75 7.82519 22.75 6.41371 22.5603C4.96897 22.366 3.82895 21.9607 2.93414 21.0659C2.03933 20.1711 1.63399 19.031 1.43975 17.5863C1.27747 16.3793 1.25397 14.8816 1.25057 13.0295C1.25019 13.0197 1.25 13.0099 1.25 13C1.25 12.991 1.25016 12.982 1.25047 12.9731C1.25 12.6769 1.25 12.3718 1.25 12.0574V11.9426C1.24999 9.63423 1.24998 7.82519 1.43975 6.41371C1.63399 4.96897 2.03933 3.82895 2.93414 2.93414C3.82895 2.03933 4.96897 1.63399 6.41371 1.43975C7.82519 1.24998 9.63423 1.24999 11.9426 1.25ZM2.7535 13.75C2.76294 15.2526 2.79778 16.43 2.92637 17.3864C3.09825 18.6648 3.42514 19.4355 3.9948 20.0052C4.56445 20.5749 5.33517 20.9018 6.61358 21.0736C7.91356 21.2484 9.62177 21.25 12 21.25C14.3782 21.25 16.0864 21.2484 17.3864 21.0736C18.6648 20.9018 19.4355 20.5749 20.0052 20.0052C20.5749 19.4355 20.9018 18.6648 21.0736 17.3864C21.2022 16.43 21.2371 15.2526 21.2465 13.75H18.8397C17.8659 13.75 17.6113 13.766 17.3975 13.8644C17.1838 13.9627 17.0059 14.1456 16.3722 14.8849L15.7667 15.5913C15.7372 15.6257 15.7082 15.6597 15.6794 15.6933C15.1773 16.2803 14.7796 16.7453 14.2292 16.9984C13.6789 17.2515 13.067 17.2509 12.2945 17.2501C12.2503 17.25 12.2056 17.25 12.1603 17.25H11.8397C11.7944 17.25 11.7497 17.25 11.7055 17.2501C10.933 17.2509 10.3211 17.2515 9.77076 16.9984C9.22039 16.7453 8.82271 16.2803 8.32059 15.6933C8.29184 15.6597 8.26275 15.6257 8.23327 15.5913L7.62784 14.8849C6.9941 14.1456 6.81622 13.9627 6.60245 13.8644C6.38869 13.766 6.13407 13.75 5.16026 13.75H2.7535ZM21.25 12.25H18.8397C18.7944 12.25 18.7497 12.25 18.7055 12.2499C17.933 12.2491 17.3211 12.2485 16.7708 12.5016C16.2204 12.7547 15.8227 13.2197 15.3206 13.8067C15.2918 13.8403 15.2628 13.8743 15.2333 13.9087L14.6278 14.6151C13.9941 15.3544 13.8162 15.5373 13.6025 15.6356C13.3887 15.734 13.1341 15.75 12.1603 15.75H11.8397C10.8659 15.75 10.6113 15.734 10.3975 15.6356C10.1838 15.5373 10.0059 15.3544 9.37216 14.6151L8.76673 13.9087C8.73725 13.8743 8.70816 13.8403 8.67941 13.8067C8.17729 13.2197 7.77961 12.7547 7.22924 12.5016C6.67886 12.2485 6.06705 12.2491 5.29454 12.2499C5.25031 12.25 5.20556 12.25 5.16026 12.25H2.75001C2.75 12.1675 2.75 12.0842 2.75 12C2.75 9.62177 2.75159 7.91356 2.92637 6.61358C3.09825 5.33517 3.42514 4.56445 3.9948 3.9948C4.56445 3.42514 5.33517 3.09825 6.61358 2.92637C7.91356 2.75159 9.62177 2.75 12 2.75C14.3782 2.75 16.0864 2.75159 17.3864 2.92637C18.6648 3.09825 19.4355 3.42514 20.0052 3.9948C20.5749 4.56445 20.9018 5.33517 21.0736 6.61358C21.2484 7.91356 21.25 9.62177 21.25 12C21.25 12.0842 21.25 12.1675 21.25 12.25Z" clip-rule="evenodd"/></symbol><symbol id="id-stopwatch" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M9.25 2C9.25 1.58579 9.58579 1.25 10 1.25H14C14.4142 1.25 14.75 1.58579 14.75 2C14.75 2.41421 14.4142 2.75 14 2.75H10C9.58579 2.75 9.25 2.41421 9.25 2ZM12 4.75C7.44365 4.75 3.75 8.44365 3.75 13C3.75 17.5564 7.44365 21.25 12 21.25C16.5563 21.25 20.25 17.5564 20.25 13C20.25 8.44365 16.5563 4.75 12 4.75ZM2.25 13C2.25 7.61522 6.61522 3.25 12 3.25C17.3848 3.25 21.75 7.61522 21.75 13C21.75 18.3848 17.3848 22.75 12 22.75C6.61522 22.75 2.25 18.3848 2.25 13ZM12 8.25C12.4142 8.25 12.75 8.58579 12.75 9V13C12.75 13.4142 12.4142 13.75 12 13.75C11.5858 13.75 11.25 13.4142 11.25 13V9C11.25 8.58579 11.5858 8.25 12 8.25Z" clip-rule="evenodd"/></symbol><symbol id="id-star-shine" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 1.25C12.4142 1.25 12.75 1.58579 12.75 2V4C12.75 4.41421 12.4142 4.75 12 4.75C11.5858 4.75 11.25 4.41421 11.25 4V2C11.25 1.58579 11.5858 1.25 12 1.25ZM18.5304 5.46955C18.8233 5.76245 18.8233 6.23732 18.5304 6.53021L18.1872 6.87348C17.8943 7.16637 17.4194 7.16637 17.1265 6.87348C16.8336 6.58058 16.8336 6.10571 17.1265 5.81282L17.4698 5.46955C17.7627 5.17666 18.2376 5.17666 18.5304 5.46955ZM5.46967 5.46967C5.76256 5.17678 6.23744 5.17678 6.53033 5.46967L6.87359 5.81293C7.16648 6.10582 7.16648 6.5807 6.87359 6.87359C6.5807 7.16648 6.10582 7.16648 5.81293 6.87359L5.46967 6.53033C5.17678 6.23744 5.17678 5.76256 5.46967 5.46967ZM11.9437 7.88204C11.7675 8.11216 11.5606 8.47938 11.2317 9.06936L11.0678 9.36329C11.0557 9.38498 11.0435 9.40714 11.0311 9.42967C10.8918 9.68183 10.7267 9.98073 10.456 10.1863C10.1807 10.3952 9.84803 10.469 9.57478 10.5296C9.55051 10.535 9.5267 10.5403 9.50345 10.5455L9.18528 10.6175C8.54488 10.7624 8.15208 10.8535 7.89289 10.9556C7.83731 10.9775 7.79792 10.9961 7.77056 11.0107C7.78524 11.0432 7.80965 11.0898 7.84982 11.1536C8.00484 11.3999 8.27473 11.7185 8.71005 12.2275L8.92696 12.4812C8.94268 12.4995 8.95872 12.5182 8.97499 12.5371C9.16347 12.7559 9.38284 13.0105 9.4841 13.3361C9.58443 13.6588 9.55079 13.9938 9.52144 14.2861C9.51889 14.3115 9.51638 14.3365 9.514 14.3611L9.4812 14.6995C9.41549 15.3777 9.37598 15.8044 9.38923 16.1018C9.39178 16.1592 9.39608 16.2034 9.40075 16.237C9.4246 16.2318 9.45345 16.2246 9.48794 16.2147C9.75505 16.1382 10.1245 15.9704 10.7242 15.6943L11.0221 15.5572C11.0441 15.547 11.0666 15.5366 11.0895 15.5259C11.3428 15.4079 11.655 15.2624 12 15.2624C12.345 15.2624 12.6572 15.4079 12.9105 15.5259C12.9334 15.5366 12.9559 15.547 12.9779 15.5572L13.2758 15.6943C13.8755 15.9704 14.2449 16.1382 14.5121 16.2147C14.5466 16.2246 14.5754 16.2318 14.5993 16.237C14.6039 16.2034 14.6082 16.1592 14.6108 16.1018C14.624 15.8044 14.5845 15.3777 14.5188 14.6995L14.486 14.3611C14.4836 14.3365 14.4811 14.3115 14.4786 14.2861C14.4492 13.9938 14.4156 13.6588 14.5159 13.3361C14.6172 13.0105 14.8365 12.7559 15.025 12.5371C15.0413 12.5182 15.0573 12.4995 15.073 12.4812L15.29 12.2275C15.7253 11.7185 15.9952 11.3999 16.1502 11.1536C16.1904 11.0898 16.2148 11.0432 16.2294 11.0107C16.2021 10.9961 16.1627 10.9775 16.1071 10.9556C15.8479 10.8535 15.4551 10.7624 14.8147 10.6175L14.4965 10.5455C14.4733 10.5403 14.4495 10.535 14.4252 10.5296C14.152 10.469 13.8193 10.3952 13.544 10.1863C13.2733 9.98072 13.1082 9.68182 12.9689 9.42966C12.9565 9.40713 12.9443 9.38498 12.9322 9.36329L12.7683 9.06936C12.4394 8.47938 12.2325 8.11216 12.0563 7.88204C12.035 7.85429 12.0163 7.83131 12 7.81236C11.9837 7.83131 11.965 7.85429 11.9437 7.88204ZM16.2854 11.0478C16.285 11.0479 16.2821 11.0456 16.278 11.0408C16.2838 11.0453 16.2859 11.0477 16.2854 11.0478ZM16.2492 10.958C16.2494 10.9521 16.2502 10.9488 16.2505 10.9486C16.2509 10.9484 16.2508 10.9513 16.2492 10.958ZM14.5774 16.3308C14.5772 16.3306 14.5782 16.3281 14.5805 16.3241C14.5787 16.329 14.5775 16.331 14.5774 16.3308ZM14.6891 16.2502C14.6943 16.2494 14.6974 16.2494 14.6976 16.2497C14.6978 16.2499 14.6952 16.2503 14.6891 16.2502ZM9.30242 16.2497C9.30263 16.2494 9.30567 16.2494 9.31091 16.2502C9.30482 16.2503 9.30221 16.2499 9.30242 16.2497ZM9.41951 16.3241C9.42184 16.3281 9.42276 16.3306 9.42264 16.3308C9.42251 16.331 9.42135 16.329 9.41951 16.3241ZM7.74947 10.9486C7.74983 10.9488 7.75065 10.9521 7.75084 10.958C7.7492 10.9513 7.7491 10.9484 7.74947 10.9486ZM7.72196 11.0408C7.71793 11.0456 7.71503 11.0479 7.71458 11.0478C7.71414 11.0477 7.71616 11.0453 7.72196 11.0408ZM10.7528 6.97005C11.012 6.63162 11.4036 6.25 12 6.25C12.5964 6.25 12.988 6.63162 13.2472 6.97005C13.4983 7.29792 13.7581 7.7641 14.0514 8.29035L14.2424 8.63294C14.3379 8.80436 14.3893 8.89541 14.4318 8.95932C14.4402 8.97204 14.4469 8.98138 14.4518 8.98805C14.4581 8.99032 14.4663 8.99314 14.4769 8.99647C14.5453 9.01804 14.6411 9.04032 14.8276 9.08251L15.2012 9.16704C15.7683 9.2953 16.2771 9.41035 16.6571 9.5601C17.0635 9.72027 17.5139 9.99316 17.6875 10.5512C17.8584 11.101 17.6523 11.5831 17.4196 11.9527C17.1987 12.3036 16.8542 12.7064 16.4657 13.1606L16.213 13.4561C16.0865 13.604 16.0199 13.6828 15.975 13.7445C15.9616 13.7629 15.9537 13.7752 15.9493 13.7825C15.9486 13.7916 15.948 13.8079 15.9485 13.8339C15.9501 13.9131 15.9599 14.0195 15.979 14.2164L16.017 14.6089C16.076 15.2165 16.1279 15.7515 16.1093 16.1685C16.0901 16.5991 15.9897 17.1254 15.5259 17.4775C15.0499 17.8388 14.5129 17.7753 14.0989 17.6567C13.7073 17.5445 13.2314 17.3253 12.7006 17.0808L12.6485 17.0568L12.3506 16.9197C12.176 16.8393 12.0857 16.7983 12.0179 16.7737C12.011 16.7712 12.0051 16.7691 12 16.7674C11.9949 16.7691 11.989 16.7712 11.9821 16.7737C11.9143 16.7983 11.824 16.8393 11.6494 16.9197L11.2994 17.0808C10.7686 17.3253 10.2927 17.5445 9.90111 17.6567C9.48708 17.7753 8.9501 17.8388 8.47409 17.4775C8.01032 17.1254 7.9099 16.5991 7.89071 16.1685C7.87214 15.7515 7.92402 15.2165 7.98296 14.6089L8.02099 14.2164C8.04007 14.0195 8.04987 13.9131 8.05147 13.8339C8.05199 13.8079 8.05135 13.7916 8.05069 13.7825C8.04629 13.7752 8.03836 13.7629 8.02495 13.7445C7.98014 13.6828 7.91352 13.604 7.78696 13.4561L7.53434 13.1607C7.14579 12.7064 6.80127 12.3036 6.5804 11.9527C6.34769 11.5831 6.14156 11.101 6.31254 10.5512C6.48606 9.99316 6.93649 9.72027 7.34293 9.5601C7.7229 9.41035 8.23166 9.2953 8.79884 9.16704C8.81725 9.16288 8.83573 9.1587 8.85426 9.1545L9.17243 9.08251C9.3589 9.04032 9.45469 9.01804 9.52309 8.99647C9.53366 8.99314 9.5419 8.99032 9.54816 8.98804C9.55312 8.98138 9.55976 8.97204 9.56822 8.95932C9.61072 8.89541 9.66208 8.80436 9.75764 8.63294L9.92149 8.33901C9.93056 8.32274 9.9396 8.30652 9.94861 8.29035C10.2419 7.7641 10.5017 7.29793 10.7528 6.97005ZM8.04994 13.7746C8.0497 13.7734 8.04962 13.7728 8.04963 13.7727ZM14.4631 9.00218C14.4636 9.00268 14.4631 9.0022 14.4631 9.00218ZM1.25 12C1.25 11.5858 1.58579 11.25 2 11.25H4C4.41421 11.25 4.75 11.5858 4.75 12C4.75 12.4142 4.41421 12.75 4 12.75H2C1.58579 12.75 1.25 12.4142 1.25 12ZM19.25 12C19.25 11.5858 19.5858 11.25 20 11.25H22C22.4142 11.25 22.75 11.5858 22.75 12C22.75 12.4142 22.4142 12.75 22 12.75H20C19.5858 12.75 19.25 12.4142 19.25 12ZM6.87348 17.1265C7.16637 17.4194 7.16637 17.8943 6.87348 18.1872L6.53043 18.5302C6.23754 18.8231 5.76266 18.8231 5.46977 18.5302C5.17688 18.2373 5.17688 17.7625 5.46977 17.4696L5.81282 17.1265C6.10571 16.8336 6.58058 16.8336 6.87348 17.1265ZM17.1265 17.1267C17.4194 16.8339 17.8943 16.8339 18.1872 17.1267L18.5302 17.4698C18.8231 17.7627 18.8231 18.2376 18.5302 18.5305C18.2373 18.8233 17.7624 18.8233 17.4695 18.5305L17.1265 18.1874C16.8336 17.8945 16.8336 17.4196 17.1265 17.1267ZM12 19.25C12.4142 19.25 12.75 19.5858 12.75 20V22C12.75 22.4142 12.4142 22.75 12 22.75C11.5858 22.75 11.25 22.4142 11.25 22V20C11.25 19.5858 11.5858 19.25 12 19.25Z" clip-rule="evenodd"/></symbol><symbol id="id-gift" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12.0576 1.25C14.3657 1.24999 16.1746 1.24974 17.5859 1.43945C19.0307 1.63369 20.1706 2.03976 21.0654 2.93457C21.9602 3.82938 22.3663 4.96933 22.5605 6.41406C22.7503 7.82544 22.75 9.63432 22.75 11.9424V12.0576C22.75 14.3657 22.7503 16.1746 22.5605 17.5859C22.3663 19.0307 21.9602 20.1706 21.0654 21.0654C20.1706 21.9602 19.0307 22.3663 17.5859 22.5605C16.1746 22.7503 14.3657 22.75 12.0576 22.75H11.9424C9.63432 22.75 7.82544 22.7503 6.41406 22.5605C4.96933 22.3663 3.82938 21.9602 2.93457 21.0654C2.03976 20.1706 1.63369 19.0307 1.43945 17.5859C1.24974 16.1746 1.24999 14.3657 1.25 12.0576V11.9424C1.24999 9.63432 1.24974 7.82544 1.43945 6.41406C1.63369 4.96933 2.03976 3.82938 2.93457 2.93457C3.82938 2.03976 4.96933 1.63369 6.41406 1.43945C7.82544 1.24974 9.63432 1.24999 11.9424 1.25H12.0576ZM2.75 12.75C2.75211 14.7437 2.77092 16.2276 2.92676 17.3867C3.09865 18.6649 3.42551 19.4353 3.99512 20.0049C4.56472 20.5745 5.33508 20.9014 6.61328 21.0732C7.77236 21.2291 9.25629 21.2479 11.25 21.25V14.124C10.4703 15.6811 8.85991 16.75 7 16.75C6.58579 16.75 6.25 16.4142 6.25 16C6.25 15.5858 6.58579 15.25 7 15.25C8.53679 15.25 9.8245 14.1833 10.1631 12.75H2.75ZM13.8369 12.75C14.1755 14.1833 15.4632 15.25 17 15.25C17.4142 15.25 17.75 15.5858 17.75 16C17.75 16.4142 17.4142 16.75 17 16.75C15.1401 16.75 13.5297 15.6811 12.75 14.124V21.25C14.7437 21.2479 16.2276 21.2291 17.3867 21.0732C18.6649 20.9014 19.4353 20.5745 20.0049 20.0049C20.5745 19.4353 20.9014 18.6649 21.0732 17.3867C21.2291 16.2276 21.2479 14.7437 21.25 12.75H13.8369ZM11.25 2.75C9.25629 2.75211 7.77236 2.77092 6.61328 2.92676C5.33508 3.09865 4.56472 3.42551 3.99512 3.99512C3.42551 4.56472 3.09865 5.33508 2.92676 6.61328C2.77092 7.77236 2.75211 9.25629 2.75 11.25H6.91406C6.56311 10.8116 6.30022 10.2946 6.15723 9.72266C5.61897 7.56964 7.56964 5.61897 9.72266 6.15723C10.2946 6.30022 10.8116 6.56311 11.25 6.91406V2.75ZM9.3584 7.61231C8.30426 7.34908 7.34908 8.30426 7.61231 9.3584C7.88956 10.4674 8.88486 11.2465 10.0273 11.25H11.25V10.0273C11.2465 8.88486 10.4674 7.88956 9.3584 7.61231ZM16.3877 9.3584C16.6509 8.30425 15.6957 7.34907 14.6416 7.61231C13.532 7.8897 12.7527 8.88606 12.75 10.0293V11.25H13.9727C15.1151 11.2465 16.1104 10.4674 16.3877 9.3584ZM12.75 6.91406C13.1884 6.5631 13.7054 6.30023 14.2773 6.15723C16.4304 5.61897 18.381 7.56964 17.8428 9.72266C17.6998 10.2946 17.4369 10.8116 17.0859 11.25H21.25C21.2479 9.25629 21.2291 7.77236 21.0732 6.61328C20.9014 5.33508 20.5745 4.56472 20.0049 3.99512C19.4353 3.42551 18.6649 3.09865 17.3867 2.92676C16.2276 2.77092 14.7437 2.75211 12.75 2.75V6.91406Z" clip-rule="evenodd"/></symbol><symbol id="id-add-circle" viewBox="0 0 24 24"><path fill="currentColor" d="M12.75 9C12.75 8.58579 12.4142 8.25 12 8.25C11.5858 8.25 11.25 8.58579 11.25 9L11.25 11.25H9C8.58579 11.25 8.25 11.5858 8.25 12C8.25 12.4142 8.58579 12.75 9 12.75H11.25V15C11.25 15.4142 11.5858 15.75 12 15.75C12.4142 15.75 12.75 15.4142 12.75 15L12.75 12.75H15C15.4142 12.75 15.75 12.4142 15.75 12C15.75 11.5858 15.4142 11.25 15 11.25H12.75V9Z"/><path fill="currentColor" fill-rule="evenodd" d="M12 1.25C6.06294 1.25 1.25 6.06294 1.25 12C1.25 17.9371 6.06294 22.75 12 22.75C17.9371 22.75 22.75 17.9371 22.75 12C22.75 6.06294 17.9371 1.25 12 1.25ZM2.75 12C2.75 6.89137 6.89137 2.75 12 2.75C17.1086 2.75 21.25 6.89137 21.25 12C21.25 17.1086 17.1086 21.25 12 21.25C6.89137 21.25 2.75 17.1086 2.75 12Z" clip-rule="evenodd"/></symbol></defs></svg>
+  <header class="dir-head">
+    <h2 id="h-d">Помаранч</h2>
+    <p class="thesis">Уся сторінка — тепле помаранчеве поле, а білі картки лежать на ньому, як папірці на сонці. Колір не прикраса, а клімат: дошка завжди тепла, навіть у поганий день.</p>
+    <dl class="facts">
+      <dt>Світ</dt><dd>Мудборд I — помаранчевий банк: градієнтне тло, білі картки, числа з приглушеною дробовою частиною, тонкі стовпчики.</dd>
+      <dt>Скільки кольору</dt><dd>Найбільше з усіх: помаранчевим залито весь екран, картки білі.</dd>
+      <dt>Форма</dt><dd>Радіус 20 px, білі картки без рамок на кольоровому полі; група — маленька пігулка свого кольору на картці.</dd>
+      <dt>Прийом</dt><dd>Тепле поле на весь екран і числа з приглушеною другорядною частиною.</dd>
+      <dt>Чи вгадується палітра з теми</dt><dd>Ні для CRM і задач: помаранчеве поле — мова банків і фінтеху (звідси й референс I), а не менеджерів задач. Але саме тому воно може нагадувати банківський застосунок.</dd>
+      <dt>Чесний ризик</dt><dd>Помаранчеве поле на весь день може втомлювати очі; кольори груп тут маленькі, тож група видна гірше, ніж у Квитку чи Бенто.</dd>
+    </dl>
+    <h3 class="sub-h">Що взято в суперників</h3>
+    <ul class="raises"><li>Нічого не позичено: напрям узято з мудборду автора цілком.</li></ul>
+  </header>
+
+  <h3 class="sub-h">Палітра</h3>
+  <ul class="palette"><li><span class="sw" style="background:#FF6B1A"></span><code>#FF6B1A</code><span>Тло: верх поля</span></li><li><span class="sw" style="background:#FF9A3D"></span><code>#FF9A3D</code><span>Тло: низ поля</span></li><li><span class="sw" style="background:#FFFFFF"></span><code>#FFFFFF</code><span>Картки</span></li><li><span class="sw" style="background:#1A1208"></span><code>#1A1208</code><span>Чорнило: текст, головна кнопка</span></li><li><span class="sw" style="background:#6B5A4A"></span><code>#6B5A4A</code><span>Приглушений текст на білому</span></li><li><span class="sw" style="background:#FFD84D"></span><code>#FFD84D</code><span>Genesis — сонячний</span></li><li><span class="sw" style="background:#FFB3C7"></span><code>#FFB3C7</code><span>Monolead — рожевий</span></li><li><span class="sw" style="background:#9EE6C9"></span><code>#9EE6C9</code><span>Особисте — мʼятний</span></li></ul>
+
+  <h3 class="sub-h">Шрифти</h3>
+  <div class="fonts">
+    <p class="font-names"><b>Geologica</b> — заголовки й числа<br><b>Geologica</b> — текст</p>
+    <p class="font-sample"><span class="disp n">310</span><span class="disp n">1:50</span><span class="disp n">+45 XP</span></p>
+    <p class="font-table n">XP 120 · XP 100 · XP 40<br>XP 111 · XP 888 · XP 005</p>
+    <p class="note">Одна гарнітура з кирилицею: великі числа світлим накресленням 300, другорядна частина числа приглушена («1:50», хвилини блідіші). Табличні цифри є.</p>
+  </div>
+
+  <h3 class="sub-h">Ключовий блок Дошки</h3>
+  <p class="note">Фільтр груп, лічильник Можливих задач, колонка «Задачі» і діаграма «XP задач на Дошці» — main job: усі задачі разом і одразу видно групу.</p>
+  <div class="kb">
+  <div class="kb-filter" role="group" aria-label="Фільтр за групою">
+    <button class="pill on" aria-pressed="true">Усі · <span class="n">10</span></button><button class="pill g-genesis" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#id-case-round"/></svg>Genesis · <span class="n">5</span></button><button class="pill g-monolead" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#id-chat-round-dots"/></svg>Monolead · <span class="n">4</span></button><button class="pill g-personal" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#id-home-smile"/></svg>Особисте · <span class="n">1</span></button>
+  </div>
+  <div class="kb-inbox">
+    <div class="inbox-num"><svg class="ic ic-inbox" aria-hidden="true"><use href="#id-inbox"/></svg><span class="n big">3</span></div>
+    <p>можливі задачі з Telegram ще не розібрані</p>
+    <button class="btn-primary">Розібрати · 3</button>
+  </div>
+  <div class="kb-col">
+    <div class="colhead"><span>Задачі</span><span class="n">4</span></div>
+    <article class="tcard g-genesis"><div class="card-top"><span class="grp"><svg class="ic" aria-hidden="true"><use href="#id-case-round"/></svg>Genesis</span><span class="xp">XP 40</span></div><h4>Банер для email-розсилки</h4><span class="meta">~2 год</span></article><article class="tcard g-genesis"><div class="card-top"><span class="grp"><svg class="ic" aria-hidden="true"><use href="#id-case-round"/></svg>Genesis</span><span class="xp">XP 20</span></div><h4>Обкладинка для статті в блог</h4><span class="meta">~1 год</span></article><article class="tcard g-monolead"><div class="card-top"><span class="grp"><svg class="ic" aria-hidden="true"><use href="#id-chat-round-dots"/></svg>Monolead</span><span class="xp">XP 60</span></div><h4>Макет картки товару</h4><span class="meta">~3 год</span></article><article class="tcard g-personal"><div class="card-top"><span class="grp"><svg class="ic" aria-hidden="true"><use href="#id-home-smile"/></svg>Особисте</span><span class="xp">XP 5</span></div><h4>Записатися до стоматолога</h4><span class="meta">лікар ~15 хв</span></article>
+    <div class="colrest"><span>В роботі <b class="n">2</b></span><span>На ревʼю <b class="n">2</b></span><span>Апрув <b class="n">2</b></span></div>
+  </div>
+  <figure class="kb-chart">
+    <figcaption><span class="chart-title">XP задач на Дошці</span><span class="chart-total n">420 XP</span></figcaption>
+    <div class="bars-h"><div class="bar-row g-genesis" style="--v:310"><span class="bar-name">Genesis</span><span class="bar" aria-hidden="true"></span><span class="bar-val n">310</span><span class="bar-sub">5 задач</span></div><div class="bar-row g-monolead" style="--v:105"><span class="bar-name">Monolead</span><span class="bar" aria-hidden="true"></span><span class="bar-val n">105</span><span class="bar-sub">4 задачі</span></div><div class="bar-row g-personal" style="--v:5"><span class="bar-name">Особисте</span><span class="bar" aria-hidden="true"></span><span class="bar-val n">5</span><span class="bar-sub">1 задача</span></div></div>
+  </figure>
+</div>
+
+  <h3 class="sub-h">Головна дія і статуси</h3>
+  <div class="actions"><button class="btn-primary">Розібрати · 3</button><button class="btn-second"><svg class="ic" aria-hidden="true"><use href="#id-add-circle"/></svg>Додати свою задачу</button></div>
+  <div class="statuses"><div class="st-row"><span class="st-ent">Задача</span><div class="st-chips"><span class="st st-0">Задачі</span><span class="st st-1">В роботі</span><span class="st st-2">На ревʼю</span><span class="st st-3">Апрув</span></div></div><div class="st-row"><span class="st-ent">Можлива задача</span><div class="st-chips"><span class="st st-0">нова</span><span class="st st-1">перетворена на задачу</span><span class="st st-2">відхилена</span></div></div><div class="st-row"><span class="st-ent">Нагорода</span><div class="st-chips"><span class="st st-0">бажана</span><span class="st st-1">доступна</span><span class="st st-2">отримана</span></div></div><div class="st-row"><span class="st-ent">Запис часу</span><div class="st-chips"><span class="st st-0">іде</span><span class="st st-1">зупинено</span></div></div></div>
+
+  <h3 class="sub-h">Порожній стан Дошки</h3>
+  <div class="empty">
+    <div class="plot" role="img" aria-label="Місце для ілюстрації: Помаранчеве поле і три білі порожні картки, що ширяють над ним. На кожній — лише пігулка групи: сонячна, рожева, мʼятна, а на місці назви задачі тонкий пунктир.">
+      <span class="plot-label">Ілюстрація — урок 7</span>
+      <p>Помаранчеве поле і три білі порожні картки, що ширяють над ним. На кожній — лише пігулка групи: сонячна, рожева, мʼятна, а на місці назви задачі тонкий пунктир.</p>
+    </div>
+    <p class="empty-msg">Додай задачу або підключи джерело</p>
+    <button class="btn-primary"><svg class="ic" aria-hidden="true"><use href="#id-add-circle"/></svg>Додати свою задачу</button>
+  </div>
+
+  <h3 class="sub-h">Іконки: Solar outline</h3>
+  <ul class="icons"><li><svg class="ic ic-big" aria-hidden="true"><use href="#id-case-round"/></svg><span>Genesis</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#id-chat-round-dots"/></svg><span>Monolead</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#id-home-smile"/></svg><span>Особисте</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#id-inbox"/></svg><span>Можливі задачі</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#id-stopwatch"/></svg><span>Таймер</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#id-star-shine"/></svg><span>XP</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#id-gift"/></svg><span>Нагороди</span></li><li><svg class="ic ic-big" aria-hidden="true"><use href="#id-add-circle"/></svg><span>Додати</span></li></ul>
+</section>
+  </div>
+</main>
+</body>
+</html>

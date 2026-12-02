@@ -29,6 +29,17 @@ window.NAV_TREE = [
     branch: "Концепт",
     items: [
       { title: "Напрями візуалу", href: "concept/directions.html" },
+      {
+        title: "Концепти",
+        children: [
+          { title: "Ліс — активний", href: "concept/lis.html" },
+          { title: "Квиток", href: "concept/kvytok.html" },
+          { title: "Сітка", href: "concept/sitka.html" },
+          { title: "Бенто", href: "concept/bento.html" },
+          { title: "Помаранч", href: "concept/pomaranch.html" },
+          { title: "Ніч", href: "concept/nich.html" },
+        ],
+      },
     ],
   },
   {

@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+Вайрфрейм: Підключення джерел (connect.html). Група «Перший запуск». Стан з flows: CONNECT_GROUPS — крок 3. Колір і іконка — сірі плейсхолдери (_conventions.md §1).
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="flow-node" content="CONNECT_GROUPS">
+  <title>Підключення джерел — групи — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Підключення джерел»"><p>Стани екрана «Підключення джерел»:</p><ul><li><a href="connect.html">Базова</a></li><li><a href="connect-error.html">Помилка</a></li><li><a href="connect-loading.html">Завантаження</a></li><li><a href="connect-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="connect-trello.html">Вибрати дошку Trello</a></li><li><a href="connect-telegram.html">Бот у Telegram</a></li><li><a href="connect-telegram-error.html">Бот не бачить чат</a></li><li><a href="connect-groups.html" aria-current="page">Групи</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>«Готово» → <a href="connect-success.html">усе підключено</a> · «Назад» → <a href="connect-telegram.html">крок 2</a></p></nav>
+<div class="device first-run">
+  <div class="fr-progress" aria-hidden="true"><span style="width:67%"></span></div>
+  <header class="fr-top">
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <p class="muted">Крок 3 з 3</p>
+  </header>
+  <main class="fr-main">
+    <section class="wizard" aria-labelledby="wz-h">
+      <ol class="steps" aria-label="Кроки підключення"><li class="done">Trello</li><li class="done">Telegram</li><li aria-current="step">Групи</li></ol>
+      <h2 id="wz-h">Назви групи</h2>
+      <p class="lead">Так задачі підписані на дошці. Колір і іконку зміниш будь-коли.</p>
+      <div class="group-row"><div class="field"><label for="g-genesis">Назва групи</label><input id="g-genesis" value="Genesis"><p class="hint">Trello · дошка «Genesis — дизайн»</p></div><span class="placeholder">колір</span><span class="placeholder">іконка</span></div>
+      <div class="group-row"><div class="field"><label for="g-monolead">Назва групи</label><input id="g-monolead" value="Monolead"><p class="hint">Telegram · робочий чат</p></div><span class="placeholder">колір</span><span class="placeholder">іконка</span></div>
+      <div class="group-row"><div class="field"><label for="g-osobyste">Назва групи</label><input id="g-osobyste" value="Особисте" disabled><p class="hint">Вже є — для твоїх справ</p></div><span class="placeholder">колір</span><span class="placeholder">іконка</span></div>
+      <div class="wizard-actions"><a class="btn btn-block" href="connect-telegram.html">Назад</a><a class="btn btn-block primary" href="connect-success.html">Готово</a></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

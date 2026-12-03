@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+Вайрфрейм: Онбординг (onboarding.html). Група «Перший запуск». Крок 3 з 3. Далі — «Мої бажання» (flow J12), потім Реєстрація.
+  Структура — з референсу Todoist «Welcome» (screenrove, todoist-welcome, 2026-10-02): дві колонки, прогрес угорі, одна думка на екран, справа ілюстрація.
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Онбординг — крок 3 — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Онбординг»"><p>Стани екрана «Онбординг»:</p><ul><li><a href="onboarding.html">Крок 1</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="onboarding-xp.html">Крок 2</a></li><li><a href="onboarding-sources.html" aria-current="page">Крок 3</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>«Почати» → <a href="wishes.html">Мої бажання</a> · «Назад» → <a href="onboarding-xp.html">крок 2</a></p></nav>
+<div class="device first-run">
+  <div class="fr-progress" aria-hidden="true"><span style="width:100%"></span></div>
+  <header class="fr-top">
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <a href="signup.html">Пропустити</a>
+  </header>
+  <main class="fr-main">
+    <section class="onb" aria-labelledby="onb-h">
+      <div class="onb-text">
+        <p class="step-count">3 з 3</p>
+        <h2 id="onb-h">Задачі зберуться самі</h2>
+        <p>Після реєстрації підключиш Trello і бота в Telegram. Нові картки й відмітки зʼявляться на дошці, а повідомлення без відмітки — у «Можливих задачах».</p>
+        <ul><li>Нічого не загубиться в чаті</li><li>Статус в обидва боки з Trello</li><li>Займе 2–3 хвилини</li></ul>
+        <div class="onb-actions"><a class="btn btn-block" href="onboarding-xp.html">Назад</a><a class="btn btn-block primary" href="wishes.html">Почати</a></div>
+        <ol class="dots" aria-label="Крок 3 з 3"><li></li><li></li><li aria-current="step"></li></ol>
+        <p class="muted">Вже є акаунт? <a href="login.html">Увійти</a></p>
+      </div>
+      <div class="placeholder onb-art">ілюстрація: Trello і Telegram зʼєднуються з дошкою</div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

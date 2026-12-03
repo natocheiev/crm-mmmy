@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+Вайрфрейм: Підключення джерел (connect.html). Група «Перший запуск». Успіх: усе підключено. Вузол: CONNECT_DONE. Далі — Дошка, перша синхронізація. «До хвилини» — припущення [?].
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="flow-node" content="CONNECT_DONE">
+  <title>Підключення джерел — усе підключено — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Підключення джерел»"><p>Стани екрана «Підключення джерел»:</p><ul><li><a href="connect.html">Базова</a></li><li><a href="connect-error.html">Помилка</a></li><li><a href="connect-loading.html">Завантаження</a></li><li><a href="connect-success.html" aria-current="page">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="connect-trello.html">Вибрати дошку Trello</a></li><li><a href="connect-telegram.html">Бот у Telegram</a></li><li><a href="connect-telegram-error.html">Бот не бачить чат</a></li><li><a href="connect-groups.html">Групи</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>«На дошку» → <a href="board-loading.html">Дошка: синхронізація</a></p></nav>
+<div class="device first-run">
+  <div class="fr-progress" aria-hidden="true"><span style="width:100%"></span></div>
+  <header class="fr-top">
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <p class="muted">Крок 3 з 3</p>
+  </header>
+  <main class="fr-main">
+    <section class="wizard" aria-labelledby="wz-h">
+      <ol class="steps" aria-label="Кроки підключення"><li class="done">Trello</li><li class="done">Telegram</li><li class="done">Групи</li></ol>
+      <h2 id="wz-h">Усе підключено</h2>
+      <ul class="done-list"><li>Trello — дошка «Genesis — дизайн»</li><li>Telegram — робочий чат Monolead</li><li>Групи: Genesis, Monolead, Особисте</li></ul>
+      <p class="lead">Перша синхронізація займе до хвилини. Можна вже дивитися дошку.<sup class="wf-tbd" title="Припущення — не перевірено">?</sup></p>
+      <div class="wizard-actions"><span></span><a class="btn btn-block primary" href="board-loading.html">На дошку</a></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

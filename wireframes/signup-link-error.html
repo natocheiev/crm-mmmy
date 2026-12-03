@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+Вайрфрейм: Реєстрація (signup.html). Група «Перший запуск». Стан з flows: CONFIRM_ERR — посилання прострочене або лист не прийшов. Термін 24 год — припущення [?].
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="flow-node" content="CONFIRM_ERR">
+  <title>Реєстрація — посилання прострочене — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Реєстрація»"><p>Стани екрана «Реєстрація»:</p><ul><li><a href="signup.html">Базова</a></li><li><a href="signup-error.html">Помилка</a></li><li><a href="signup-loading.html">Завантаження</a></li><li><a href="signup-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="signup-google-error.html">Google не підтвердив</a></li><li><a href="signup-link-error.html" aria-current="page">Посилання прострочене</a></li><li><a href="signup-done.html">Акаунт створено</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>«Надіслати нове посилання» → <a href="signup-success.html">лист надіслано</a> · «Змінити пошту» → <a href="signup.html">Реєстрація</a></p></nav>
+<div class="device first-run">
+  <header class="fr-top">
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <p class="muted">Вже є акаунт? <a href="login.html">Увійти</a></p>
+  </header>
+  <main class="fr-main">
+    <section class="auth" aria-labelledby="auth-h">
+      <div class="ph-mark" aria-hidden="true">іконка помилки</div>
+      <h2 id="auth-h">Посилання вже не діє</h2>
+      <p class="lead">Посилання з листа діє 24 години<sup class="wf-tbd" title="Припущення — не перевірено">?</sup>. Надішлемо нове на <span class="address">designer@example.com</span>.</p>
+      <a class="btn btn-block primary" href="signup-success.html">Надіслати нове посилання</a>
+      <p class="switch"><a href="signup.html">Змінити пошту</a></p>
+    </section>
+  </main>
+  <footer class="fr-foot"><p>CRM-MMMY — особиста CRM для задач з Trello, Telegram і життя</p><ul><li><a title="ще не намальовано">Умови</a></li><li><a title="ще не намальовано">Конфіденційність</a></li><li><a title="ще не намальовано">Допомога</a></li></ul></footer>
+</div>
+</body>
+</html>

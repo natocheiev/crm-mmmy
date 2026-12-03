@@ -179,12 +179,12 @@
 
 #### Переїзд сторінок (план, 2026-12-03)
 
-Сторінки ще не перенесено — це план для наступного кроку. Поки вони лежать під старими екранами.
+Перший запуск намальовано 2026-12-03 (сірі вайрфрейми за референсами справжніх продуктів — див. `wireframes/_conventions.md`, «Перший запуск»); `board-login*` і `board-link-error` видалено. Решта рядків — ще план.
 
 | Зараз | Буде | Чому |
 |---|---|---|
-| `board-login.html`, `board-login-error.html`, `board-login-sent.html`, `board-link-error.html` | `login.html`, `signup.html` і їхні стани (`-error`, `-sent`, `-loading`) | Вхід і реєстрація — окремі екрани першого запуску |
-| — | `onboarding.html`, `connect.html` і стани `connect-error.html`, `connect-loading.html`, `connect-success.html` | Нові екрани першого запуску |
+| ~~`board-login*.html`, `board-link-error.html`~~ — **зроблено** | `login*.html` (5 сторінок), `signup*.html` (7) | Вхід і реєстрація — окремі екрани першого запуску |
+| — **зроблено** | `onboarding*.html` (3 кроки), `connect*.html` (8 сторінок) | Нові екрани першого запуску |
 | `board-mood.html`, `board-mood-skip.html`, `board-mood-error.html`, `board-success.html` | `mood.html`, `mood-skip.html`, `mood-error.html`, `mood-success.html` — у навігаторі з позначкою «відкладено» | Настрій — окремий відкладений flow |
 | `day-wrap.html`, `day-wrap-error.html`, `day-success.html` | `inbox-wrap.html`, `inbox-wrap-error.html`, `inbox-wrap-success.html` | Розбір незакритого — у «Можливих задачах» |
 | `board-approved.html`, `board-achievement.html`, `board-new-task.html`, `board-xp.html`, `board-xp-pending.html` | прибрати як сторінки; приклад сповіщення на `board.html` і блок «Сповіщення за сьогодні» на `day.html` | Миттєві відгуки — сповіщення |

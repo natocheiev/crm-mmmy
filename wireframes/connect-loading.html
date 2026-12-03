@@ -1,0 +1,37 @@
+<!doctype html>
+<!--
+Вайрфрейм: Підключення джерел (connect.html). Група «Перший запуск». Завантаження: підключаю Trello (вікно дозволу Trello відкрито).
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Підключення джерел — завантаження — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Підключення джерел»"><p>Стани екрана «Підключення джерел»:</p><ul><li><a href="connect.html">Базова</a></li><li><a href="connect-error.html">Помилка</a></li><li><a href="connect-loading.html" aria-current="page">Завантаження</a></li><li><a href="connect-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="connect-trello.html">Вибрати дошку Trello</a></li><li><a href="connect-telegram.html">Бот у Telegram</a></li><li><a href="connect-telegram-error.html">Бот не бачить чат</a></li><li><a href="connect-groups.html">Групи</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Далі за flow: дозволив → <a href="connect-trello.html">вибрати дошку</a> · відмовив або закрив вікно → <a href="connect-error.html">Trello не прийняв доступ</a></p></nav>
+<div class="device first-run">
+  <div class="fr-progress" aria-hidden="true"><span style="width:0%"></span></div>
+  <header class="fr-top">
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <p class="muted">Крок 1 з 3</p>
+  </header>
+  <main class="fr-main">
+    <section class="wizard" aria-labelledby="wz-h">
+      <ol class="steps" aria-label="Кроки підключення"><li aria-current="step">Trello</li><li>Telegram</li><li>Групи</li></ol>
+      <h2 id="wz-h">Підключи Trello</h2>
+      <p class="lead">Картки з дошки Genesis стануть задачами в CRM. Відкриється вікно Trello — там дозволь доступ.</p>
+      <ul class="benefits"><li><b>Картки — одразу задачами</b><span class="muted">Назва, опис, чекліст, вкладення й дедлайн переносяться самі</span></li><li><b>Статус в обидва боки</b><span class="muted">Перетягнув картку в CRM — вона переїхала і в Trello</span></li><li><b>Матеріали поруч</b><span class="muted">Посилання, файли й коментарі видно в задачі</span></li></ul>
+      <div class="wizard-actions"><p class="muted">Без джерел дошка порожня, тому цей крок обовʼязковий.</p><button type="button" class="btn-block primary" disabled><span class="spinner" aria-hidden="true"></span>Чекаю дозволу в Trello…</button></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

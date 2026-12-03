@@ -50,12 +50,46 @@ window.NAV_TREE = [
         title: "Перший запуск",
         children: [
           {
-            title: "Вхід",
-            href: "wireframes/board-login.html",
+            title: "Онбординг",
+            href: "wireframes/onboarding.html",
             children: [
-              { title: "Хибна адреса пошти", href: "wireframes/board-login-error.html" },
-              { title: "Лист надіслано", href: "wireframes/board-login-sent.html" },
-              { title: "Посилання прострочене", href: "wireframes/board-link-error.html" },
+              { title: "Крок 2", href: "wireframes/onboarding-xp.html" },
+              { title: "Крок 3", href: "wireframes/onboarding-sources.html" },
+            ],
+          },
+          {
+            title: "Реєстрація",
+            href: "wireframes/signup.html",
+            children: [
+              { title: "Помилка", href: "wireframes/signup-error.html" },
+              { title: "Завантаження", href: "wireframes/signup-loading.html" },
+              { title: "Успіх — перевір пошту", href: "wireframes/signup-success.html" },
+              { title: "Google не підтвердив", href: "wireframes/signup-google-error.html" },
+              { title: "Посилання прострочене", href: "wireframes/signup-link-error.html" },
+              { title: "Акаунт створено", href: "wireframes/signup-done.html" },
+            ],
+          },
+          {
+            title: "Вхід",
+            href: "wireframes/login.html",
+            children: [
+              { title: "Помилка", href: "wireframes/login-error.html" },
+              { title: "Завантаження", href: "wireframes/login-loading.html" },
+              { title: "Успіх — лист для нового пароля", href: "wireframes/login-success.html" },
+              { title: "Google не підтвердив", href: "wireframes/login-google-error.html" },
+            ],
+          },
+          {
+            title: "Підключення джерел",
+            href: "wireframes/connect.html",
+            children: [
+              { title: "Помилка", href: "wireframes/connect-error.html" },
+              { title: "Завантаження", href: "wireframes/connect-loading.html" },
+              { title: "Успіх", href: "wireframes/connect-success.html" },
+              { title: "Вибрати дошку Trello", href: "wireframes/connect-trello.html" },
+              { title: "Бот у Telegram", href: "wireframes/connect-telegram.html" },
+              { title: "Бот не бачить чат", href: "wireframes/connect-telegram-error.html" },
+              { title: "Групи", href: "wireframes/connect-groups.html" },
             ],
           },
         ],

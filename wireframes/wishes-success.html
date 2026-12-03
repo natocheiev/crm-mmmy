@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Вайрфрейм: Мої бажання (wishes.html). Група «Мотивація». Стан: успіх. Вузол flows.md, J12: WISHES_DONE — «бажання збережено»; далі «Це перший запуск?» → так — вхід і дошка, ні — «Нагороди».
+  Вайрфрейм: Мої бажання (wishes.html). Група «Мотивація». Стан: успіх. Вузол flows.md, J12: WISHES_DONE — «бажання збережено»; далі «Це перший запуск?» → так — «Реєстрація» (signup.html, flow «Перший запуск»), ні — «Нагороди». Кнопка «Створити акаунт» — для першого запуску (2026-12-03); з «Нагород» людина повертається кнопкою «До нагород».
   Job (JTBD.md): J12 (на старті вибрати з каталогу й дописати свої нагороди); J11 (поповнити список нагород). Персона: primary — автор (personas.md).
   Звідки приходять (flows.md, J12): перший запуск, ще до входу; потім — «Нагороди» → «Вибрати з каталогу бажань».
   Рішення автора 2026-11-19: XP — гаманець (витрачене списується, рівень рахується від «зароблено всього»); ціну ставить автор, CRM підказує за ~40 XP на день [?].
@@ -21,6 +21,7 @@
 </head>
 <body>
 <nav class="state-nav" aria-label="Стани екрана «Мої бажання»"><p>Стани екрана «Мої бажання»:</p><ul><li><a href="wishes.html">Базова</a></li><li><a href="wishes-error.html">Помилка</a></li><li><a href="wishes-success.html" aria-current="page">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="wishes-filter.html">Каталог за категоріями</a></li><li><a href="wishes-added.html">Варіант у списку</a></li><li><a href="wishes-own.html">Своє бажання</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Розвилка «Це перший запуск?» (flows.md, J12): так → <a href="signup.html">Реєстрація</a> · ні → <a href="rewards.html">Нагороди</a></p></nav>
 <div class="device">
 
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
@@ -163,7 +164,7 @@
           <li>Похід у гори з друзями — <b>1500 XP</b> · своє · ~38 дн.</li>
         </ul>
         <p class="muted gap-top">Тепер видно, на що заробляєш XP. Список можна поповнити з «Нагороди».</p>
-        <p class="row gap-top"><a class="btn primary" href="board.html">На дошку</a> <a class="btn" href="rewards.html">До нагород</a></p>
+        <p class="row gap-top"><a class="btn primary" href="signup.html">Створити акаунт</a> <a class="btn" href="rewards.html">До нагород</a></p>
       </aside>
       </div>
 

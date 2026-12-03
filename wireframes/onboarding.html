@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+Вайрфрейм: Онбординг (onboarding.html). Група «Перший запуск». Крок 1 з 3 — базова. Вузол flows.md «Перший запуск»: ONBOARDING.
+  Job: J12, E3. Персона: primary — автор. Без навігації застосунку: людина ще не увійшла (sitemap.md, «Перший запуск»).
+  Структура — з референсу Todoist «Welcome» (screenrove, todoist-welcome, 2026-10-02): дві колонки, прогрес угорі, одна думка на екран, справа ілюстрація.
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Онбординг — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Онбординг»"><p>Стани екрана «Онбординг»:</p><ul><li><a href="onboarding.html" aria-current="page">Крок 1</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="onboarding-xp.html">Крок 2</a></li><li><a href="onboarding-sources.html">Крок 3</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>«Далі» → <a href="onboarding-xp.html">крок 2</a> · «Пропустити» → <a href="signup.html">Реєстрація</a> · «Увійти» → <a href="login.html">Вхід</a></p></nav>
+<div class="device first-run">
+  <div class="fr-progress" aria-hidden="true"><span style="width:33%"></span></div>
+  <header class="fr-top">
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <a href="signup.html">Пропустити</a>
+  </header>
+  <main class="fr-main">
+    <section class="onb" aria-labelledby="onb-h">
+      <div class="onb-text">
+        <p class="step-count">1 з 3</p>
+        <h2 id="onb-h">Усі задачі — на одній дошці</h2>
+        <p>Задачі з Trello, Telegram і особисті справи лежать разом. З першого погляду видно, з якої групи кожна.</p>
+        <ul><li>Genesis — картки з Trello</li><li>Monolead — задачі з робочого чату в Telegram</li><li>Особисте — побут, навчання, спорт, лікар</li></ul>
+        <div class="onb-actions"><a class="btn btn-block primary" href="onboarding-xp.html">Далі</a></div>
+        <ol class="dots" aria-label="Крок 1 з 3"><li aria-current="step"></li><li></li><li></li></ol>
+        <p class="muted">Вже є акаунт? <a href="login.html">Увійти</a></p>
+      </div>
+      <div class="placeholder onb-art">ілюстрація: дошка з картками трьох груп</div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+Вайрфрейм: Вхід (login.html). Група «Перший запуск». Успіх (перший варіант з sitemap.md): лист для нового пароля надіслано. Вузол: LOGIN_RESET. Термін 1 год — припущення [?].
+  Структура — з референсу Linear «Check your email» (screenrove, linear-check-email, 2026-09-20): адреса, куди пішов лист, і запасний шлях.
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="flow-node" content="LOGIN_RESET">
+  <title>Вхід — лист для нового пароля — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Вхід»"><p>Стани екрана «Вхід»:</p><ul><li><a href="login.html">Базова</a></li><li><a href="login-error.html">Помилка</a></li><li><a href="login-loading.html">Завантаження</a></li><li><a href="login-success.html" aria-current="page">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="login-google-error.html">Google не підтвердив</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>пароль змінено → <a href="login.html">Вхід</a> · лист не прийшов → <a href="login-error.html">помилка</a></p></nav>
+<div class="device first-run">
+  <header class="fr-top">
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <p class="muted">Немає акаунта? <a href="signup.html">Зареєструватися</a></p>
+  </header>
+  <main class="fr-main">
+    <section class="auth" aria-labelledby="auth-h">
+      <div class="ph-mark" aria-hidden="true">іконка листа</div>
+      <h2 id="auth-h">Перевір пошту</h2>
+      <p class="lead">Надіслали посилання для нового пароля на <span class="address">designer@example.com</span>. Воно діє 1 годину<sup class="wf-tbd" title="Припущення — не перевірено">?</sup>.</p>
+      <p class="lead">Лист не прийшов за хвилину? Глянь у «Спамі».</p>
+      <a class="btn btn-block primary" href="https://mail.google.com/" target="_blank" rel="noopener" title="Відкриється Gmail у новій вкладці">Відкрити Gmail</a>
+      <button type="button" class="btn-block">Надіслати ще раз</button>
+      <p class="switch"><a href="login.html">Повернутися до входу</a></p>
+    </section>
+  </main>
+  <footer class="fr-foot"><p>CRM-MMMY — особиста CRM для задач з Trello, Telegram і життя</p><ul><li><a title="ще не намальовано">Умови</a></li><li><a title="ще не намальовано">Конфіденційність</a></li><li><a title="ще не намальовано">Допомога</a></li></ul></footer>
+</div>
+</body>
+</html>

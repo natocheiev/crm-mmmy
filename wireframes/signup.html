@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+Вайрфрейм: Реєстрація (signup.html). Група «Перший запуск». Базова — форма. Вузол: SIGNUP["Реєстрація"]. Job: J10. Персона: primary.
+  Структура — з референсів Linear «Choose a sign-up method» і Evernote «Sign in» (screenrove, linear-signup 2026-09-20, evernote-login-password 2026-10-21): одна картка по центру, Google першим, «або», пошта й пароль, одна головна кнопка, перехід між входом і реєстрацією внизу.
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Реєстрація — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Реєстрація»"><p>Стани екрана «Реєстрація»:</p><ul><li><a href="signup.html" aria-current="page">Базова</a></li><li><a href="signup-error.html">Помилка</a></li><li><a href="signup-loading.html">Завантаження</a></li><li><a href="signup-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="signup-google-error.html">Google не підтвердив</a></li><li><a href="signup-link-error.html">Посилання прострочене</a></li><li><a href="signup-done.html">Акаунт створено</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Розвилки «Як реєструється?» і «Пошта і пароль підходять?» (flows.md, «Перший запуск»):</p><p>Google: підтвердив → <a href="signup-done.html">акаунт створено</a> · ні → <a href="signup-google-error.html">Google не підтвердив</a></p><p>Пошта: «Створити акаунт» → <a href="signup-loading.html">створюю акаунт</a> · хибна адреса або короткий пароль → <a href="signup-error.html">помилка</a> · пошта вже зареєстрована → <a href="login.html">Вхід</a></p></nav>
+<div class="device first-run">
+  <header class="fr-top">
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <p class="muted">Вже є акаунт? <a href="login.html">Увійти</a></p>
+  </header>
+  <main class="fr-main">
+    <section class="auth" aria-labelledby="auth-h">
+      <h2 id="auth-h">Створи акаунт</h2>
+      <p class="lead">Безкоштовно. Займе хвилину.</p>
+      <a class="btn btn-block" href="signup-done.html"><span class="ph-logo" aria-hidden="true">логотип Google</span>Продовжити з Google</a>
+      <p class="or">або</p>
+      <form>
+        <div class="field"><label for="su-email">Пошта</label><input id="su-email" type="email" placeholder="ти@пошта.com" autocomplete="email"></div>
+        <div class="field"><label for="su-pw">Пароль</label><input id="su-pw" type="password" placeholder="Щонайменше 8 символів" autocomplete="new-password" aria-describedby="su-pw-hint"><p class="hint" id="su-pw-hint">Щонайменше 8 символів</p></div>
+        <a class="btn btn-block primary" href="signup-loading.html">Створити акаунт</a>
+      </form>
+      <p class="legal">Створюючи акаунт, ти погоджуєшся з <a title="ще не намальовано">Умовами</a> і <a title="ще не намальовано">Політикою конфіденційності</a>.</p>
+      <p class="switch">Вже є акаунт? <a href="login.html">Увійти</a></p>
+    </section>
+  </main>
+  <footer class="fr-foot"><p>CRM-MMMY — особиста CRM для задач з Trello, Telegram і життя</p><ul><li><a title="ще не намальовано">Умови</a></li><li><a title="ще не намальовано">Конфіденційність</a></li><li><a title="ще не намальовано">Допомога</a></li></ul></footer>
+</div>
+</body>
+</html>

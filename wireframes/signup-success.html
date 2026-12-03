@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+Вайрфрейм: Реєстрація (signup.html). Група «Перший запуск». Успіх (перший варіант з sitemap.md): лист підтвердження надіслано. Вузол: SIGNUP_SENT.
+  Структура — з референсу Linear «Check your email» (screenrove, linear-check-email, 2026-09-20): адреса, куди пішов лист, і запасний шлях.
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="flow-node" content="SIGNUP_SENT">
+  <title>Реєстрація — перевір пошту — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Реєстрація»"><p>Стани екрана «Реєстрація»:</p><ul><li><a href="signup.html">Базова</a></li><li><a href="signup-error.html">Помилка</a></li><li><a href="signup-loading.html">Завантаження</a></li><li><a href="signup-success.html" aria-current="page">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="signup-google-error.html">Google не підтвердив</a></li><li><a href="signup-link-error.html">Посилання прострочене</a></li><li><a href="signup-done.html">Акаунт створено</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Розвилка «Пошту підтверджено?»: так → <a href="signup-done.html">акаунт створено</a> · посилання прострочене або лист не прийшов → <a href="signup-link-error.html">помилка</a></p></nav>
+<div class="device first-run">
+  <header class="fr-top">
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <p class="muted">Вже є акаунт? <a href="login.html">Увійти</a></p>
+  </header>
+  <main class="fr-main">
+    <section class="auth" aria-labelledby="auth-h">
+      <div class="ph-mark" aria-hidden="true">іконка листа</div>
+      <h2 id="auth-h">Перевір пошту</h2>
+      <p class="lead">Надіслали посилання для підтвердження на <span class="address">designer@example.com</span>.</p>
+      <p class="lead">Лист не прийшов за хвилину? Глянь у «Спамі».</p>
+      <a class="btn btn-block primary" href="https://mail.google.com/" target="_blank" rel="noopener" title="Відкриється Gmail у новій вкладці">Відкрити Gmail</a>
+      <button type="button" class="btn-block">Надіслати ще раз</button>
+      <p class="switch"><a href="signup.html">Змінити пошту</a></p>
+    </section>
+  </main>
+  <footer class="fr-foot"><p>CRM-MMMY — особиста CRM для задач з Trello, Telegram і життя</p><ul><li><a title="ще не намальовано">Умови</a></li><li><a title="ще не намальовано">Конфіденційність</a></li><li><a title="ще не намальовано">Допомога</a></li></ul></footer>
+</div>
+</body>
+</html>

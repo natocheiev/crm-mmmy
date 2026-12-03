@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+Вайрфрейм: Підключення джерел (connect.html). Група «Перший запуск». Стан з flows: CONNECT_TRELLO — доступ дано, вибір дошки.
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="flow-node" content="CONNECT_TRELLO">
+  <title>Підключення джерел — вибрати дошку — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Підключення джерел»"><p>Стани екрана «Підключення джерел»:</p><ul><li><a href="connect.html">Базова</a></li><li><a href="connect-error.html">Помилка</a></li><li><a href="connect-loading.html">Завантаження</a></li><li><a href="connect-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="connect-trello.html" aria-current="page">Вибрати дошку Trello</a></li><li><a href="connect-telegram.html">Бот у Telegram</a></li><li><a href="connect-telegram-error.html">Бот не бачить чат</a></li><li><a href="connect-groups.html">Групи</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>«Далі» → <a href="connect-telegram.html">крок 2: Telegram</a> · «Назад» → <a href="connect.html">крок 1</a></p></nav>
+<div class="device first-run">
+  <div class="fr-progress" aria-hidden="true"><span style="width:0%"></span></div>
+  <header class="fr-top">
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <p class="muted">Крок 1 з 3</p>
+  </header>
+  <main class="fr-main">
+    <section class="wizard" aria-labelledby="wz-h">
+      <ol class="steps" aria-label="Кроки підключення"><li aria-current="step">Trello</li><li>Telegram</li><li>Групи</li></ol>
+      <h2 id="wz-h">Яку дошку брати?</h2>
+      <div class="source-card"><span class="ph-mark" aria-hidden="true">логотип Trello</span><div><b>Trello</b><span class="muted">designer@example.com</span></div><span class="status ok">Підключено</span></div>
+      <fieldset class="pick">
+        <legend class="visually-hidden">Дошка Trello</legend>
+        <label><input type="radio" name="board" checked><span>Genesis — дизайн</span><span class="muted">24 картки</span></label>
+        <label><input type="radio" name="board"><span>Genesis — маркетинг</span><span class="muted">9 карток</span></label>
+        <label><input type="radio" name="board"><span>Архів 2025</span><span class="muted">112 карток</span></label>
+      </fieldset>
+      <p class="hint">Дошку можна змінити пізніше в «Групи і джерела».</p>
+      <div class="wizard-actions"><a class="btn btn-block" href="connect.html">Назад</a><a class="btn btn-block primary" href="connect-telegram.html">Далі</a></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

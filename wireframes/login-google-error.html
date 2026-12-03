@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+Вайрфрейм: Вхід (login.html). Група «Перший запуск». Стан з flows: LOGIN_GOOGLE_ERR.
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="flow-node" content="LOGIN_GOOGLE_ERR">
+  <title>Вхід — Google не підтвердив — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Вхід»"><p>Стани екрана «Вхід»:</p><ul><li><a href="login.html">Базова</a></li><li><a href="login-error.html">Помилка</a></li><li><a href="login-loading.html">Завантаження</a></li><li><a href="login-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="login-google-error.html" aria-current="page">Google не підтвердив</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>ще раз → <a href="board-loading.html">Дошка: синхронізація</a> · поштою → <a href="login-loading.html">входжу</a></p></nav>
+<div class="device first-run">
+  <header class="fr-top">
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <p class="muted">Немає акаунта? <a href="signup.html">Зареєструватися</a></p>
+  </header>
+  <main class="fr-main">
+    <section class="auth" aria-labelledby="auth-h">
+      <h2 id="auth-h">З поверненням</h2>
+      <p class="lead">Увійди тим способом, яким реєструвався.</p>
+      <div class="alert" role="alert"><div><b>Google не підтвердив вхід</b>Вікно Google закрилося до кінця. Спробуй ще раз або увійди поштою.</div></div>
+      <a class="btn btn-block" href="board-loading.html"><span class="ph-logo" aria-hidden="true">логотип Google</span>Продовжити з Google</a>
+      <p class="or">або</p>
+      <form>
+        <div class="field"><label for="li-email">Пошта</label><input id="li-email" type="email" placeholder="ти@пошта.com" autocomplete="email"></div>
+        <div class="field"><div class="pw-row"><label for="li-pw">Пароль</label><a href="login-success.html">Забув пароль?</a></div><input id="li-pw" type="password" autocomplete="current-password"></div>
+        <a class="btn btn-block primary" href="login-loading.html">Увійти</a>
+      </form>
+      <p class="switch">Немає акаунта? <a href="signup.html">Зареєструватися</a></p>
+    </section>
+  </main>
+  <footer class="fr-foot"><p>CRM-MMMY — особиста CRM для задач з Trello, Telegram і життя</p><ul><li><a title="ще не намальовано">Умови</a></li><li><a title="ще не намальовано">Конфіденційність</a></li><li><a title="ще не намальовано">Допомога</a></li></ul></footer>
+</div>
+</body>
+</html>

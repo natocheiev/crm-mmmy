@@ -117,7 +117,7 @@ button, a.btn { font-family: var(--font-body); font-weight: var(--font-weight-bo
 .search.is-open { flex: 1 1 0; margin-right: 0; padding: var(--space-2); background: var(--color-search-field); border: var(--border-width-hairline) solid var(--color-search-line); }
 .search.is-open .search-btn { padding: 0; background: transparent; border-color: transparent; }
 .search.is-open:focus-within { border-color: var(--color-text); }
-.app-header .search input.search-input { -webkit-appearance: none; appearance: none; flex: 1 1 0; width: 0; min-width: 0; height: var(--icon-size-md); padding: 0 var(--space-2); box-shadow: none; border: 0; border-left: var(--border-width-hairline) solid var(--color-text); border-radius: 0; background: transparent; color: var(--color-text); caret-color: var(--color-text); font-family: var(--font-body); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
+.app-header .search input.search-input { -webkit-appearance: none; appearance: none; flex: 1 1 0; width: 0; min-width: 0; height: var(--icon-size-md); padding: 0 var(--space-2); box-shadow: none; border: 0; border-radius: 0; background: transparent; color: var(--color-text); caret-color: var(--color-text); font-family: var(--font-body); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
 .app-header .search input.search-input:focus { outline: none; }
 .search-input::-webkit-search-cancel-button { display: none; }
 .kanban .card.is-search-miss { display: none; }
@@ -144,11 +144,11 @@ a.btn:hover, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today
 .muted, .hint, .tw-all { color: var(--color-text-muted); }
 .tag { background: var(--color-tile); color: var(--color-text); font-size: var(--font-size-xs); }
 /* фігура-декор: глибший тон кольору зони, під вмістом, обрізана краєм зони */
-.zone-incoming::before, .zone-incoming::after, .zone-timer::before, .zone-today::before { content: ""; position: absolute; z-index: -1; pointer-events: none; }
-.zone-incoming { background: var(--color-accent); color: var(--color-on-accent); }
-.zone-incoming::before, .zone-incoming::after { width: var(--decor-incoming-size); height: var(--decor-incoming-size); background: var(--color-accent-deep); -webkit-mask: var(--decor-flower) center / contain no-repeat; mask: var(--decor-flower) center / contain no-repeat; transform: rotate(var(--decor-incoming-rotate)); }
-.zone-incoming::before { right: var(--decor-incoming-right); top: var(--decor-incoming-top); }
-.zone-incoming::after { left: var(--decor-incoming-2-left); top: var(--decor-incoming-2-top); }
+.zone-incoming::before, .zone-incoming::after, .zone-done::before, .zone-done::after, .zone-timer::before, .zone-today::before { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.zone-incoming, .zone-done { background: var(--color-accent); color: var(--color-on-accent); }
+.zone-incoming::before, .zone-incoming::after, .zone-done::before, .zone-done::after { width: var(--decor-incoming-size); height: var(--decor-incoming-size); background: var(--color-accent-deep); -webkit-mask: var(--decor-flower) center / contain no-repeat; mask: var(--decor-flower) center / contain no-repeat; transform: rotate(var(--decor-incoming-rotate)); }
+.zone-incoming::before, .zone-done::before { right: var(--decor-incoming-right); top: var(--decor-incoming-top); }
+.zone-incoming::after, .zone-done::after { left: var(--decor-incoming-2-left); top: var(--decor-incoming-2-top); }
 .zone-timer { background: var(--color-zone-timer); gap: var(--space-3); }
 .zone-timer::before { left: var(--decor-timer-left); top: var(--decor-timer-top); width: var(--decor-timer-width); height: var(--decor-timer-height); background: var(--color-zone-timer-deep); -webkit-mask: var(--decor-heart) center / contain no-repeat; mask: var(--decor-heart) center / contain no-repeat; transform: rotate(var(--decor-timer-rotate)); }
 .zone-today { background: var(--color-zone-today); gap: var(--space-3); }
@@ -198,8 +198,8 @@ a.btn:hover, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today
 
 /* ---------- 8. «Вхідне з Telegram»: лічильник і стан джерел ---------- */
 .incoming-head { justify-content: space-between; align-items: flex-start; flex-wrap: nowrap; }
-.zone-incoming .stat { gap: var(--space-3); align-items: center; flex-wrap: nowrap; }
-.zone-incoming .stat-label { font-family: var(--font-display); font-weight: var(--font-weight-semibold); font-size: var(--font-size-lead); line-height: var(--line-height-tight); color: inherit; text-wrap: balance; width: calc(var(--space-16) * 4); flex: none; }
+.zone-incoming .stat, .zone-done .stat { gap: var(--space-3); align-items: center; flex-wrap: nowrap; }
+.zone-incoming .stat-label, .zone-done .stat-label { font-family: var(--font-display); font-weight: var(--font-weight-semibold); font-size: var(--font-size-lead); line-height: var(--line-height-tight); color: inherit; text-wrap: balance; width: calc(var(--space-16) * 4); flex: none; }
 .zone-incoming > .muted { color: inherit; font-size: var(--font-size-body); line-height: var(--line-height-tight); }
 .zone-incoming .row.gap-top { margin-top: 0; }
 /* стан джерел: «назва | час» — дві пілюлі внакладку, рамка кольору зони вирізає «укус» */
@@ -248,7 +248,7 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .card[data-group="genesis"]::before { right: var(--decor-card-genesis-right); top: var(--decor-card-genesis-top); width: var(--decor-card-genesis-size); height: var(--decor-card-genesis-size); -webkit-mask: var(--decor-flower) center / contain no-repeat; mask: var(--decor-flower) center / contain no-repeat; transform: rotate(var(--decor-card-genesis-rotate)); }
 .card[data-group="monolead"]::before { right: var(--decor-card-monolead-right); top: var(--decor-card-monolead-top); width: var(--decor-card-monolead-size); height: var(--decor-card-monolead-size); -webkit-mask: var(--decor-plus) center / contain no-repeat; mask: var(--decor-plus) center / contain no-repeat; transform: rotate(var(--decor-card-monolead-rotate)); }
 .card[data-group="personal"]::before { right: var(--decor-card-personal-right); top: var(--decor-card-personal-top); width: var(--decor-card-personal-width); height: var(--decor-card-personal-height); -webkit-mask: var(--decor-heart) center / contain no-repeat; mask: var(--decor-heart) center / contain no-repeat; transform: rotate(var(--decor-card-personal-rotate)); }
-.card h4 { font-family: var(--font-display); font-size: var(--font-size-md); font-weight: var(--font-weight-medium); }
+.card h4, .card h3 { margin: 0; font-family: var(--font-display); font-size: var(--font-size-md); font-weight: var(--font-weight-medium); }
 .card .note { color: var(--color-text); font-size: var(--font-size-sm); }
 /* рядок картки: білі пілюлі групи (з іконкою) і часу ліворуч, «XP 40» праворуч простим текстом */
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
@@ -266,6 +266,16 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .device td:last-child { border-radius: 0 var(--radius-card) var(--radius-card) 0; }
 .tag[data-group] { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--g); color: var(--color-on-group); font-weight: var(--font-weight-bold); }
 .tag[data-group]::before { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+/* «Підсумок дня» у мові макета Figma (2026-12-03): «Зроблено» — оливкова зона з квітками (колір «завершено»),
+   «Час, XP і похвали» — жовта, як «Сьогодні» на Дошці, «Незакрите» — список кольору колонки канбана.
+   Рядок задачі — як картка: залитий кольором групи, група — біла пігулка з іконкою */
+.device tr[data-group] td { background: var(--g); }
+.device tr[data-group] .tag[data-group] { background: var(--color-pill-on-group); color: var(--color-text); }
+.zone-done th, .zone-done .seg .rest { color: inherit; }
+.zone-done .seg .rest { box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-on-accent); }
+.device .zone-today blockquote { background: var(--color-zone-today-tile); }
+.zone-plan { background: var(--color-column); border-radius: var(--radius-column); box-shadow: var(--shadow-none); }
+.zone-plan td label { display: inline-flex; align-items: center; gap: var(--space-2); margin-right: var(--space-4); }
 /* похвала — плитка, без бічної смуги */
 .device blockquote { border: 0; background: var(--color-tile); border-radius: var(--radius-card); padding: var(--space-3) var(--space-4); }
 

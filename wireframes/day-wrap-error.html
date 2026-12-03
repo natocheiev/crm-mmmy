@@ -11,15 +11,15 @@
   <meta name="flow-node" content="WRAP_ERR">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Підсумок дня · план на завтра не збережено — вайрфрейм</title>
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261203b">
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261203b">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261203c">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261203c">
   <link rel="stylesheet" href="_frame.css?v=20261202a">
   <!-- Активний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css, іконки — design-system/icons.css (DESIGN.md, «Напрями і вибір») -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="_visual.css?v=20261203b">
-  <script src="_frame.js?v=20261203b" defer></script>
+  <link rel="stylesheet" href="_visual.css?v=20261203c">
+  <script src="_frame.js?v=20261203c" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -72,19 +72,19 @@
       </section>
 
       <div class="split split-wide-left">
-      <section class="zone" aria-labelledby="z2">
+      <section class="zone zone-done" aria-labelledby="z2">
         <p class="zone-label">Зона 2 · Зроблено — XP закритих задач — <b>головна дія: переглянути закрите</b></p>
         <h2 id="z2" class="stat"><span class="stat-num">2</span><span class="stat-label">задачі закрито сьогодні · +45 XP</span></h2>
         <div class="seg" role="img" aria-label="XP закритих задач: 30 у Genesis і 15 у Monolead; ще 65 XP у плані"><span class="dark s3" data-group="genesis">30 XP · Сторінка 404</span><span class="mid s1" data-group="monolead">15 XP</span><span class="rest s5">лишилось у плані: 65 XP</span></div>
         <table>
           <thead><tr><th scope="col">Задача</th><th scope="col">Група</th><th scope="col">XP</th></tr></thead>
           <tbody>
-            <tr><td><a href="task.html">Сторінка 404</a></td><td><span class="tag" data-group="genesis">Genesis</span></td><td>+30</td></tr>
-            <tr><td><a href="task.html">Пост для каналу</a></td><td><span class="tag" data-group="monolead">Monolead</span></td><td>+15</td></tr>
+            <tr data-group="genesis"><td><a href="task.html">Сторінка 404</a></td><td><span class="tag" data-group="genesis">Genesis</span></td><td>+30</td></tr>
+            <tr data-group="monolead"><td><a href="task.html">Пост для каналу</a></td><td><span class="tag" data-group="monolead">Monolead</span></td><td>+15</td></tr>
           </tbody>
         </table>
       </section>
-      <aside class="zone" aria-labelledby="z3">
+      <aside class="zone zone-today" aria-labelledby="z3">
         <p class="zone-label">Зона 3 · Час, XP і похвали — <b>головна дія: зберегти похвалу</b></p>
         <h2 id="z3">Час, XP і похвали</h2>
         <div class="stats">
@@ -96,18 +96,18 @@
         <p class="row gap-top"><a class="btn" href="praise.html">Зберегти похвалу</a></p>
       </aside>
       </div>
-      <section class="zone" aria-labelledby="z4">
+      <section class="zone zone-plan" aria-labelledby="z4">
         <p class="zone-label">Зона 4 · Розбір незакритого — <b>головна дія: зберегти план на завтра: на завтра або зняти з плану</b></p>
         <h2 id="z4">Що робимо з незакритим: 3 задачі з плану</h2>
         <form class="form">
           <table>
             <thead><tr><th scope="col">Задача</th><th scope="col">Група</th><th scope="col">XP</th><th scope="col">Куди</th></tr></thead>
             <tbody>
-            <tr><td>Банер для email-розсилки</td><td><span class="tag" data-group="genesis">Genesis</span></td><td>40</td>
+            <tr data-group="genesis"><td>Банер для email-розсилки</td><td><span class="tag" data-group="genesis">Genesis</span></td><td>40</td>
               <td><label><input type="radio" name="w0" checked> На завтра</label> <label><input type="radio" name="w0"> Зняти з плану</label></td></tr>
-            <tr><td>Обкладинка для статті в блог</td><td><span class="tag" data-group="genesis">Genesis</span></td><td>20</td>
+            <tr data-group="genesis"><td>Обкладинка для статті в блог</td><td><span class="tag" data-group="genesis">Genesis</span></td><td>20</td>
               <td><label><input type="radio" name="w1" checked> На завтра</label> <label><input type="radio" name="w1"> Зняти з плану</label></td></tr>
-            <tr><td>Записатися до стоматолога</td><td><span class="tag" data-group="personal">Особисте</span></td><td>5</td>
+            <tr data-group="personal"><td>Записатися до стоматолога</td><td><span class="tag" data-group="personal">Особисте</span></td><td>5</td>
               <td><label><input type="radio" name="w2"> На завтра</label> <label><input type="radio" name="w2" checked> Зняти з плану</label></td></tr>
             </tbody>
           </table>

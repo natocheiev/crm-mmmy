@@ -160,6 +160,9 @@ async function layoutFlow(part) {
     const own = FLOW_PAGES[n.id];
     if (own && n.map && (n.map.status === "part" || n.map.status === "variant") && own.startsWith(byName[n.map.screen].base + "-"))
       n.map = { ...n.map, page: "wireframes/" + own, status: "done", note: "окрема сторінка цього стану" };
+    // Вузол без екрана в sitemap.md (сповіщення — компонент, 2026-12-03), але зі своєю сторінкою стану.
+    if (own && !n.map && n.kind !== "q" && n.kind !== "ok" && n.kind !== "ref")
+      n.map = { page: "wireframes/" + own, status: "done", screen: byName["Дошка"] && own.startsWith("board") ? "Дошка" : Object.keys(byName).find((k) => own.startsWith(byName[k].base)), state: "сповіщення", note: "приклад сповіщення на сторінці стану" };
     if (n.map && n.kind !== "q") n.h += 0; // місце під мітку — над вузлом
   }
   const elk = new ELK();

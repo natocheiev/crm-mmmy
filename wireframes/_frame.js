@@ -262,3 +262,12 @@
     });
   });
 })();
+
+/* Сповіщення (2026-12-03): «×» закриває плашку; клік по ній — перехід за посиланням. */
+(function () {
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".toast-close");
+    if (!b) return;
+    var t = b.closest(".toast"); if (t) t.remove();
+  });
+})();

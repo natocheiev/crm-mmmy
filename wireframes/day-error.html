@@ -6,28 +6,29 @@
   Текст стану — sitemap.md, «Екрани», колонка «Стани». Зразок розмітки — board.html.
   Розвилка flows.md: «Підсумок пораховано?» → ні. Виходи з flow: «повторити» і «назад» (на дошку).
   Інший варіант (sitemap.md): «План на завтра не збережено» (розвилка «План на завтра збережено?», виходи «повторити» / «пропустити»).
+  Зона 4 з 2026-12-03 — «Сповіщення за сьогодні» (рішення автора); розбір незакритого перенесено в «Можливі задачі» (sitemap.md).
 -->
 <html lang="uk" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Підсумок дня · помилка — вайрфрейм</title>
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261203e">
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261203e">
-  <link rel="stylesheet" href="_frame.css?v=20261202a">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261203f">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261203f">
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
   <!-- Активний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css, іконки — design-system/icons.css (DESIGN.md, «Напрями і вибір») -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="_visual.css?v=20261203e">
-  <script src="_frame.js?v=20261203e" defer></script>
+  <link rel="stylesheet" href="_visual.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Підсумок дня»"><p>Стани екрана «Підсумок дня»:</p><ul><li><a href="day.html">Базова</a></li><li><a href="day-empty.html">Порожній</a></li><li><a href="day-error.html" aria-current="page">Помилка</a></li><li><a href="day-loading.html">Завантаження</a></li><li><a href="day-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="day-wrap.html">Розбір незакритого</a></li><li><a href="day-wrap-error.html">План на завтра не збережено</a></li></ul></nav>
+<nav class="state-nav" aria-label="Стани екрана «Підсумок дня»"><p>Стани екрана «Підсумок дня»:</p><ul><li><a href="day.html">Базова</a></li><li><a href="day-empty.html">Порожній</a></li><li><a href="day-error.html" aria-current="page">Помилка</a></li><li><a href="day-loading.html">Завантаження</a></li></ul></nav>
 <div class="device">
 
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
@@ -78,8 +79,8 @@
       </aside>
       </div>
       <section class="zone zone-plan" aria-labelledby="z4">
-        <p class="zone-label">Зона 4 · Розбір незакритого — <b>дія «зберегти план на завтра» зʼявиться після підсумку</b></p>
-        <h2 id="z4">Що робимо з незакритим</h2>
+        <p class="zone-label">Зона 4 · Сповіщення за сьогодні — <b>перехід до сповіщень зʼявиться після підсумку</b></p>
+        <h2 id="z4">Сповіщення за сьогодні</h2>
         <p class="muted">Стане доступним після підсумку.</p>
       </section>
 

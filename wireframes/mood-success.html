@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  Вайрфрейм: Настрій дня (mood.html). Група «Настрій дня — відкладено». Успіх: тема і план під настрій. Вузол: MOOD_PLAN. Інший варіант успіху — «пропущено — звичайний план» — це просто Дошка.
+  Окремий екран після входу, до Дошки (рішення автора 2026-12-03): раніше був панеллю над Дошкою (board-mood*.html — видалено).
+  Відкладено: у маршрут «Перший запуск» → Дошка зараз не входить; сторінки в навігаторі з позначкою «відкладено».
+  Job: J8, E2. Персона: primary. Без навігації застосунку — як екрани першого запуску. Кольори карток — кольори зон і груп з tokens.css.
+  Список настроїв — відкрите питання (CLAUDE.md §9) [?].
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="flow-node" content="MOOD_PLAN">
+  <title>Настрій дня — план під настрій — вайрфрейм</title>
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261203f">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261203f">
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
+  <!-- Активний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css (DESIGN.md, «Напрями і вибір») -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="_visual.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Настрій дня»"><p>Стани екрана «Настрій дня» (відкладено):</p><ul><li><a href="mood.html">Базова</a></li><li><a href="mood-error.html">Помилка</a></li><li><a href="mood-success.html" aria-current="page">Успіх</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>«Почати з першої задачі» → <a href="task-loading.html">Задача</a> · «На дошку» → <a href="board.html">Дошка</a></p></nav>
+<div class="device first-run">
+  <header class="fr-top">
+    <a class="fr-brand" href="board.html" title="CRM-MMMY — на дошку"><img class="logo-mark" src="../design-system/logo.svg" width="44" height="44" alt=""><span>CRM-MMMY</span></a>
+    <p>Настрій: Втомлений</p>
+  </header>
+  <main class="fr-main">
+    <section class="mood" aria-labelledby="mood-h">
+        <p class="mood-date">Вівторок, 17 листопада · Втомлений</p>
+        <h2 id="mood-h">План під настрій</h2>
+        <p class="lead">Сьогодні дрібніші задачі й мʼякша ціль. Перенесене з учора — першим.</p>
+        <p class="mood-sum"><span>3 задачі</span><span>65 XP</span><span>~3 год 15 хв</span></p>
+        <div class="mood-plan">
+          <article class="card" data-group="genesis">
+            <div class="card-head"><p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~1 год</span></p><span class="xp">XP 20</span></div>
+            <h3><a href="task.html">Обкладинка для статті в блог</a></h3>
+            <p class="note">Перенесено з учора</p>
+          </article>
+          <article class="card" data-group="genesis">
+            <div class="card-head"><p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~2 год</span></p><span class="xp">XP 40</span></div>
+            <h3><a href="task.html">Банер для email-розсилки</a></h3>
+          </article>
+          <article class="card" data-group="personal">
+            <div class="card-head"><p class="meta"><span class="tag tag-group">Особисте</span><span class="tag">~15 хв</span></p><span class="xp">XP 5</span></div>
+            <h3><a href="task.html">Записатися до стоматолога</a></h3>
+          </article>
+        </div>
+        <div class="mood-actions"><a class="btn primary" href="task-loading.html">Почати з першої задачі</a><a class="btn" href="board.html">На дошку</a></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

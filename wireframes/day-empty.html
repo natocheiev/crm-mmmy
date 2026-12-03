@@ -5,28 +5,29 @@
   Крок main flow (flows.md, «Main job»): DAY_EMPTY(["Підсумок дня: empty — показано час, прохання, похвали і маленьку задачу"]).
   Текст стану — sitemap.md, «Екрани», колонка «Стани». Зразок розмітки — board.html.
   Розвилка flows.md: «Взяти маленьку задачу?» → так — на дошку (board.html); ні — «Підсумок дня: план на завтра збережено» → мʼякий кінець.
+  Зона 4 з 2026-12-03 — «Сповіщення за сьогодні» (рішення автора); розбір незакритого перенесено в «Можливі задачі» (sitemap.md).
 -->
 <html lang="uk" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Підсумок дня · порожній — вайрфрейм</title>
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261203e">
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261203e">
-  <link rel="stylesheet" href="_frame.css?v=20261202a">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261203f">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261203f">
+  <link rel="stylesheet" href="_frame.css?v=20261203f">
   <!-- Активний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css, іконки — design-system/icons.css (DESIGN.md, «Напрями і вибір») -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="_visual.css?v=20261203e">
-  <script src="_frame.js?v=20261203e" defer></script>
+  <link rel="stylesheet" href="_visual.css?v=20261203f">
+  <script src="_frame.js?v=20261203f" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Підсумок дня»"><p>Стани екрана «Підсумок дня»:</p><ul><li><a href="day.html">Базова</a></li><li><a href="day-empty.html" aria-current="page">Порожній</a></li><li><a href="day-error.html">Помилка</a></li><li><a href="day-loading.html">Завантаження</a></li><li><a href="day-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="day-wrap.html">Розбір незакритого</a></li><li><a href="day-wrap-error.html">План на завтра не збережено</a></li></ul></nav>
+<nav class="state-nav" aria-label="Стани екрана «Підсумок дня»"><p>Стани екрана «Підсумок дня»:</p><ul><li><a href="day.html">Базова</a></li><li><a href="day-empty.html" aria-current="page">Порожній</a></li><li><a href="day-error.html">Помилка</a></li><li><a href="day-loading.html">Завантаження</a></li></ul></nav>
 <div class="device">
 
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
@@ -86,23 +87,16 @@
       </aside>
       </div>
       <section class="zone zone-plan" aria-labelledby="z4">
-        <p class="zone-label">Зона 4 · Розбір незакритого — <b>головна дія: зберегти план на завтра: на завтра або зняти з плану</b></p>
-        <h2 id="z4">Що робимо з незакритим: 3 задачі з плану</h2>
-        <form class="form">
-          <table>
-            <thead><tr><th scope="col">Задача</th><th scope="col">Група</th><th scope="col">XP</th><th scope="col">Куди</th></tr></thead>
-            <tbody>
-            <tr><td>Банер для email-розсилки</td><td><span class="tag" data-group="genesis">Genesis</span></td><td>40</td>
-              <td><label><input type="radio" name="w0" checked> На завтра</label> <label><input type="radio" name="w0"> Зняти з плану</label></td></tr>
-            <tr><td>Обкладинка для статті в блог</td><td><span class="tag" data-group="genesis">Genesis</span></td><td>20</td>
-              <td><label><input type="radio" name="w1" checked> На завтра</label> <label><input type="radio" name="w1"> Зняти з плану</label></td></tr>
-            <tr><td>Записатися до стоматолога</td><td><span class="tag" data-group="personal">Особисте</span></td><td>5</td>
-              <td><label><input type="radio" name="w2"> На завтра</label> <label><input type="radio" name="w2" checked> Зняти з плану</label></td></tr>
-            </tbody>
-          </table>
-          <p class="row"><a class="btn primary" href="day-success.html">Зберегти план на завтра</a></p>
-          <p class="muted">Перенесене стоятиме першим у завтрашньому плані. Якщо не брати маленьку задачу — збережи план на завтра.</p>
-        </form>
+        <p class="zone-label">Зона 4 · Сповіщення за сьогодні — <b>головна дія: перейти до того, що сталося</b></p>
+        <div class="zone-head"><h2 id="z4">Сповіщення за сьогодні</h2><a class="btn" href="inbox-loading.html">Незакрито з плану: 3 · Розібрати</a></div>
+        <table class="notes-table">
+          <thead class="visually-hidden"><tr><th scope="col">Час</th><th scope="col">Що сталося</th><th scope="col">Дія</th></tr></thead>
+          <tbody>
+            <tr><td><time>12:20</time></td><td><span class="note-row" data-kind="task"><span class="toast-ico" aria-hidden="true"></span>Нова задача з Telegram · «Іконки для мобільного меню»</span></td><td><a href="board.html">Перейти</a></td></tr>
+            <tr><td><time>11:05</time></td><td><span class="note-row" data-kind="inbox"><span class="toast-ico" aria-hidden="true"></span>Повідомлення без відмітки в Monolead · «Можеш глянути макет картки товару до вечора?»</span></td><td><a href="inbox-loading.html">Перейти</a></td></tr>
+          </tbody>
+        </table>
+        <p class="muted">Розбір незакритого — у «Можливих задачах»: на завтра або зняти з плану.</p>
       </section>
 
     </main>

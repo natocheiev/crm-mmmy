@@ -49,6 +49,46 @@
   });
 })();
 
+// Пошук на Дошці (макет автора у Figma, 2026-12-03): кругла кнопка розкривається в поле до дати; поле на льоту
+// ховає картки, у яких немає запиту (назва, група, теги, примітки). Esc або порожнє поле після виходу — згорнути.
+(function () {
+  var MSG = { found: "Знайдено карток: ", none: "Нічого не знайдено — спробуй інше слово" };
+  document.addEventListener("DOMContentLoaded", function () {
+    var box = document.querySelector(".search"), btn = box && box.querySelector(".search-btn"), input = box && box.querySelector(".search-input");
+    var status = document.getElementById("board-search-status");
+    if (!btn || !input) return;
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".kanban .card"));
+    var empty = document.createElement("p");
+    empty.className = "search-empty"; empty.textContent = MSG.none; empty.hidden = true;
+    var kb = document.querySelector(".kanban"); if (kb) kb.parentNode.insertBefore(empty, kb);
+    function norm(t) { return t.toLowerCase().replace(/\s+/g, " ").trim(); }
+    // число в заголовку колонки показує, скільки карток знайдено в ній; без запиту — як було
+    var counts = Array.prototype.slice.call(document.querySelectorAll(".kanban h3 .muted")).map(function (m) { return { m: m, col: m.closest("h3").parentNode, was: m.textContent }; });
+    function filter() {
+      var q = norm(input.value), n = 0;
+      cards.forEach(function (c) { var hit = !q || norm(c.textContent).indexOf(q) !== -1; c.classList.toggle("is-search-miss", !hit); if (hit) n++; });
+      counts.forEach(function (k) { k.m.textContent = q ? String(k.col.querySelectorAll(".card:not(.is-search-miss)").length) : k.was; });
+      empty.hidden = !q || n > 0;
+      if (status) status.textContent = q ? (n ? MSG.found + n : MSG.none) : "";
+    }
+    function open(on) {
+      box.classList.toggle("is-open", on);
+      input.hidden = !on;
+      btn.setAttribute("aria-expanded", String(on));
+      if (on) input.focus();
+      else { input.value = ""; filter(); }
+    }
+    btn.addEventListener("click", function () {
+      if (!box.classList.contains("is-open")) open(true);
+      else if (!input.value) { open(false); btn.focus(); }
+      else input.focus();
+    });
+    input.addEventListener("input", filter);
+    input.addEventListener("keydown", function (e) { if (e.key === "Escape") { open(false); btn.focus(); } });
+    input.addEventListener("blur", function () { setTimeout(function () { if (!input.value && !box.contains(document.activeElement)) open(false); }, 0); });
+  });
+})();
+
 // Таймер-віджет на Дошці: ▶ запускає відлік на цій же сторінці, ще раз — пауза. Лише для вайрфрейму.
 (function () {
   function fmt(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); }

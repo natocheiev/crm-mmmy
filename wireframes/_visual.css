@@ -46,7 +46,7 @@ sup.u { font-size: var(--font-size-xs); }
 .app-nav .ico, .timer-widget .tw-play svg, .timer-widget .tw-play[aria-pressed] svg { display: none; }
 .nav-toggle { --ico: var(--icon-caret-right-sm); }
 .app-nav a.nav-add { --ico: var(--icon-add-plus-circle); }
-.app-nav a[data-key="board"] { --ico: var(--icon-columns); }
+.app-nav a[data-key="board"] { --ico: var(--icon-moving-desk); }
 .app-nav a[data-key="inbox"] { --ico: var(--icon-download); }
 .app-nav a[data-key="day"] { --ico: var(--icon-calendar-days); }
 .app-nav a[data-key="rewards"] { --ico: var(--icon-gift); }
@@ -79,8 +79,21 @@ html.nav-wide .nav-toggle::after { transform: scaleX(-1); }
 .nav-items a.nav-add:hover { background: var(--color-primary-soft); }
 .nav-bottom { border-top: 0; padding-top: 0; }
 .count { top: calc(var(--space-1) * -1); right: calc(var(--space-2) * -1); min-width: var(--icon-size-lg); height: var(--icon-size-lg); background: var(--color-badge); color: var(--color-on-badge); border: 0; font-family: var(--font-num-table-family); font-size: var(--font-size-xs); font-weight: var(--font-num-table-weight); font-variant-numeric: var(--font-num-table-variant); }
-html.nav-wide .count { background: transparent; color: var(--color-on-primary-muted); }
-html.nav-wide a[aria-current="page"] .count { color: var(--color-text); }
+/* широка рейка (макет Figma 2026-12-03): ті самі кола, підпис поруч темним текстом; логотип без назви, загогулина рожева */
+html.nav-wide .nav-top { grid-template-columns: auto; justify-items: start; }
+html.nav-wide .nav-logo .nav-text { display: none; }
+html.nav-wide .nav-toggle, html.nav-wide .nav-toggle:hover { color: var(--color-nav-active); }
+html.nav-wide .nav-items a, html.nav-wide .nav-bottom a { --circle: var(--color-nav-item); --ink: var(--color-on-primary); position: relative; display: flex; align-items: center; justify-content: flex-start; gap: var(--space-4); width: auto; height: var(--space-12); padding: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-text); font-family: var(--font-body); font-weight: var(--font-weight-semibold); font-size: var(--font-size-count); }
+html.nav-wide .nav-items a:hover, html.nav-wide .nav-bottom a:hover { --circle: var(--color-primary); background: transparent; }
+html.nav-wide .nav-items a[aria-current="page"], html.nav-wide .nav-bottom a[aria-current="page"] { --circle: var(--color-nav-active); --ink: var(--color-text); background: transparent; color: var(--color-text); }
+html.nav-wide .nav-items a.nav-add { --circle: var(--color-primary); width: auto; height: var(--space-12); justify-content: flex-start; background: transparent; color: var(--color-text); font-weight: var(--font-weight-semibold); }
+html.nav-wide .nav-items a.nav-add:hover { --circle: var(--color-primary-soft); }
+html.nav-wide .app-nav a:not(.nav-logo)::before { width: var(--space-12); height: var(--space-12); border-radius: var(--radius-pill); background: var(--circle); -webkit-mask: none; mask: none; }
+html.nav-wide .app-nav a:not(.nav-logo)::after { content: ""; position: absolute; left: calc((var(--space-12) - var(--icon-size-md)) / 2); top: calc((var(--space-12) - var(--icon-size-md)) / 2); width: var(--icon-size-md); height: var(--icon-size-md); background: var(--ink); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+html.nav-wide .app-nav a.nav-add::after { left: calc((var(--space-12) - var(--icon-size-lg)) / 2); top: calc((var(--space-12) - var(--icon-size-lg)) / 2); width: var(--icon-size-lg); height: var(--icon-size-lg); }
+html.nav-wide .nav-text { color: var(--color-text); white-space: nowrap; }
+html.nav-wide .count { position: static; margin-left: auto; min-width: var(--icon-size-lg); height: auto; padding: 0 var(--space-2); background: var(--color-primary); color: var(--color-on-primary-muted); font-family: var(--font-body); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); }
+html.nav-wide a[data-key="rewards"] .count { background: transparent; color: var(--color-text); font-size: var(--font-size-body); padding: 0; }
 
 /* ---------- 4. Шапка: контурні чипи груп, рожевий пошук, дата — великий заголовок з шевроном ---------- */
 .app-header { padding-left: var(--space-6); padding-right: var(--space-6); gap: var(--space-10); }
@@ -97,7 +110,18 @@ button, a.btn { font-family: var(--font-body); font-weight: var(--font-weight-bo
 .search-btn { display: inline-grid; place-items: center; padding: var(--space-2); background: var(--color-search); border: var(--border-width-hairline) solid var(--color-search); color: var(--color-text); --ico: var(--icon-search-magnifying-glass); }
 .search-btn:hover { border-color: var(--color-text); }
 /* пошук стоїть впритул до чипів (gap 8), дата — праворуч */
-.app-header-filters .row + .search-btn { margin-left: calc(var(--space-2) - var(--space-10)); margin-right: auto; }
+.app-header-filters .row + .search { margin-left: calc(var(--space-2) - var(--space-10)); margin-right: auto; }
+/* відкритий пошук (макет Figma 2026-12-03): поле тягнеться до дати, блідо-рожеве, іконка ліворуч */
+.search { display: flex; align-items: center; gap: var(--space-2); min-width: 0; border-radius: var(--radius-pill); }
+.app-header-filters .row { flex: none; flex-wrap: nowrap; }
+.search.is-open { flex: 1 1 0; margin-right: 0; padding: var(--space-2); background: var(--color-search-field); border: var(--border-width-hairline) solid var(--color-search-line); }
+.search.is-open .search-btn { padding: 0; background: transparent; border-color: transparent; }
+.search.is-open:focus-within { border-color: var(--color-text); }
+.app-header .search input.search-input { -webkit-appearance: none; appearance: none; flex: 1 1 0; width: 0; min-width: 0; height: var(--icon-size-md); padding: 0 var(--space-2); box-shadow: none; border: 0; border-left: var(--border-width-hairline) solid var(--color-text); border-radius: 0; background: transparent; color: var(--color-text); caret-color: var(--color-text); font-family: var(--font-body); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
+.app-header .search input.search-input:focus { outline: none; }
+.search-input::-webkit-search-cancel-button { display: none; }
+.kanban .card.is-search-miss { display: none; }
+.search-empty { margin: 0; padding: var(--space-2) var(--space-3); color: var(--color-text-muted); font-size: var(--font-size-sm); }
 
 /* ---------- 5. Кнопки: однакові на всіх сторінках ---------- */
 a.btn, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle)) { background: transparent; color: var(--color-text); border: var(--border-width) solid var(--color-text); padding: var(--space-2) var(--space-4); }

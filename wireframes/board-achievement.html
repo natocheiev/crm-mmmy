@@ -11,15 +11,15 @@
   <meta name="flow-node" content="BOARD_ACH">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Дошка · нова ачівка — вайрфрейм</title>
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261203a">
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261203a">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261203b">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261203b">
   <link rel="stylesheet" href="_frame.css?v=20261202a">
   <!-- Активний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css, іконки — design-system/icons.css (DESIGN.md, «Напрями і вибір») -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;700&display=swap">
-  <link rel="stylesheet" href="_visual.css?v=20261203a">
-  <script src="_frame.js?v=20261203a" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="_visual.css?v=20261203b">
+  <script src="_frame.js?v=20261203b" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -59,7 +59,8 @@
       <button type="button" class="chip" data-group="monolead" aria-pressed="false">Monolead · 4</button>
       <button type="button" class="chip" data-group="personal" aria-pressed="false">Особисте · 1</button>
       </div>
-      <button type="button" class="search-btn" aria-label="Пошук" title="Пошук"></button>
+      <div class="search" role="search"><button type="button" class="search-btn" aria-label="Пошук" title="Пошук" aria-expanded="false" aria-controls="board-search"></button><input class="search-input" id="board-search" type="search" aria-label="Знайти картку на дошці" autocomplete="off" hidden></div>
+      <p class="visually-hidden" role="status" id="board-search-status"></p>
       <button type="button" class="today today-toggle" aria-expanded="true" aria-controls="board-zones">Вівторок, 17 листопада<span class="visually-hidden"> — згорнути картки над дошкою</span></button>
     </header>
 

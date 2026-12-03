@@ -21,8 +21,9 @@
   --color-on-primary: #FFFCF6;
   --color-primary-soft: #2A2A2A;     /* наведення на чорне, неактивні пункти навігації */
   --color-on-primary-muted: #CFC6B6; /* другорядний текст на чорному */
-  --color-accent: #9AAB63;           /* акцентний: лічильник Можливих задач (оливкова зірка), завершене */
-  --color-on-accent: #141414;
+  --color-accent: #97AD58;           /* акцентний: зона «Вхідне з Telegram», лічильник Можливих задач, завершене (Figma, 2026-12-03) */
+  --color-accent-deep: #7D8F4B;      /* фігура-декор на оливковій зоні */
+  --color-on-accent: #1C2211;        /* текст на оливковому */
 
   /* ——— Колір: нейтральні (тепла шкала) ——— */
   --color-neutral-0: #FFFCF6;
@@ -36,8 +37,35 @@
   /* ——— Колір: групи. Фігура-наліпка групи на картці; назва й іконка групи завжди поруч ——— */
   --color-group-genesis: #F5D867;
   --color-group-monolead: #B6CAEB;
-  --color-group-personal: #F5B8DB;
+  --color-group-personal: #FFB5DE;
   --color-on-group: #141414;
+  /* глибший тон групи: велика фігура-декор на залитій картці і зоні (Figma, 2026-12-03) */
+  --color-group-genesis-deep: #F6CB25;
+  --color-group-monolead-deep: #A5BFEA;
+  --color-group-personal-deep: #EC98C3;
+  --color-pill-on-group: #FFFFFF;    /* біла пілюля групи й часу на залитій картці */
+
+  /* ——— Колір: зони над дошкою (Figma, 2026-12-03). Кожна зона залита своїм кольором ——— */
+  --color-zone-today: #FCD74E;       /* «Сьогодні» */
+  --color-zone-today-deep: #EEC725;  /* фігура-декор на «Сьогодні» */
+  --color-zone-today-tile: #FFEFB2;  /* плитки чисел на «Сьогодні» */
+  --color-zone-today-seg-2: #FBC424; /* друга частка смуги XP */
+  --color-zone-today-seg-2-line: #F5A30B;
+  --color-zone-today-rest-line: rgba(69, 27, 3, 0.2); /* контур частки «у плані ще» */
+  --color-zone-timer: #FFB5DE;       /* «Таймер» */
+  --color-zone-timer-deep: #EC98C3;
+  --color-zone-timer-divider: rgba(255, 255, 255, 0.2);
+  --color-column: #F7EEE0;           /* колонка канбана */
+
+  /* ——— Колір: навігація і шапка (Figma, 2026-12-03) ——— */
+  --color-nav-item: #2A2A2A;         /* коло пункту навігації */
+  --color-nav-active: #EC98C3;       /* коло поточного пункту */
+  --color-badge: #DB5995;            /* бейдж лічильника на пункті навігації */
+  --color-on-badge: #FFFFFF;
+  --color-search: #FFB5DE;           /* кругла кнопка пошуку */
+  --color-chip-line: rgba(20, 20, 20, 0.2); /* контур невибраного чипа */
+  --opacity-xp: 0.6;                 /* «XP 40» на картці */
+  --opacity-count: 0.5;              /* число задач у заголовку колонки */
 
   /* ——— Колір: статуси сутностей (sitemap.md). Фон чипа і текст на ньому ——— */
   /* Задача: Задачі → В роботі → На ревʼю → Апрув */
@@ -103,11 +131,15 @@
   --font-body: "Nunito Sans", system-ui, sans-serif;      /* текст */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
+  --font-weight-semibold: 600;       /* заголовок колонки, підпис лічильника */
   --font-weight-bold: 700;
   --font-size-xs: 12px;
   --font-size-sm: 13px;
+  --font-size-body: 14px;           /* опис у зоні «Вхідне» */
   --font-size-md: 15px;
+  --font-size-count: 16px;          /* число задач у колонці */
   --font-size-lg: 18px;
+  --font-size-lead: 20px;           /* підпис біля лічильника Можливих задач */
   --font-size-xl: 24px;
   --font-size-2xl: 32px;
   --font-size-3xl: 40px;
@@ -133,6 +165,8 @@
   --radius-tile: 26px;
   --radius-frame: 28px;
   --radius-pill: 999px;
+  --radius-column: 36px;            /* колонка канбана */
+  --radius-device: 38px;            /* рамка застосунку */
 
   /* ——— Форма: фігури-наліпки груп і лічильника (маски) ——— */
   --shape-genesis: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M37%208%20H63%20V37%20H92%20V63%20H63%20V92%20H37%20V63%20H8%20V37%20H37Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E");
@@ -143,6 +177,18 @@
   --shape-monolead-rotate: 8deg;
   --shape-personal-rotate: -10deg;
   --shape-accent-rotate: 12deg;
+  /* велика фігура-декор на залитій картці й зоні: квітка, хрест, серце з макета Figma (2026-12-03) */
+  --decor-flower: url("data:image/svg+xml,%3Csvg width='207.843' height='207.843' viewBox='0 0 207.843 207.843' fill='none' xmlns='http://www.w3.org/2000/svg'%3E %3Cpath d='M94.9127 4.6883C99.2922 -1.56276 108.551 -1.56277 112.931 4.68829L129.055 27.7038C131.503 31.1972 135.749 32.9607 139.951 32.229L167.727 27.3925C175.229 26.0861 181.757 32.6142 180.451 40.1164L175.614 67.892C174.883 72.0942 176.646 76.3406 180.14 78.7881L203.155 94.9127C209.406 99.2922 209.406 108.551 203.155 112.931L180.14 129.055C176.646 131.503 174.883 135.749 175.614 139.951L180.451 167.727C181.757 175.229 175.229 181.757 167.727 180.451L139.951 175.614C135.749 174.883 131.503 176.646 129.055 180.14L112.931 203.155C108.551 209.406 99.2922 209.406 94.9127 203.155L78.7881 180.14C76.3406 176.646 72.0942 174.883 67.892 175.614L40.1165 180.451C32.6142 181.757 26.0861 175.229 27.3925 167.727L32.229 139.951C32.9607 135.749 31.1972 131.503 27.7038 129.055L4.6883 112.931C-1.56276 108.551 -1.56277 99.2922 4.68829 94.9127L27.7038 78.7881C31.1972 76.3406 32.9607 72.0942 32.229 67.892L27.3925 40.1165C26.0861 32.6142 32.6142 26.0861 40.1164 27.3925L67.892 32.229C72.0942 32.9607 76.3406 31.1972 78.7881 27.7038L94.9127 4.6883Z' fill='black'/%3E %3C/svg%3E");
+  --decor-plus: url("data:image/svg+xml,%3Csvg width='205.516' height='205.516' viewBox='0 0 205.516 205.516' fill='none' xmlns='http://www.w3.org/2000/svg'%3E %3Cpath d='M70.9521 0H134.564V70.9521H205.516V134.564H134.564V205.516H70.9521V134.564H7.99999C3.58172 134.564 0 130.983 0 126.564V78.9521C0 74.5338 3.58172 70.9521 8 70.9521H70.9521V0Z' fill='black'/%3E %3C/svg%3E");
+  --decor-heart: url("data:image/svg+xml,%3Csvg width='206.955' height='190.859' viewBox='0 0 206.955 190.859' fill='none' xmlns='http://www.w3.org/2000/svg'%3E %3Cpath d='M103.478 190.859C34.4925 140.27 0 98.8786 0 57.4876C0 22.995 27.594 0 57.4876 0C78.1831 0 94.2796 11.4975 103.478 29.8935C112.676 11.4975 128.772 0 149.468 0C179.361 0 206.955 22.995 206.955 57.4876C206.955 98.8786 172.463 140.27 103.478 190.859Z' fill='black'/%3E %3C/svg%3E");
+  /* розмір, місце й поворот кожної фігури-декору — як у макеті (зона чи картка обрізає зайве) */
+  --decor-incoming-size: 338px;  --decor-incoming-right: -58px;  --decor-incoming-top: 41px;  --decor-incoming-rotate: 12deg;
+  --decor-incoming-2-left: -162px;  --decor-incoming-2-top: 95px;
+  --decor-timer-width: 424px;  --decor-timer-height: 391px;  --decor-timer-left: 28px;  --decor-timer-top: 10px;  --decor-timer-rotate: -27.27deg;
+  --decor-today-size: 498px;  --decor-today-left: 301px;  --decor-today-top: -182px;  --decor-today-rotate: -35.28deg;
+  --decor-card-genesis-size: 224px;  --decor-card-genesis-right: 123px;  --decor-card-genesis-top: -65px;  --decor-card-genesis-rotate: 12deg;
+  --decor-card-monolead-size: 206px;  --decor-card-monolead-right: -59px;  --decor-card-monolead-top: -46px;  --decor-card-monolead-rotate: -27.06deg;
+  --decor-card-personal-width: 207px;  --decor-card-personal-height: 191px;  --decor-card-personal-right: -39px;  --decor-card-personal-top: 11px;  --decor-card-personal-rotate: -27.27deg;
 
   /* ——— Форма: тіні (на світлому — мʼякі, лише для того, що піднято) ——— */
   --shadow-none: none;
@@ -177,6 +223,11 @@
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
+  --zone-strip-height: 8px;         /* зона, згорнута в смугу над дошкою */
+  --zone-row-1-height: 192px;       /* ряд «Вхідне» + «Таймер» */
+  --zone-row-2-height: 240px;       /* ряд «Сьогодні» + «Панель приладів» */
+  --nav-toggle-mark-width: 22px;    /* рукописна загогулина на кнопці розгортання навігації */
+  --nav-toggle-mark-height: 4px;
 
   /* ——— Іконки: Solar linear, у кольоровому колі або фігурі ——— */
   --icon-size-sm: 16px;
@@ -188,10 +239,10 @@
   --chart-bg: #FFFCF6;
   --chart-series-genesis: #F5D867;
   --chart-series-monolead: #B6CAEB;
-  --chart-series-personal: #F5B8DB;
+  --chart-series-personal: #FFB5DE;
   --chart-series-outline: #141414;   /* обведення 1.5 px: пастельні серії на світлому не дають 3:1 */
   --chart-highlight: #141414;        /* вибраний стовпчик, лінія, маркер */
-  --chart-muted: #8A8070;            /* невибрані стовпчики */
+  --chart-muted: #EC98C3;            /* невибрані стовпчики: рожеві, як у макеті Figma (2026-12-03); значення завжди підписане */
   --chart-muted-soft: #DCCDB4;       /* вихідні дні, фон-доріжка: декор, поруч завжди підпис */
   --chart-label: #141414;            /* значення і назви серій */
   --chart-axis-label: #5E574C;       /* підписи осей */

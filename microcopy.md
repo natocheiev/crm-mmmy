@@ -64,8 +64,8 @@
 
 | ключ | екран | зона | рядок | було | стало | тип рядка | звідки | позначки |
 |---|---|---|---|---|---|---|---|---|
-| `common.header.msg_vivtorok_17_lystopada` | усі екрани (99 стор.) | header | Вівторок, 17 листопада |  |  | повідомлення стану | дані: дата |  |
-| `common.nav.btn_cm_crm_mmmy` | усі екрани (99 стор.) | nav | CM CRM-MMMY | CM CRM-MMMY | без змін | кнопка | наш |  |
+| `common.header.msg_vivtorok_17_lystopada` | усі екрани (99 стор.) | header | Вівторок, 17 листопада |  |  | повідомлення стану | дані: дата | на Дошці дата — кнопка згортання зон (2026-12-03) |
+| `common.nav.btn_cm_crm_mmmy` | усі екрани (99 стор.) | nav | CM CRM-MMMY | CM CRM-MMMY | CRM-MMMY *(на Дошці й Підсумку дня «CM» — частина логотипа-зображення design-system/logo.svg з макета Figma, alt порожній: імʼя посилання — title)* | кнопка | наш | змінено 2026-12-03: логотип з Figma |
 | `common.nav.btn_zhornuty` | усі екрани (99 стор.) | nav | Згорнути | Згорнути | без змін | кнопка | наш |  |
 | `common.nav.btn_dodaty` | усі екрани (99 стор.) | nav | Додати | Додати | без змін | кнопка | наш |  |
 | `common.nav.btn_doshka` | усі екрани (99 стор.) | nav | Дошка | Дошка | без змін | кнопка | наш |  |
@@ -104,6 +104,9 @@
 | `board.header.btn_hrupa` | Дошка · порожній | header | {група} · {N} | Genesis · 0 | {група} · {N} | кнопка | змішаний — наш підпис + дані: назва групи — задає користувач | ключ змінено (було: board.header.btn_genesis_0, board.header.btn_monolead_0, board.header.btn_monolead_4, board.header.btn_genesis_5) |
 | `board.header.btn_osobyste` | Дошка · порожній | header | Особисте · {N} | Особисте · 0 | Особисте · {N} | кнопка | змішаний — наш підпис + дані: число з даних | ключ змінено (було: board.header.btn_osobyste_0, board.header.btn_osobyste_1) |
 | `board.header.btn_genesis_5_zberezhena` | Дошка · помилка | header | Genesis · 5 · збережена копія | Genesis · 5 · збережена копія | без змін | кнопка | змішаний — наш підпис + дані: назва групи — задає користувач |  |
+| `board.header.label_poshuk` | Дошка · усі стани із зонами | header | Пошук |  | Пошук | підпис поля | наш | новий рядок: aria-label і title круглої кнопки пошуку (макет Figma, 2026-12-03) |
+| `board.header.label_zhornuty_kartky` | Дошка · усі стани із зонами | header | — згорнути картки над дошкою |  | — згорнути картки над дошкою | підпис поля | наш | новий рядок: прихований текст кнопки-дати, зони розгорнуто (2026-12-03) |
+| `board.header.label_rozhornuty_kartky` | Дошка · усі стани із зонами (текст з wireframes/_frame.js) | header | — розгорнути картки над дошкою |  | — розгорнути картки над дошкою | підпис поля | наш | новий рядок: прихований текст кнопки-дати, зони згорнуто (2026-12-03) |
 | `board.incoming.title_pidkliuchy_dzherela_i` | Дошка · порожній | incoming | Підключи джерела — і задачі зберуться самі | Підключи джерела — і задачі зберуться самі | без змін | заголовок | наш |  |
 | `board.incoming.label_trello` | Дошка · board-achievement, board-approved, board-bot-warn, board-counter, board-drag, порожній, помилка, завантаження, board-mood-error, board-mood-skip, board-mood, board-new-task, board-nudge, board-pending, board-review, board-source-off, успіх, board-sync-pending, board-timer, board-waiting, board-xp-pending, board-xp, базова | incoming | Trello | Trello | без змін | підпис поля | наш |  |
 | `board.incoming.msg_nemaie_danykh` | Дошка · порожній | incoming | — | — | без змін | повідомлення стану | наш | ключ змінено (було: board.incoming.msg_x) |

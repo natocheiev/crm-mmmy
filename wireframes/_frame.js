@@ -23,6 +23,32 @@
   });
 })();
 
+// Згортання зон на Дошці (макет автора у Figma, 2026-12-03): шеврон біля дати згортає чотири зони над дошкою
+// в тонкі смуги і розгортає назад. Згорнуті зони inert — їх не видно й читачам екрана. Вибір памʼятається між сторінками.
+(function () {
+  var KEY = "wfZonesCollapsed";
+  var LABEL = { open: " — згорнути картки над дошкою", closed: " — розгорнути картки над дошкою" };
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = document.querySelector(".today-toggle"), z = document.getElementById("board-zones");
+    if (!b || !z) return;
+    var hint = b.querySelector(".visually-hidden");
+    function apply(collapsed) {
+      z.classList.toggle("is-collapsed", collapsed);
+      z.inert = collapsed;
+      b.setAttribute("aria-expanded", String(!collapsed));
+      if (hint) hint.textContent = collapsed ? LABEL.closed : LABEL.open;
+    }
+    var collapsed = false;
+    try { collapsed = localStorage.getItem(KEY) === "1"; } catch (e) {}
+    apply(collapsed);
+    b.addEventListener("click", function () {
+      collapsed = !z.classList.contains("is-collapsed");
+      apply(collapsed);
+      try { localStorage.setItem(KEY, collapsed ? "1" : "0"); } catch (e) {}
+    });
+  });
+})();
+
 // Таймер-віджет на Дошці: ▶ запускає відлік на цій же сторінці, ще раз — пауза. Лише для вайрфрейму.
 (function () {
   function fmt(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); }

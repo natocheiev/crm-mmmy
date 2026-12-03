@@ -199,7 +199,7 @@ a.btn:hover, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today
 /* ---------- 8. «Вхідне з Telegram»: лічильник і стан джерел ---------- */
 .incoming-head { justify-content: space-between; align-items: flex-start; flex-wrap: nowrap; }
 .zone-incoming .stat, .zone-done .stat { gap: var(--space-3); align-items: center; flex-wrap: nowrap; }
-.zone-incoming .stat-label, .zone-done .stat-label { font-family: var(--font-display); font-weight: var(--font-weight-semibold); font-size: var(--font-size-lead); line-height: var(--line-height-tight); color: inherit; text-wrap: balance; width: calc(var(--space-16) * 4); flex: none; }
+.zone-done .stat-label, .zone-incoming .stat-label { font-family: var(--font-display); font-weight: var(--font-weight-semibold); font-size: var(--font-size-lead); line-height: var(--line-height-tight); color: inherit; text-wrap: balance; width: calc(var(--space-16) * 4); flex: none; }
 .zone-incoming > .muted { color: inherit; font-size: var(--font-size-body); line-height: var(--line-height-tight); }
 .zone-incoming .row.gap-top { margin-top: 0; }
 /* стан джерел: «назва | час» — дві пілюлі внакладку, рамка кольору зони вирізає «укус» */
@@ -269,10 +269,6 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 /* «Підсумок дня» у мові макета Figma (2026-12-03): «Зроблено» — оливкова зона з квітками (колір «завершено»),
    «Час, XP і похвали» — жовта, як «Сьогодні» на Дошці, «Незакрите» — список кольору колонки канбана.
    Рядок задачі — як картка: залитий кольором групи, група — біла пігулка з іконкою */
-.device tr[data-group] td { background: var(--g); }
-.device tr[data-group] .tag[data-group] { background: var(--color-pill-on-group); color: var(--color-text); }
-.zone-done th, .zone-done .seg .rest { color: inherit; }
-.zone-done .seg .rest { box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-on-accent); }
 .device .zone-today blockquote { background: var(--color-zone-today-tile); }
 .zone-plan { background: var(--color-column); border-radius: var(--radius-column); box-shadow: var(--shadow-none); }
 .zone-plan td label { display: inline-flex; align-items: center; gap: var(--space-2); margin-right: var(--space-4); }
@@ -351,3 +347,43 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .state-nav a { background: var(--color-surface); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- 16. Правки автора 2026-12-03 (третій прохід) ---------- */
+/* «Вхідне»: заголовок і пари джерел в один ряд, як у макеті (133:3909) */
+.zone-incoming .stat { flex: 1 1 0; min-width: 0; }
+.zone-incoming .stat-label { flex: 1 1 0; width: auto; min-width: 0; }
+.sync-pairs { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: space-between; gap: var(--space-2); }
+.sync-pair { flex-wrap: nowrap; }
+.sync-pair > span:not(.visually-hidden) { font-size: var(--font-size-xs); white-space: nowrap; }
+.zone-incoming .incoming-head { gap: var(--space-4); }
+
+/* незаповнена частка смуги XP: заштрихована, не залита; контур — пунктир. Штрих — на крок глибший за фон зони */
+.seg .rest, .zone-today .seg .rest, .zone-done .seg .rest {
+  background: repeating-linear-gradient(var(--pattern-rest-angle), var(--rest-hatch, var(--color-rest-hatch)) 0 var(--pattern-rest-stroke), transparent var(--pattern-rest-stroke) var(--pattern-rest-step));
+  box-shadow: none; border: var(--border-width-hairline) dashed var(--rest-line, var(--color-rest-line)); color: var(--color-text);
+}
+.zone-today, .zone-done { --rest-hatch: var(--color-rest-hatch-yellow); --rest-line: var(--color-rest-line-yellow); }
+.zone-incoming, .zone-time { --rest-hatch: var(--color-rest-hatch-olive); --rest-line: var(--color-rest-line-olive); }
+
+/* Підсумок дня за макетом 139:4966: «Зроблено» — жовта з квітками, «Час, XP і похвали» — оливкова з хрестом,
+   «Незакрите» — колонка; рядки — світлі плитки з тонкою межею, група — пігулка кольору групи */
+.zone-done { background: var(--color-zone-today); color: var(--color-text); }
+.zone-done::before, .zone-done::after { background: var(--color-zone-today-deep); }
+.zone-done::before { right: var(--decor-done-right); top: var(--decor-done-top); }
+.zone-done::after { left: var(--decor-done-2-left); top: var(--decor-done-2-top); }
+.zone-done .seg .dark { color: var(--color-text); background: var(--color-zone-today); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-text); }
+.zone-done .seg .mid { color: var(--color-text); background: var(--color-zone-today-seg-2); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-zone-today-seg-2-line); }
+.zone-done th { color: var(--color-text); }
+.zone-done td { background: var(--color-column); }
+.zone-plan td { background: var(--color-bg); }
+.zone-done td, .zone-plan td { border-top: var(--border-width-hairline) solid var(--color-row-line); border-bottom: var(--border-width-hairline) solid var(--color-row-line); }
+.zone-done td:first-child, .zone-plan td:first-child { border-left: var(--border-width-hairline) solid var(--color-row-line); }
+.zone-done td:last-child, .zone-plan td:last-child { border-right: var(--border-width-hairline) solid var(--color-row-line); }
+.zone-time { background: var(--color-zone-time); color: var(--color-text); gap: var(--space-3); }
+.zone-time::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: var(--decor-today-left); top: var(--decor-today-top); width: var(--decor-today-size); height: var(--decor-today-size); background: var(--color-zone-time-deep); -webkit-mask: var(--decor-plus) center / contain no-repeat; mask: var(--decor-plus) center / contain no-repeat; transform: rotate(var(--decor-today-rotate)); }
+.zone-time .stats > div, .device .zone-time blockquote { background: var(--color-zone-time-tile); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-row-line); }
+.zone-time .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* «Куди»: вибір — коло coolicons, вибране — коло з галочкою; сам перемикач лишається справжнім radio */
+.zone-plan td label { gap: var(--space-2); margin-right: var(--space-5); }
+.zone-plan input[type="radio"] { -webkit-appearance: none; appearance: none; flex: none; width: var(--icon-size-md); height: var(--icon-size-md); margin: 0; background: var(--color-text); -webkit-mask: var(--icon-circle) center / contain no-repeat; mask: var(--icon-circle) center / contain no-repeat; cursor: pointer; }
+.zone-plan input[type="radio"]:checked { -webkit-mask-image: var(--icon-circle-check); mask-image: var(--icon-circle-check); }

@@ -6,6 +6,20 @@
   Статус ніколи не позначаємо лише кольором: поруч завжди текст або іконка.
 */
 :root {
+  /* ---------- Палітри з uicolors.app (рішення автора 2026-12-03) ----------
+     Кожен кольоровий фон має шкалу 50–950, згенеровану на https://uicolors.app/generate/<hex> від кольору фону.
+     Похідні кольори зони (плитки, штрих, контури, текст) беремо лише з її шкали. Правило — DESIGN.md, «Палітри». */
+  /* olive: від #97AD58 — «Вхідне», «Час, XP і похвали» */
+  --palette-olive-50: #F6F8ED; --palette-olive-100: #EAEED9; --palette-olive-200: #D6DFB7; --palette-olive-300: #BBCA8C; --palette-olive-400: #97AD58; --palette-olive-500: #839949; --palette-olive-600: #667937; --palette-olive-700: #4E5D2E; --palette-olive-800: #414C28; --palette-olive-900: #384126; --palette-olive-950: #1C2211;
+  /* yellow: від #FCD74E — «Сьогодні», «Зроблено» */
+  --palette-yellow-50: #FFFBEB; --palette-yellow-100: #FEF4C7; --palette-yellow-200: #FDE88A; --palette-yellow-300: #FCD74E; --palette-yellow-400: #FBC424; --palette-yellow-500: #F5A30B; --palette-yellow-600: #D97C06; --palette-yellow-700: #B45709; --palette-yellow-800: #92430E; --palette-yellow-900: #78370F; --palette-yellow-950: #451B03;
+  /* pink: від #FFB5DE — «Таймер», Особисте */
+  --palette-pink-50: #FEF1F8; --palette-pink-100: #FEE5F4; --palette-pink-200: #FECCE9; --palette-pink-300: #FFB5DE; --palette-pink-400: #FE68B8; --palette-pink-500: #F83C9B; --palette-pink-600: #E81A78; --palette-pink-700: #CA0C5D; --palette-pink-800: #A70D4D; --palette-pink-900: #8B1043; --palette-pink-950: #550224;
+  /* blue: від #B6CAEB — Monolead */
+  --palette-blue-50: #F2F5FC; --palette-blue-100: #E2E9F7; --palette-blue-200: #CCD9F1; --palette-blue-300: #B6CAEB; --palette-blue-400: #7FA0DB; --palette-blue-500: #6181D0; --palette-blue-600: #4D67C3; --palette-blue-700: #4356B2; --palette-blue-800: #3C4891; --palette-blue-900: #343F74; --palette-blue-950: #232848;
+  /* gold: від #F5D867 — Genesis */
+  --palette-gold-50: #FEFBEC; --palette-gold-100: #FBF3CA; --palette-gold-200: #F8E68F; --palette-gold-300: #F5D867; --palette-gold-400: #F1C02E; --palette-gold-500: #EAA216; --palette-gold-600: #CF7C10; --palette-gold-700: #AC5911; --palette-gold-800: #8C4514; --palette-gold-900: #733914; --palette-gold-950: #421D06;
+
   /* ——— Колір: основа ——— */
   --color-bg: #FBF3E6;               /* тло екрана: кремове */
   --color-tile: #F1E6D3;             /* плитки, колонки, фільтри, теги */
@@ -65,6 +79,18 @@
   --color-search: #FFB5DE;           /* кругла кнопка пошуку */
   --color-search-field: rgba(255, 181, 222, 0.2); /* відкритий пошук: поле (макет Figma 2026-12-03) */
   --color-search-line: rgba(255, 181, 222, 0.5);  /* відкритий пошук: рамка */
+  --color-zone-time: var(--palette-olive-400);       /* «Час, XP і похвали» на Підсумку дня (макет 2026-12-03) */
+  --color-zone-time-deep: var(--palette-olive-500);  /* фігура-декор на ній; макет — #7D8F4B */
+  --color-zone-time-tile: var(--palette-olive-200);  /* плитки чисел і похвала */
+  --color-row-line: rgba(20, 20, 20, 0.05);          /* тонка межа рядка-плитки в таблиці */
+  /* незаповнена частка смуги XP: штрих на один крок глибший за фон зони, пунктирний контур (автор, 2026-12-03) */
+  --color-rest-hatch: var(--color-border);
+  --color-rest-line: var(--color-text-muted);
+  --color-rest-hatch-yellow: var(--palette-yellow-500);
+  --color-rest-line-yellow: var(--palette-yellow-700);
+  --color-rest-hatch-olive: var(--palette-olive-500);
+  --color-rest-line-olive: var(--palette-olive-950);
+  --pattern-rest-stroke: 2px;
   --color-chip-line: rgba(20, 20, 20, 0.2); /* контур невибраного чипа */
   --opacity-xp: 0.6;                 /* «XP 40» на картці */
   --opacity-count: 0.5;              /* число задач у заголовку колонки */
@@ -211,6 +237,10 @@
   --counter-star-size: 88px;         /* оливкова зірка під числом лічильника Можливих задач */
 
   /* ——— Форма: візерунок «залишок» (смуга «у плані ще … XP») ——— */
+  --decor-done-right: -118px;        /* «Зроблено» на Підсумку дня: дві квітки (макет 139:5407) */
+  --decor-done-top: -106px;
+  --decor-done-2-left: -47px;
+  --decor-done-2-top: 104px;
   --pattern-rest-angle: 135deg;
   --pattern-rest-step: 6px;
 

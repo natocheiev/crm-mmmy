@@ -267,6 +267,9 @@
   --duration-toast-in: 240ms;       /* поява сповіщення */
   --duration-toast-blink: 1200ms;   /* блимання крапки нового сповіщення, двічі */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-flash: 2400ms;         /* підсвітка місця за якорем (board.html#sync) — двічі пульсує */
+  --duration-snackbar: 5000ms;      /* «Перенесено… · Скасувати» зникає саме */
+  --duration-spin: 900ms;           /* коло «Синхронізую з Trello…» */
 
   /* ——— Іконки: Solar linear, у кольоровому колі або фігурі ——— */
   --icon-size-sm: 16px;

@@ -28,6 +28,13 @@
     4. «Задачі різного розміру не порівняти» → розмір і приблизний час на кожній картці (зона 4).
   Усі чотири видно в першому екрані 1280×800, без прокрутки і кліків.
 
+  Стани без окремих сторінок (рішення автора 2026-12-03): позначки на картках і живі взаємодії — на цій сторінці.
+    • «На ревʼю» — колонка #review; «чекає апрув N днів» — позначка на картці #waiting;
+    • «очікує синхронізації» — позначка #sync; «очікує відправки» — картка #pending;
+    • перетягування — справжнє (_frame.js): картка переїжджає, лічильники оновлюються, внизу «Перенесено… · Скасувати»; #drag;
+    • таймер — ▶ у зоні «Таймер» справді запускає відлік; #timer.
+  Посилання з якорем (board.html#sync) на секунду підсвічує потрібне місце. Лічильник +1 і «чекає понад 4 год» — сповіщення (board-notification.html).
+
   Перша дія main job в один клік: «Розібрати» в зоні 2 → inbox.html
   (sitemap.md, «Глибина»: лічильник → 1 клік). Зміна статусу — перетягування картки, теж 1 дія.
 -->
@@ -35,6 +42,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="flow-anchor" content="BOARD_REVIEW#review BOARD_WAITING#waiting SYNC_PENDING#sync BOARD_PENDING#pending BOARD_DRAG#drag BOARD_TIMER#timer">
   <title>Дошка — вайрфрейм</title>
   <link rel="stylesheet" href="../design-system/tokens.css?v=20261203f">
   <link rel="stylesheet" href="../design-system/icons.css?v=20261203f">
@@ -51,7 +59,7 @@
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Дошка»"><p>Стани екрана «Дошка»:</p><ul><li><a href="board.html" aria-current="page">Базова</a></li><li><a href="board-empty.html">Порожній</a></li><li><a href="board-error.html">Помилка</a></li><li><a href="board-loading.html">Завантаження</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="board-source-off.html">Джерело відключено</a></li><li><a href="board-counter.html">Лічильник +1</a></li><li><a href="board-drag.html">Картку перетягнуто</a></li><li><a href="board-sync-pending.html">Очікує синхронізації</a></li><li><a href="board-review.html">На ревʼю</a></li><li><a href="board-waiting.html">Чекає апрув</a></li><li><a href="board-timer.html">Таймер іде у віджеті</a></li><li><a href="board-bot-warn.html">Бот не бачить чат</a></li><li><a href="board-nudge.html">Чекає понад 4 год</a></li><li><a href="board-pending.html">Очікує відправки</a></li><li><a href="board-notification.html">Сповіщення</a></li></ul></nav>
+<nav class="state-nav" aria-label="Стани екрана «Дошка»"><p>Стани екрана «Дошка»:</p><ul><li><a href="board.html" aria-current="page">Базова</a></li><li><a href="board-empty.html">Порожній</a></li><li><a href="board-error.html">Помилка</a></li><li><a href="board-loading.html">Завантаження</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="board-source-off.html">Джерело відключено</a></li><li><a href="board-bot-warn.html">Бот не бачить чат</a></li><li><a href="board-notification.html">Сповіщення</a></li></ul><p class="state-more-label">На базовій Дошці:</p><ul class="state-more"><li><a href="board.html#review">На ревʼю</a></li><li><a href="board.html#waiting">Чекає апрув</a></li><li><a href="board.html#sync">Очікує синхронізації</a></li><li><a href="board.html#pending">Очікує відправки</a></li><li><a href="board.html#drag">Перетягнути картку</a></li><li><a href="board.html#timer">Таймер</a></li></ul></nav>
 <div class="device">
 
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
@@ -78,10 +86,10 @@
       <h1 class="visually-hidden">Дошка</h1>
       <!-- Фільтр груп у шапці замість видимої назви екрана (рішення автора 2026-11-19); раніше — зона 1 -->
       <div class="row" role="group" aria-label="Фільтр за групою">
-      <button type="button" class="chip" aria-pressed="true">Усі · 10</button>
+      <button type="button" class="chip" aria-pressed="true">Усі · 11</button>
       <button type="button" class="chip" data-group="genesis" aria-pressed="false">Genesis · 5</button>
       <button type="button" class="chip" data-group="monolead" aria-pressed="false">Monolead · 4</button>
-      <button type="button" class="chip" data-group="personal" aria-pressed="false">Особисте · 1</button>
+      <button type="button" class="chip" data-group="personal" aria-pressed="false">Особисте · 2</button>
       </div>
       <div class="search" role="search"><button type="button" class="search-btn" aria-label="Пошук" title="Пошук" aria-expanded="false" aria-controls="board-search"></button><input class="search-input" id="board-search" type="search" aria-label="Знайти картку на дошці" autocomplete="off" hidden></div>
       <p class="visually-hidden" role="status" id="board-search-status"></p>
@@ -109,7 +117,7 @@
         <p class="row gap-top"><a class="btn primary" href="inbox-loading.html">Розібрати · 3</a></p>
         </section>
         <!-- Зона 5. Таймер — окрема секція праворуч від «Сьогодні» (рішення автора 2026-11-19; вигляд — віджет за референсом автора) -->
-        <section class="zone zone-timer" aria-labelledby="z5">
+        <section class="zone zone-timer" aria-labelledby="z5" id="timer">
           <p class="zone-label">Зона 5 · Таймер — <b>головна дія: вибрати задачу і запустити таймер</b></p>
           <h2 id="z5" class="visually-hidden">Таймер</h2>
           <div class="timer-widget" role="group" aria-label="Таймер">
@@ -174,8 +182,8 @@
         <h2 id="z4" class="visually-hidden">Задачі з Trello, Telegram і особисте за статусами</h2>
         <div class="kanban">
           <section aria-labelledby="c1">
-            <h3 id="c1">Задачі <span class="muted">4</span></h3>
-            <article class="card" data-group="genesis">
+            <h3 id="c1">Задачі <span class="muted">5</span></h3>
+            <article class="card" data-group="genesis" id="drag">
               <div class="card-head"><p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~2 год</span></p><span class="xp">XP 40</span></div>
               <h4><a href="task.html">Банер для email-розсилки</a></h4>
               <a class="btn" href="task-loading.html" aria-label="В роботу: «Банер для email-розсилки»">В роботу</a>
@@ -192,6 +200,11 @@
               <div class="card-head"><p class="meta"><span class="tag tag-group">Особисте</span><span class="tag">лікар</span><span class="tag">~15 хв</span></p><span class="xp">XP 5</span></div>
               <h4><a href="task.html">Записатися до стоматолога</a></h4>
             </article>
+            <article class="card" data-group="personal">
+              <div class="card-head"><p class="meta"><span class="tag tag-group">Особисте</span><span class="tag">побут</span></p><span class="xp">XP 5</span></div>
+              <h4><a href="task.html">Купити фон для фото</a></h4>
+              <p class="note card-status" data-status="pending" id="pending">Немає мережі — надішлю, щойно зʼявиться</p>
+            </article>
           </section>
 
           <section aria-labelledby="c2">
@@ -199,6 +212,7 @@
             <article class="card" data-group="genesis">
               <div class="card-head"><p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~5 год</span></p><span class="xp">XP 100</span></div>
               <h4><a href="task.html">Іконки для мобільного меню</a></h4>
+              <p class="note card-status" data-status="sync" id="sync">Синхронізую з Trello…</p>
             </article>
             <article class="card" data-group="monolead">
               <div class="card-head"><p class="meta"><span class="tag tag-group">Monolead</span><span class="tag">Прохання</span><span class="tag">~30 хв</span></p><span class="xp">XP 10</span></div>
@@ -206,12 +220,12 @@
             </article>
           </section>
 
-          <section aria-labelledby="c3">
+          <section aria-labelledby="c3" id="review">
             <h3 id="c3">На ревʼю <span class="muted">2</span></h3>
             <article class="card" data-group="genesis">
               <div class="card-head"><p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~6 год</span></p><span class="xp">XP 120</span></div>
               <h4><a href="task.html">Лендинг акції «Чорна п'ятниця»</a></h4>
-              <p class="note">Чекає апрув 2 дні</p>
+              <p class="note card-status" data-status="waiting" id="waiting">Чекає апрув 2 дні</p>
             </article>
             <article class="card" data-group="monolead">
               <div class="card-head"><p class="meta"><span class="tag tag-group">Monolead</span><span class="tag">~1 год</span></p><span class="xp">XP 20</span></div>

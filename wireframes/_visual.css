@@ -455,3 +455,32 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .mood-plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
 .mood-plan .card { min-height: 0; }
 .mood-sum { display: flex; gap: var(--space-6); font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-lg); }
+
+/* ---------- 19. Позначки на картках, банер джерела, підсвітка, перетягування (2026-12-03) ----------
+   Стани, що стосуються однієї картки, живуть на самій картці (як у Linear і Trello), а не панеллю над Дошкою. */
+.card-status { display: inline-flex; align-items: center; gap: var(--space-2); }
+.card-status::before { content: ""; flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--status-icon) center / contain no-repeat; mask: var(--status-icon) center / contain no-repeat; }
+.card-status[data-status="waiting"] { --status-icon: var(--icon-circle); }
+.card-status[data-status="pending"] { --status-icon: var(--icon-cloud-off); }
+.card-status[data-status="sync"]::before { -webkit-mask: none; mask: none; background: none; border: var(--border-width-strong) solid currentColor; border-top-color: transparent; border-radius: var(--radius-pill); animation: spin var(--duration-spin) linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.sys-banner { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border-radius: var(--radius-pill); background: var(--status-source-off-bg); color: var(--status-source-off-text); box-shadow: inset 0 0 0 var(--border-width) var(--color-border-strong); font-size: var(--font-size-sm); }
+.sys-banner::before { content: ""; flex: none; width: var(--icon-size-md); height: var(--icon-size-md); background: currentColor; -webkit-mask: var(--icon-cloud-off) center / contain no-repeat; mask: var(--icon-cloud-off) center / contain no-repeat; }
+.sys-banner span { flex: 1; }
+.sys-banner b { color: var(--color-text); }
+.sys-banner[data-state="error"] { background: var(--status-source-error-bg); color: var(--status-source-error-text); box-shadow: inset 0 0 0 var(--border-width) var(--color-error-text); }
+.sys-banner[data-state="error"]::before { -webkit-mask-image: var(--icon-triangle-warning); mask-image: var(--icon-triangle-warning); }
+.sys-banner[data-state="error"] b { color: var(--status-source-error-text); }
+
+.is-flash { outline: var(--border-width-highlight) solid var(--color-text); outline-offset: var(--space-1); animation: flash calc(var(--duration-flash) / 2) ease-in-out 2; }
+@keyframes flash { 50% { outline-color: transparent; } }
+.stat-num.is-bumped { display: inline-block; animation: bump var(--duration-toast-in) var(--ease-out) 2; }
+@keyframes bump { 50% { transform: scale(1.15); } }
+
+.kanban .card[draggable="true"] { cursor: grab; }
+.kanban .card.is-dragging { opacity: var(--opacity-count); }
+.kanban > section.is-drop { box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-text); }
+.snackbar { position: fixed; left: 50%; bottom: var(--space-6); transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-on-primary); font-size: var(--font-size-sm); box-shadow: var(--shadow-raised); animation: toast-in var(--duration-toast-in) var(--ease-out) both; }
+.snackbar button { border: 0; background: transparent; color: var(--color-on-primary); font: inherit; font-weight: var(--font-weight-bold); text-decoration: underline; cursor: pointer; padding: var(--space-1) var(--space-2); }
+@media (prefers-reduced-motion: reduce) { .card-status[data-status="sync"]::before, .is-flash, .stat-num.is-bumped, .snackbar { animation: none; } }

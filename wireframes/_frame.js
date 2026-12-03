@@ -271,3 +271,52 @@
     var t = b.closest(".toast"); if (t) t.remove();
   });
 })();
+
+/* Підсвітка за якорем (2026-12-03): board.html#sync — на секунду обводить потрібну картку чи зону.
+   Стани, що стосуються однієї картки, живуть на базовій Дошці; user-flows веде сюди з якорем. */
+(function () {
+  function flash() {
+    var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    var el = document.getElementById(id); if (!el) return;
+    el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.classList.remove("is-flash"); void el.offsetWidth; el.classList.add("is-flash");
+    setTimeout(function () { el.classList.remove("is-flash"); }, 2600);
+  }
+  window.addEventListener("hashchange", flash);
+  document.addEventListener("DOMContentLoaded", function () { setTimeout(flash, 300); });
+})();
+
+/* Перетягування карток (2026-12-03): картка справді переїжджає в іншу колонку, лічильники оновлюються,
+   внизу «Перенесено в «…» · Скасувати». Клавіатура: кнопка «В роботу» на картці лишається. */
+(function () {
+  document.addEventListener("DOMContentLoaded", function () {
+    var board = document.querySelector(".kanban"); if (!board) return;
+    var cols = board.querySelectorAll(":scope > section"), dragged = null, from = null, next = null, bar = null, timer = null;
+    function count() { cols.forEach(function (c) { var m = c.querySelector("h3 .muted"); if (m) m.textContent = c.querySelectorAll(".card:not(.is-search-miss)").length; }); }
+    function name(c) { var h = c.querySelector("h3"); return h ? h.firstChild.textContent.trim() : ""; }
+    function snack(text, undo) {
+      if (bar) bar.remove(); clearTimeout(timer);
+      bar = document.createElement("div"); bar.className = "snackbar"; bar.setAttribute("role", "status");
+      var t = document.createElement("span"); t.textContent = text; bar.appendChild(t);
+      if (undo) { var b = document.createElement("button"); b.type = "button"; b.textContent = "Скасувати"; b.onclick = undo; bar.appendChild(b); }
+      document.body.appendChild(bar);
+      timer = setTimeout(function () { if (bar) { bar.remove(); bar = null; } }, 5000);
+    }
+    board.querySelectorAll(".card").forEach(function (card) {
+      card.setAttribute("draggable", "true");
+      card.addEventListener("dragstart", function (e) { dragged = card; from = card.parentNode; next = card.nextSibling; card.classList.add("is-dragging"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", ""); });
+      card.addEventListener("dragend", function () { card.classList.remove("is-dragging"); cols.forEach(function (c) { c.classList.remove("is-drop"); }); });
+    });
+    cols.forEach(function (col) {
+      col.addEventListener("dragover", function (e) { if (!dragged) return; e.preventDefault(); col.classList.add("is-drop"); });
+      col.addEventListener("dragleave", function (e) { if (!col.contains(e.relatedTarget)) col.classList.remove("is-drop"); });
+      col.addEventListener("drop", function (e) {
+        e.preventDefault(); col.classList.remove("is-drop"); if (!dragged || col === from) return;
+        var card = dragged, src = from, after = next; col.appendChild(card); count();
+        card.classList.remove("is-flash"); void card.offsetWidth; card.classList.add("is-flash");
+        snack("Перенесено в «" + name(col) + "»", function () { src.insertBefore(card, after && after.parentNode === src ? after : null); count(); snack("Переміщення скасовано"); });
+        dragged = null;
+      });
+    });
+  });
+})();

@@ -94,10 +94,13 @@ function mapNode(label, kind) {
 }
 
 // Сторінки окремих станів flow: <meta name="flow-node" content="ID ..."> у вайрфреймі (рішення автора 2026-11-30).
-const FLOW_PAGES = {};
+const FLOW_PAGES = {}, FLOW_ANCHORS = {};
 for (const f of fs.readdirSync(WF).filter((x) => x.endsWith(".html"))) {
   const m = fs.readFileSync(path.join(WF, f), "utf8").match(/<meta name="flow-node" content="([^"]+)">/);
   if (m) for (const id of m[1].split(/\s+/)) FLOW_PAGES[id] = f;
+  // Стан без окремої сторінки, показаний на базовій сторінці: <meta name="flow-anchor" content="ID#якір ..."> (2026-12-03).
+  const an = fs.readFileSync(path.join(WF, f), "utf8").match(/<meta name="flow-anchor" content="([^"]+)">/);
+  if (an) for (const pair of an[1].split(/\s+/)) { const [id, hash] = pair.split("#"); FLOW_ANCHORS[id] = f + "#" + hash; }
 }
 
 // ---------- flows.md ----------
@@ -160,6 +163,7 @@ async function layoutFlow(part) {
     const own = FLOW_PAGES[n.id];
     if (own && n.map && (n.map.status === "part" || n.map.status === "variant") && own.startsWith(byName[n.map.screen].base + "-"))
       n.map = { ...n.map, page: "wireframes/" + own, status: "done", note: "окрема сторінка цього стану" };
+    if (FLOW_ANCHORS[n.id] && n.map) n.map = { ...n.map, page: "wireframes/" + FLOW_ANCHORS[n.id], status: "done", note: "на базовій сторінці — місце підсвічується" };
     // Вузол без екрана в sitemap.md (сповіщення — компонент, 2026-12-03), але зі своєю сторінкою стану.
     if (own && !n.map && n.kind !== "q" && n.kind !== "ok" && n.kind !== "ref")
       n.map = { page: "wireframes/" + own, status: "done", screen: byName["Дошка"] && own.startsWith("board") ? "Дошка" : Object.keys(byName).find((k) => own.startsWith(byName[k].base)), state: "сповіщення", note: "приклад сповіщення на сторінці стану" };

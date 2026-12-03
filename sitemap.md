@@ -198,17 +198,10 @@
 | Дошка (`board.html`) | Порожній | `board-empty.html` |
 | Дошка (`board.html`) | Помилка | `board-error.html` |
 | Дошка (`board.html`) | Завантаження | `board-loading.html` |
-| Дошка (`board.html`) | Джерело відключено | `board-source-off.html` |
-| Дошка (`board.html`) | Лічильник +1 | `board-counter.html` |
-| Дошка (`board.html`) | Картку перетягнуто | `board-drag.html` |
-| Дошка (`board.html`) | Очікує синхронізації | `board-sync-pending.html` |
-| Дошка (`board.html`) | На ревʼю | `board-review.html` |
-| Дошка (`board.html`) | Чекає апрув | `board-waiting.html` |
-| Дошка (`board.html`) | Таймер іде у віджеті | `board-timer.html` |
-| Дошка (`board.html`) | Бот не бачить чат | `board-bot-warn.html` |
-| Дошка (`board.html`) | Чекає понад 4 год | `board-nudge.html` |
-| Дошка (`board.html`) | Очікує відправки | `board-pending.html` |
+| Дошка (`board.html`) | Джерело відключено — банер під шапкою | `board-source-off.html` |
+| Дошка (`board.html`) | Бот не бачить чат — банер під шапкою | `board-bot-warn.html` |
 | Дошка (`board.html`) | Сповіщення (приклад компонента) | `board-notification.html` |
+| Дошка (`board.html`) | На ревʼю · чекає апрув · очікує синхронізації · очікує відправки · перетягування · таймер — на базовій Дошці (позначки на картках і живі взаємодії, 2026-12-03) | `board.html#review`, `#waiting`, `#sync`, `#pending`, `#drag`, `#timer` |
 | Онбординг (`onboarding.html`) | Крок 2 | `onboarding-xp.html` |
 | Онбординг (`onboarding.html`) | Крок 3 | `onboarding-sources.html` |
 | Реєстрація (`signup.html`) | Помилка | `signup-error.html` |

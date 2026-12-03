@@ -20,7 +20,7 @@
 </head>
 <body>
 <nav class="state-nav" aria-label="Стани екрана «Задача»"><p>Стани екрана «Задача»:</p><ul><li><a href="task.html">Базова</a></li><li><a href="task-error.html">Помилка</a></li><li><a href="task-loading.html">Завантаження</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="task-timer.html" aria-current="page">Таймер іде</a></li><li><a href="task-paused.html">Таймер на паузі</a></li></ul></nav>
-<nav class="flow-next" aria-label="Далі за flow"><p>Далі за flows.md:</p><p>Неактивність довше 15 хв? так → <a href="task-paused.html">Задача: таймер на паузі — неактивність</a> · Неактивність довше 15 хв? ні або не визначено → Таймер іде довше 8 годин? ні → <a href="board-review.html">Дошка: задача на ревʼю</a> · Неактивність довше 15 хв? ні або не визначено → Таймер іде довше 8 годин? так → <a href="task-error.html">Задача: error — таймер, схоже, забутий, виправ час</a></p></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Далі за flows.md:</p><p>Неактивність довше 15 хв? так → <a href="task-paused.html">Задача: таймер на паузі — неактивність</a> · Неактивність довше 15 хв? ні або не визначено → Таймер іде довше 8 годин? ні → <a href="board.html#review">Дошка: задача на ревʼю</a> · Неактивність довше 15 хв? ні або не визначено → Таймер іде довше 8 годин? так → <a href="task-error.html">Задача: error — таймер, схоже, забутий, виправ час</a></p></nav>
 <div class="device">
 
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
@@ -54,7 +54,7 @@
         <p class="zone-label">Стан · Задача: таймер іде — міні-плашка на всіх екранах і час у вкладці — <b>головна дія: працювати з таймером</b></p>
         <h2 id="zs">Таймер іде · 0:42</h2>
         <p class="muted">Таймер «▶ 0:42 · Іконки для мобільного меню» видно на всіх екранах і в назві вкладки браузера.</p>
-        <p class="row gap-top"><a class="btn" href="task-paused.html">Пауза</a> <a class="btn primary" href="board-review.html">Здати на ревʼю</a></p>
+        <p class="row gap-top"><a class="btn" href="task-paused.html">Пауза</a> <a class="btn primary" href="board.html#review">Здати на ревʼю</a></p>
       </section>
 
       <div class="split split-wide-left">

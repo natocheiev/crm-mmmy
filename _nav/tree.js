@@ -47,6 +47,33 @@ window.NAV_TREE = [
     branch: "Екрани",
     items: [
       {
+        title: "Перший запуск",
+        children: [
+          {
+            title: "Вхід",
+            href: "wireframes/board-login.html",
+            children: [
+              { title: "Хибна адреса пошти", href: "wireframes/board-login-error.html" },
+              { title: "Лист надіслано", href: "wireframes/board-login-sent.html" },
+              { title: "Посилання прострочене", href: "wireframes/board-link-error.html" },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Настрій дня — відкладено",
+        children: [
+          {
+            title: "Настрій дня — відкладено",
+            href: "wireframes/board-mood.html",
+            children: [
+              { title: "Настрій пропущено", href: "wireframes/board-mood-skip.html" },
+              { title: "Настрій не збережено", href: "wireframes/board-mood-error.html" },
+            ],
+          },
+        ],
+      },
+      {
         title: "Задачі",
         children: [
           {
@@ -57,14 +84,7 @@ window.NAV_TREE = [
               { title: "Помилка", href: "wireframes/board-error.html" },
               { title: "Завантаження", href: "wireframes/board-loading.html" },
               { title: "Успіх", href: "wireframes/board-success.html" },
-              { title: "Вхід", href: "wireframes/board-login.html" },
-              { title: "Хибна адреса пошти", href: "wireframes/board-login-error.html" },
-              { title: "Лист надіслано", href: "wireframes/board-login-sent.html" },
-              { title: "Посилання прострочене", href: "wireframes/board-link-error.html" },
               { title: "Джерело відключено", href: "wireframes/board-source-off.html" },
-              { title: "Настрій не вибрано", href: "wireframes/board-mood.html" },
-              { title: "Настрій пропущено", href: "wireframes/board-mood-skip.html" },
-              { title: "Настрій не збережено", href: "wireframes/board-mood-error.html" },
               { title: "Лічильник +1", href: "wireframes/board-counter.html" },
               { title: "Картку перетягнуто", href: "wireframes/board-drag.html" },
               { title: "Очікує синхронізації", href: "wireframes/board-sync-pending.html" },
@@ -115,6 +135,8 @@ window.NAV_TREE = [
             title: "Можливі задачі",
             href: "wireframes/inbox.html",
             children: [
+              { title: "Розбір незакритого", href: "wireframes/day-wrap.html" },
+              { title: "План на завтра не збережено", href: "wireframes/day-wrap-error.html" },
               { title: "Порожній", href: "wireframes/inbox-empty.html" },
               { title: "Помилка", href: "wireframes/inbox-error.html" },
               { title: "Завантаження", href: "wireframes/inbox-loading.html" },
@@ -139,8 +161,6 @@ window.NAV_TREE = [
               { title: "Помилка", href: "wireframes/day-error.html" },
               { title: "Завантаження", href: "wireframes/day-loading.html" },
               { title: "Успіх", href: "wireframes/day-success.html" },
-              { title: "Розбір незакритого", href: "wireframes/day-wrap.html" },
-              { title: "План на завтра не збережено", href: "wireframes/day-wrap-error.html" },
             ],
           },
         ],

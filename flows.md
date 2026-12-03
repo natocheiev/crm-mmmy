@@ -34,24 +34,117 @@
 
 J7 («підсумок дня») — частина flow головної роботи.
 
+**Додано 2026-12-03 (рішення автора):** flow **«Перший запуск»** — онбординг, бажання, реєстрація або вхід і обовʼязкове підключення джерел, як у справжньому продукті; flow **«Настрій дня» — відкладено**: окремий крок після входу, зараз у маршрут не входить. Миттєві відгуки (апрув, ачівка, нова задача, XP) — тепер **сповіщення** з двома виходами: «перейти» або «закрити» (sitemap.md, «Сповіщення»). Розбір незакритого перенесено в «Можливі задачі».
+
+---
+
+## Перший запуск: онбординг, реєстрація, вхід і підключення джерел
+
+Додано 2026-12-03 (рішення автора). Людина відкриває CRM — іконку застосунку або адресу — і, поки не увійшла, проходить початкові екрани без навігації застосунку. Підключення Trello і Telegram — обовʼязковий крок: без нього дошка не відкривається.
+
+```mermaid
+flowchart TD
+    START(["Відкрив CRM: іконка застосунку або адреса"]) --> Q_SESSION{"Сесія є?"}
+    Q_SESSION -->|так| Q_SETUP{"Джерела підключено?"}
+    Q_SESSION -->|ні| Q_FIRST_RUN{"Перший запуск на цьому пристрої?"}
+    Q_FIRST_RUN -->|так| ONBOARDING["Онбординг"]
+    Q_FIRST_RUN -->|ні| LOGIN["Вхід"]
+    ONBOARDING -->|«Далі»| WISHES["Мої бажання"]
+    ONBOARDING -->|«Пропустити»| SIGNUP["Реєстрація"]
+    WISHES -->|flow J12| SIGNUP
+    SIGNUP --> Q_SIGNUP_WAY{"Як реєструється?"}
+    Q_SIGNUP_WAY -->|Google| Q_GOOGLE_OK{"Google підтвердив?"}
+    Q_GOOGLE_OK -->|так| SIGNUP_DONE(["Реєстрація: акаунт створено"])
+    Q_GOOGLE_OK -->|ні| SIGNUP_GOOGLE_ERR(["Реєстрація: error — Google не підтвердив"])
+    SIGNUP_GOOGLE_ERR -->|ще раз| SIGNUP
+    SIGNUP_GOOGLE_ERR -->|поштою| Q_SIGNUP_EMAIL
+    Q_SIGNUP_WAY -->|пошта і пароль| Q_SIGNUP_EMAIL{"Пошта і пароль підходять?"}
+    Q_SIGNUP_EMAIL -->|хибна адреса або короткий пароль| SIGNUP_ERR(["Реєстрація: error — хибна адреса або пароль закороткий"])
+    SIGNUP_ERR -->|виправити| SIGNUP
+    SIGNUP_ERR -->|назад| ONBOARDING
+    Q_SIGNUP_EMAIL -->|пошта вже зареєстрована| LOGIN
+    Q_SIGNUP_EMAIL -->|так| SIGNUP_SENT(["Реєстрація: лист підтвердження надіслано — перевір пошту і спам"])
+    SIGNUP_SENT --> Q_CONFIRM{"Пошту підтверджено?"}
+    Q_CONFIRM -->|так| SIGNUP_DONE
+    Q_CONFIRM -->|ні| CONFIRM_ERR(["Реєстрація: error — посилання прострочене або лист не прийшов"])
+    CONFIRM_ERR -->|надіслати ще раз| SIGNUP_SENT
+    CONFIRM_ERR -->|інша пошта| SIGNUP
+    SIGNUP_DONE --> CONNECT
+
+    LOGIN --> Q_LOGIN_WAY{"Чим реєструвався?"}
+    Q_LOGIN_WAY -->|Google| Q_GOOGLE_LOGIN{"Google підтвердив?"}
+    Q_GOOGLE_LOGIN -->|так| Q_SETUP
+    Q_GOOGLE_LOGIN -->|ні| LOGIN_GOOGLE_ERR(["Вхід: error — Google не підтвердив"])
+    LOGIN_GOOGLE_ERR -->|ще раз| LOGIN
+    LOGIN_GOOGLE_ERR -->|поштою| Q_LOGIN_OK
+    Q_LOGIN_WAY -->|пошта і пароль| Q_LOGIN_OK{"Пошта і пароль правильні?"}
+    Q_LOGIN_OK -->|так| Q_SETUP
+    Q_LOGIN_OK -->|ні| LOGIN_ERR(["Вхід: error — невірна пошта або пароль"])
+    LOGIN_ERR -->|ще раз| LOGIN
+    LOGIN_ERR -->|забув пароль| LOGIN_RESET(["Вхід: лист для нового пароля надіслано"])
+    LOGIN_ERR -->|немає акаунта| SIGNUP
+    LOGIN_RESET -->|пароль змінено| LOGIN
+    LOGIN_RESET -->|лист не прийшов| LOGIN_ERR
+
+    Q_SETUP -->|так| BOARD_LOADING(["Дошка: loading — синхронізація з Trello і Telegram"])
+    Q_SETUP -->|ні| CONNECT["Підключення джерел"]
+    CONNECT --> CONNECT_TRELLO(["Підключення джерел: крок 1 — дозволити доступ до Trello і вибрати дошку"])
+    CONNECT_TRELLO --> Q_TRELLO_OK{"Trello підключено?"}
+    Q_TRELLO_OK -->|ні| CONNECT_TRELLO_ERR(["Підключення джерел: error — Trello не прийняв доступ, інструкція"])
+    CONNECT_TRELLO_ERR -->|повторити| CONNECT_TRELLO
+    CONNECT_TRELLO_ERR -->|назад| CONNECT
+    Q_TRELLO_OK -->|так| CONNECT_TG(["Підключення джерел: крок 2 — додати бота в робочий чат і вимкнути privacy mode"])
+    CONNECT_TG --> Q_BOT_OK{"Бот бачить чат?"}
+    Q_BOT_OK -->|ні| CONNECT_TG_ERR(["Підключення джерел: error — бот не в чаті або privacy mode увімкнено, інструкція"])
+    CONNECT_TG_ERR -->|перевірити ще раз| CONNECT_TG
+    CONNECT_TG_ERR -->|назад| CONNECT_TRELLO
+    Q_BOT_OK -->|так| CONNECT_GROUPS(["Підключення джерел: крок 3 — назва, колір і іконка груп Genesis і Monolead"])
+    CONNECT_GROUPS --> CONNECT_DONE(["Підключення джерел: усе підключено — «На дошку»"])
+    CONNECT_DONE --> BOARD_LOADING
+    BOARD_LOADING --> OK(("Job закрито: я в CRM, задачі з Trello і Telegram збираються самі"))
+
+    classDef screen fill:#E8F0FF,stroke:#3B6FE0,color:#111
+    classDef state fill:#FFF6DA,stroke:#D9A400,color:#111
+    classDef err fill:#FFE3E3,stroke:#D94141,color:#111
+    classDef ok fill:#DDF7E3,stroke:#2E9E4F,color:#111
+    class ONBOARDING,WISHES,SIGNUP,LOGIN,CONNECT screen
+    class START,SIGNUP_DONE,SIGNUP_SENT,LOGIN_RESET,CONNECT_TRELLO,CONNECT_TG,CONNECT_GROUPS,CONNECT_DONE,BOARD_LOADING state
+    class SIGNUP_GOOGLE_ERR,SIGNUP_ERR,CONFIRM_ERR,LOGIN_GOOGLE_ERR,LOGIN_ERR,CONNECT_TRELLO_ERR,CONNECT_TG_ERR err
+    class OK ok
+```
+
+**Розвилки:**
+1. **Сесія є?** — так: одразу перевірка джерел, без онбордингу.
+2. **Перший запуск на цьому пристрої?** — онбординг показуємо лише вперше; далі — одразу «Вхід».
+3. **Як реєструється?** / **Чим реєструвався?** — Google або пошта з паролем; вхід — тим самим способом. Apple не робимо: потрібен платний акаунт розробника (CLAUDE.md §8).
+4. **Google підтвердив?** — ні: ще раз або поштою.
+5. **Пошта і пароль підходять?** — уже зареєстрована пошта веде на «Вхід», а не в помилку.
+6. **Пошту підтверджено?** — лист можна надіслати ще раз або змінити пошту.
+7. **Пошта і пароль правильні?** — «забув пароль» надсилає лист для нового пароля.
+8. **Джерела підключено?** — ні: обовʼязкове «Підключення джерел», навіть для старого акаунта на новому пристрої, якщо джерела відключились.
+9. **Trello підключено?** / **Бот бачить чат?** — помилка має «повторити» й «назад»; пропустити крок не можна (рішення автора). Ризик: якщо бота неможливо додати в чат, людина не дійде до дошки [?].
+
+**Стани:**
+
+| Тип | Стан |
+|---|---|
+| loading | «Дошка: синхронізація» (вихід з flow); під час дій — «Реєстрація: створюю акаунт», «Вхід: входжу», «Підключення джерел: підключаю Trello», «перевіряю бота» |
+| empty | — усі екрани першого запуску — форми або перегляд |
+| error | «Реєстрація: Google не підтвердив»; «хибна адреса або пароль закороткий»; «посилання прострочене»; «Вхід: Google не підтвердив»; «невірна пошта або пароль»; «Підключення джерел: Trello не прийняв доступ»; «бот не в чаті або privacy mode увімкнено» |
+| Інші | «Реєстрація: лист підтвердження надіслано»; «акаунт створено»; «Вхід: лист для нового пароля надіслано»; «Підключення джерел: кроки 1–3»; «усе підключено» |
+
+**Кінці:**
+- **Успіх:** людина в CRM, Trello і Telegram підключено, задачі збираються самі.
+
+**Тупиків немає.** Кожна помилка має щонайменше два виходи; найглибший вихід назад з підключення — на крок 1.
+
 ---
 
 ## Main job: бачити всі задачі разом, нічого не загубити, знати з чого почати і закрити день не дарма
 
 ```mermaid
 flowchart TD
-    START(["Ранок: автор відкриває CRM"]) --> Q_SESSION{"Сесія є?"}
-    Q_SESSION -->|ні| LOGIN(["Дошка: немає сесії — поле email"])
-    LOGIN --> Q_EMAIL{"Email правильний?"}
-    Q_EMAIL -->|ні| LOGIN_ERR(["Дошка: error — хибна адреса пошти"])
-    LOGIN_ERR --> LOGIN
-    Q_EMAIL -->|так| LOGIN_SENT(["Дошка: лист надіслано — перевір пошту і спам"])
-    LOGIN_SENT --> Q_LINK{"Посилання спрацювало?"}
-    Q_LINK -->|так| BOARD_LOADING
-    Q_LINK -->|ні| LINK_ERR(["Дошка: error — посилання прострочене або лист не прийшов"])
-    LINK_ERR -->|надіслати ще раз| LOGIN_SENT
-    LINK_ERR -->|інший email| LOGIN
-    Q_SESSION -->|так| BOARD_LOADING(["Дошка: loading — синхронізація з Trello і Telegram"])
+    START(["Ранок: автор відкриває CRM — сесія є, джерела підключено (flow «Перший запуск»)"]) --> BOARD_LOADING(["Дошка: loading — синхронізація з Trello і Telegram"])
 
     BOARD_LOADING --> Q_SYNC{"Дані з джерел прийшли?"}
     Q_SYNC -->|ні| BOARD_SYNC_ERR(["Дошка: error — джерело не відповідає, показано збережені задачі"])
@@ -71,18 +164,7 @@ flowchart TD
     BOARD_EMPTY -->|додати свою| CAPTURE["Швидке додавання"]
     CAPTURE -->|flow J3| BOARD
     BOARD_EMPTY -->|підключити| SOURCES
-    Q_EMPTY -->|так| Q_MOOD{"Настрій на сьогодні вибрано?"}
-    Q_MOOD -->|ні| BOARD_MOOD(["Дошка: стан «настрій не вибрано»"])
-    BOARD_MOOD --> Q_MOOD_PICK{"Вибрав настрій?"}
-    Q_MOOD_PICK -->|ні, пропустив| BOARD_MOOD_SKIP(["Дошка: настрій пропущено — звичайний план"])
-    BOARD_MOOD_SKIP --> BOARD
-    Q_MOOD_PICK -->|так| Q_MOOD_SAVED{"Настрій збережено?"}
-    Q_MOOD_SAVED -->|ні| MOOD_ERR(["Дошка: error — настрій не збережено, тема стандартна"])
-    MOOD_ERR -->|повторити| BOARD_MOOD
-    MOOD_ERR -->|далі| BOARD
-    Q_MOOD_SAVED -->|так| BOARD_PLAN(["Дошка: тема і план під настрій — задачі за XP, перенесене вчора першим"])
-    BOARD_PLAN --> BOARD
-    Q_MOOD -->|так| BOARD["Дошка"]
+    Q_EMPTY -->|так| BOARD["Дошка"]
 
     BOARD --> Q_INBOX{"Є нерозібрані можливі задачі?"}
     Q_INBOX -->|так| Q_INBOX_NOW{"Розібрати зараз?"}
@@ -116,8 +198,9 @@ flowchart TD
     Q_APPROVE -->|правки| TASK_TIMER
     Q_APPROVE -->|ще ні| BOARD_WAITING(["Дошка: на картці «чекає апрув N днів»"])
     BOARD_WAITING --> BOARD
-    Q_APPROVE -->|так| BOARD_APPROVED(["Дошка: Апрув — XP і конфеті"])
-    BOARD_APPROVED --> BOARD
+    Q_APPROVE -->|так| NOTE_APPROVED(["Сповіщення: апрув — +XP і конфеті на картці"])
+    NOTE_APPROVED -->|закрити| BOARD
+    NOTE_APPROVED -->|перейти| TASK
 
     BOARD -->|▶ у секції «Таймер»| BOARD_TIMER(["Дошка: таймер іде у віджеті — задача не відкривається, чекліст гортається"])
     BOARD_TIMER -->|«Усі задачі»| TASK
@@ -130,16 +213,16 @@ flowchart TD
     Q_DONE -->|ні| DAY_EMPTY(["Підсумок дня: empty — показано час, прохання, похвали і маленьку задачу"])
     DAY_EMPTY --> Q_SMALL{"Взяти маленьку задачу?"}
     Q_SMALL -->|так| BOARD
-    Q_SMALL -->|ні| DAY_TOMORROW(["Підсумок дня: план на завтра збережено"])
-    DAY_TOMORROW --> OK_SOFT(("Job закрито: день не порожній — видно час, прохання і план"))
+    Q_SMALL -->|ні| WRAP_SAVED(["Можливі задачі: план на завтра збережено"])
+    WRAP_SAVED --> OK_SOFT(("Job закрито: день не порожній — видно час, прохання і план"))
     Q_DONE -->|так| DAY["Підсумок дня"]
     DAY --> Q_LEFT{"У плані дня лишились незакриті?"}
     Q_LEFT -->|ні| OK(("Job закрито: усе видно, нічого не загублено, день не дарма"))
-    Q_LEFT -->|так| DAY_WRAP(["Підсумок дня: розбір незакритого — на завтра або зняти з плану"])
-    DAY_WRAP --> Q_WRAP_SAVED{"План на завтра збережено?"}
+    Q_LEFT -->|так| INBOX_WRAP(["Можливі задачі: розбір незакритого — на завтра або зняти з плану"])
+    INBOX_WRAP --> Q_WRAP_SAVED{"План на завтра збережено?"}
     Q_WRAP_SAVED -->|так| OK
-    Q_WRAP_SAVED -->|ні| WRAP_ERR(["Підсумок дня: error — план на завтра не збережено"])
-    WRAP_ERR -->|повторити| DAY_WRAP
+    Q_WRAP_SAVED -->|ні| WRAP_ERR(["Можливі задачі: error — план на завтра не збережено"])
+    WRAP_ERR -->|повторити| INBOX_WRAP
     WRAP_ERR -->|пропустити| OK
 
     classDef screen fill:#E8F0FF,stroke:#3B6FE0,color:#111
@@ -147,30 +230,28 @@ flowchart TD
     classDef err fill:#FFE3E3,stroke:#D94141,color:#111
     classDef ok fill:#DDF7E3,stroke:#2E9E4F,color:#111
     class SOURCES,BOARD,INBOX,TASK,DAY,CAPTURE screen
-    class START,LOGIN,LOGIN_SENT,BOARD_LOADING,SOURCES_LOADING,BOARD_OFF,BOARD_EMPTY,BOARD_MOOD,BOARD_MOOD_SKIP,BOARD_PLAN,BOARD_COUNTER,BOARD_DRAG,SYNC_PENDING,TASK_LOADING,TASK_TIMER,TIMER_PAUSED,BOARD_REVIEW,BOARD_WAITING,BOARD_APPROVED,DAY_LOADING,DAY_EMPTY,DAY_TOMORROW,DAY_WRAP,BOARD_TIMER state
-    class LOGIN_ERR,LINK_ERR,BOARD_SYNC_ERR,SOURCES_ERR,MOOD_ERR,TASK_MAT_ERR,TIMER_ERR,DAY_ERR,WRAP_ERR err
+    class START,BOARD_LOADING,SOURCES_LOADING,BOARD_OFF,BOARD_EMPTY,BOARD_COUNTER,BOARD_DRAG,SYNC_PENDING,TASK_LOADING,TASK_TIMER,TIMER_PAUSED,BOARD_REVIEW,BOARD_WAITING,NOTE_APPROVED,DAY_LOADING,DAY_EMPTY,WRAP_SAVED,INBOX_WRAP,BOARD_TIMER state
+    class BOARD_SYNC_ERR,SOURCES_ERR,TASK_MAT_ERR,TIMER_ERR,DAY_ERR,WRAP_ERR err
     class OK,OK_SOFT ok
 ```
 
 **Розвилки:**
-1. **Сесія є?**
-2. **Email правильний?**
-3. **Посилання спрацювало?** — ТП-8: тепер є повторне надсилання і зміна email.
+Вхід і настрій винесено в окремі flows «Перший запуск» і «Настрій дня — відкладено» (2026-12-03); main job починається з синхронізації.
+
 4. **Дані з джерел прийшли?**
 5. **Причина в ключі доступу?**
 6. **Перепідключення пройшло?** — ТП-6: «пізніше» веде на дошку без джерела.
 7. **Є хоч одна задача?** — ТП-7: можна додати свою задачу.
-8. **Настрій на сьогодні вибрано?** / **Вибрав настрій?** / **Настрій збережено?** — СТ-5.
 9. **Є нерозібрані можливі задачі?** / **Розібрати зараз?** — ТП-3: можна відкласти.
 10. **Задача з Trello?** — ТП-5.
 11. **Статус записано в Trello?** — ТП-4: без нескінченного повтору.
 12. **Матеріали завантажились?** — СТ-2.
 13. **Неактивність довше 15 хв?** — патерн NotchOwl: таймер стає на паузу сам, автор вирішує «продовжити» чи «зупинити». Поріг 15 хв — припущення [?]; як визначати неактивність у браузері, ще не перевірено.
     - **Таймер іде довше 8 годин?** — СТ-3. Страховка, якщо неактивність не вдалося визначити. Поріг 8 годин — моє припущення [?].
-14. **Апрув прийшов?** — ТП-9: «ще ні» повертає на дошку з позначкою.
+14. **Апрув прийшов?** — ТП-9: «ще ні» повертає на дошку з позначкою; «так» — сповіщення «перейти» (до задачі) або «закрити».
 15. **Підсумок пораховано?** — СТ-4.
 16. **Сьогодні щось закрито?** / **Взяти маленьку задачу?** — ТП-10.
-17. **У плані дня лишились незакриті?** / **План на завтра збережено?** — патерн NotchOwl (Wrap up): незакрите не лишається «хвостом провини», а йде в план на завтра або знімається з плану.
+17. **У плані дня лишились незакриті?** / **План на завтра збережено?** — патерн NotchOwl (Wrap up): незакрите не лишається «хвостом провини», а йде в план на завтра або знімається з плану. Розбір — у «Можливих задачах» (2026-12-03).
 
 **Стани:**
 
@@ -178,8 +259,8 @@ flowchart TD
 |---|---|
 | loading | «Дошка: синхронізація»; «Групи і джерела: підключаю»; «Задача: матеріали з джерела»; «Підсумок дня: рахую вагу і XP» |
 | empty | «Дошка: додай задачу або підключи джерело»; «Підсумок дня: показано час, прохання, похвали і маленьку задачу» |
-| error | «Дошка: хибна адреса пошти»; «Дошка: посилання прострочене»; «Дошка: джерело не відповідає»; «Групи і джерела: Trello не прийняв ключ»; «Дошка: настрій не збережено»; «Задача: вкладення недоступне»; «Задача: таймер забутий»; «Підсумок дня: не вдалося порахувати»; «Підсумок дня: план на завтра не збережено» |
-| Інші | «Дошка: лист надіслано»; «джерело відключено»; «настрій не вибрано»; «настрій пропущено»; «план під настрій»; «лічильник видимий»; «картку перетягнуто» (ГЛ-3); «очікує синхронізації»; «Задача: таймер іде» з міні-плашкою; «Задача: таймер на паузі — неактивність»; «Дошка: на ревʼю»; «чекає апрув N днів»; «Апрув — XP і конфеті»; «Підсумок дня: план на завтра»; «Підсумок дня: розбір незакритого» |
+| error | «Дошка: джерело не відповідає»; «Групи і джерела: Trello не прийняв ключ»; «Задача: вкладення недоступне»; «Задача: таймер забутий»; «Підсумок дня: не вдалося порахувати»; «Можливі задачі: план на завтра не збережено» |
+| Інші | «Дошка: джерело відключено»; «лічильник видимий»; «картку перетягнуто» (ГЛ-3); «очікує синхронізації»; «Задача: таймер іде» з міні-плашкою; «Задача: таймер на паузі — неактивність»; «Дошка: на ревʼю»; «чекає апрув N днів»; «Сповіщення: апрув — XP і конфеті»; «Можливі задачі: розбір незакритого»; «план на завтра збережено» |
 
 **Кінці:**
 - **Успіх 1:** усе видно, нічого не загублено, день не дарма.
@@ -207,8 +288,8 @@ flowchart TD
     SOURCES_OK --> BOARD
 
     Q_BOT -->|так| Q_MENTION{"Є відмітка автора або відповідь на його повідомлення?"}
-    Q_MENTION -->|так| BOARD_NEW(["Дошка: нова задача з Telegram"])
-    BOARD_NEW --> OK_AUTO(("Job закрито: задача на дошці автоматично"))
+    Q_MENTION -->|так| NOTE_NEW(["Сповіщення: нова задача з Telegram — «перейти» до картки на дошці або «закрити»"])
+    NOTE_NEW --> OK_AUTO(("Job закрито: задача на дошці автоматично"))
     Q_MENTION -->|ні| BOARD["Дошка"]
 
     BOARD --> BOARD_COUNTER(["Дошка: лічильник можливих задач +1"])
@@ -249,7 +330,7 @@ flowchart TD
     classDef err fill:#FFE3E3,stroke:#D94141,color:#111
     classDef ok fill:#DDF7E3,stroke:#2E9E4F,color:#111
     class BOARD,INBOX,SOURCES screen
-    class START,BOARD_BOT_WARN,SOURCES_LOADING,SOURCES_OK,BOARD_NEW,BOARD_COUNTER,BOARD_NUDGE,INBOX_LOADING,INBOX_EMPTY,INBOX_DUP,INBOX_REJECTED,INBOX_TITLE,INBOX_CONVERT,INBOX_CONVERTED state
+    class START,BOARD_BOT_WARN,SOURCES_LOADING,SOURCES_OK,NOTE_NEW,BOARD_COUNTER,BOARD_NUDGE,INBOX_LOADING,INBOX_EMPTY,INBOX_DUP,INBOX_REJECTED,INBOX_TITLE,INBOX_CONVERT,INBOX_CONVERTED state
     class SOURCES_ERR,INBOX_ERR,CONVERT_ERR err
     class OK_AUTO,OK_CLEAN ok
 ```
@@ -364,17 +445,17 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    BOARD["Дошка"] --> BOARD_APPROVED(["Дошка: Апрув — XP і конфеті"])
-    BOARD_APPROVED --> Q_XP{"XP нараховано?"}
-    Q_XP -->|ні| BOARD_XP_PENDING(["Дошка: XP донарахую пізніше — повтор у фоні"])
-    BOARD_XP_PENDING --> BOARD
+    BOARD["Дошка"] --> NOTE_APPROVED(["Сповіщення: апрув — +XP і конфеті на картці"])
+    NOTE_APPROVED --> Q_XP{"XP нараховано?"}
+    Q_XP -->|ні| NOTE_XP_PENDING(["Сповіщення: XP донарахую пізніше — повтор у фоні"])
+    NOTE_XP_PENDING --> BOARD
     Q_XP -->|так| Q_ACH{"Відкрито ачівку чи відзнаку?"}
-    Q_ACH -->|так| BOARD_ACH(["Дошка: нова ачівка або відзнака +1 — анімація"])
-    BOARD_ACH --> Q_SEE{"Подивитися?"}
+    Q_ACH -->|так| NOTE_ACH(["Сповіщення: нова ачівка або відзнака +1"])
+    NOTE_ACH --> Q_SEE{"Подивитися?"}
     Q_SEE -->|так| TROPHIES_LOADING
     Q_SEE -->|ні| BOARD
-    Q_ACH -->|ні| BOARD_XP(["Дошка: баланс XP на пункті «Мотивація» оновлено"])
-    BOARD_XP --> Q_GO{"Відкрив «Мотивацію»?"}
+    Q_ACH -->|ні| NOTE_XP(["Сповіщення: баланс XP оновлено — і на пункті «Мотивація»"])
+    NOTE_XP --> Q_GO{"Відкрив «Мотивацію»?"}
     Q_GO -->|ні| BOARD
     Q_GO -->|так| REWARDS_LOADING(["Нагороди: loading — рахую баланс XP"])
 
@@ -413,7 +494,7 @@ flowchart TD
     classDef err fill:#FFE3E3,stroke:#D94141,color:#111
     classDef ok fill:#DDF7E3,stroke:#2E9E4F,color:#111
     class BOARD,TROPHIES,REWARDS screen
-    class BOARD_APPROVED,BOARD_XP_PENDING,BOARD_ACH,BOARD_XP,REWARDS_LOADING,REWARDS_EMPTY,TROPHIES_LOADING,TROPHIES_EMPTY,REWARDS_PROGRESS,REWARDS_EDIT,REWARDS_DONE state
+    class NOTE_APPROVED,NOTE_XP_PENDING,NOTE_ACH,NOTE_XP,REWARDS_LOADING,REWARDS_EMPTY,TROPHIES_LOADING,TROPHIES_EMPTY,REWARDS_PROGRESS,REWARDS_EDIT,REWARDS_DONE state
     class REWARDS_INPUT_ERR,REWARDS_CLAIM_ERR err
     class OK,OK_PROUD ok
 ```
@@ -524,10 +605,10 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    START(["Перший запуск: автор відкриває CRM"]) --> WISHES["Мої бажання"]
+    START(["Перший запуск: після онбордингу"]) --> WISHES["Мої бажання"]
     REWARDS_IN(["Нагороди: «Додати з каталогу»"]) --> WISHES
     WISHES --> WISHES_FILTER(["Мої бажання: каталог за категоріями — розваги, цікаве, смаколики, речі, відпочинок"])
-    WISHES -->|пропустити| LOGIN(["Дошка: немає сесії — поле email"])
+    WISHES -->|пропустити| SIGNUP["Реєстрація"]
     WISHES_FILTER --> Q_PICK{"Є потрібне в каталозі?"}
     Q_PICK -->|так| WISHES_ADD(["Мої бажання: варіант у списку — ціну ставиш сам, CRM підказує ≈ N XP"])
     Q_PICK -->|ні| WISHES_OWN(["Мої бажання: дописати своє — назва і ціна в XP"])
@@ -540,17 +621,17 @@ flowchart TD
     WISHES_ERR -->|назад| WISHES
     Q_SAVE_W -->|так| WISHES_DONE(["Мої бажання: бажання збережено"])
     WISHES_DONE --> Q_FIRST{"Це перший запуск?"}
-    Q_FIRST -->|так| LOGIN
+    Q_FIRST -->|так| SIGNUP
     Q_FIRST -->|ні| REWARDS["Нагороди"]
-    LOGIN --> OK(("Job закрито: знаю, на що заробляю XP"))
+    SIGNUP --> OK(("Job закрито: знаю, на що заробляю XP"))
     REWARDS --> OK
 
     classDef screen fill:#E8F0FF,stroke:#3B6FE0,color:#111
     classDef state fill:#FFF6DA,stroke:#D9A400,color:#111
     classDef err fill:#FFE3E3,stroke:#D94141,color:#111
     classDef ok fill:#DDF7E3,stroke:#2E9E4F,color:#111
-    class WISHES,REWARDS screen
-    class START,REWARDS_IN,WISHES_FILTER,LOGIN,WISHES_ADD,WISHES_OWN,WISHES_DONE state
+    class WISHES,REWARDS,SIGNUP screen
+    class START,REWARDS_IN,WISHES_FILTER,WISHES_ADD,WISHES_OWN,WISHES_DONE state
     class WISHES_ERR err
     class OK ok
 ```
@@ -559,7 +640,7 @@ flowchart TD
 1. **Є потрібне в каталозі?** Якщо ні — дописати своє. Каталог і свої варіанти лягають в один список. Ціну в XP ставить автор, CRM підказує її за середнім XP на день.
 2. **Додати ще?** Повертає до каталогу з фільтрами.
 3. **Список бажань збережено?** — виходи «повторити» і «назад», чернетка не губиться.
-4. **Це перший запуск?** Так — далі вхід і робота. Ні — повернення в «Нагороди».
+4. **Це перший запуск?** Так — далі «Реєстрація» (flow «Перший запуск»). Ні — повернення в «Нагороди».
 
 **Стани:**
 
@@ -573,6 +654,45 @@ flowchart TD
 **Кінці:** список бажань є, і видно, на що заробляти XP. «Пропустити» теж веде далі, до входу: бажання можна додати пізніше з «Нагороди».
 
 **Гаманець XP.** Витрата — у flow J11: «Отримання пройшло?» → так → XP списано з гаманця. Ті самі XP на іншу нагороду вже не підуть. «Зароблено всього» і рівень від витрат не зменшуються.
+
+**Тупиків немає.**
+
+---
+
+## Настрій дня — відкладено
+
+Рішення автора 2026-12-03: настрій — окремий крок після входу, а не стан Дошки. Ідея була міняти вигляд CRM під настрій, але поки автор не впевнений, що це знадобиться. Flow збережено як можливий; у маршрут «Перший запуск» → Дошка він зараз **не входить**, сторінки в навігаторі позначено «відкладено».
+
+```mermaid
+flowchart TD
+    START(["Вхід виконано, настрій на сьогодні не вибрано"]) --> MOOD["Настрій дня"]
+    MOOD --> Q_MOOD_PICK{"Вибрав настрій?"}
+    Q_MOOD_PICK -->|ні, пропустив| MOOD_SKIP(["Настрій дня: пропущено — звичайний план"])
+    MOOD_SKIP --> BOARD["Дошка"]
+    Q_MOOD_PICK -->|так| Q_MOOD_SAVED{"Настрій збережено?"}
+    Q_MOOD_SAVED -->|ні| MOOD_ERR(["Настрій дня: error — настрій не збережено, тема стандартна"])
+    MOOD_ERR -->|повторити| MOOD
+    MOOD_ERR -->|далі| BOARD
+    Q_MOOD_SAVED -->|так| MOOD_PLAN(["Настрій дня: тема і план під настрій — задачі за XP, перенесене вчора першим"])
+    MOOD_PLAN --> BOARD
+    BOARD --> OK(("Job закрито: план під мій стан, рухаюсь і не вигораю"))
+
+    classDef screen fill:#E8F0FF,stroke:#3B6FE0,color:#111
+    classDef state fill:#FFF6DA,stroke:#D9A400,color:#111
+    classDef err fill:#FFE3E3,stroke:#D94141,color:#111
+    classDef ok fill:#DDF7E3,stroke:#2E9E4F,color:#111
+    class MOOD,BOARD screen
+    class START,MOOD_SKIP,MOOD_PLAN state
+    class MOOD_ERR err
+    class OK ok
+```
+
+**Розвилки:**
+1. **Вибрав настрій?** — можна пропустити: звичайний план.
+2. **Настрій збережено?** — СТ-5: «повторити» або «далі» зі стандартною темою.
+
+**Кінці:**
+- **Успіх:** тема і план під настрій, або звичайний план після пропуску.
 
 **Тупиків немає.**
 

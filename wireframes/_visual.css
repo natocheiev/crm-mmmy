@@ -601,3 +601,15 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .toasts .toast-text b { line-height: var(--line-height-body); }
 /* Скло (Figma Glass): розмиття того, що під плашкою, і світлий край з лівого верхнього кута. Заломлення й дисперсію Figma CSS не відтворює. */
 .toasts-pill, .toasts .toast { -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); box-shadow: var(--glass-light), var(--shadow-raised); }
+
+/* Блиск скла при наведенні (автор 2026-12-04): світла пляма й світлий край ідуть за курсором, як на склі macOS.
+   Координати --mx / --my ставить Kit.glass. */
+.toasts-pill { position: relative; } /* сповіщення вже позиціоновані стосом */
+.toasts-pill, .toasts .toast { isolation: isolate; } /* блиск (z-index −1) — над тлом плашки, але під текстом */
+.toasts-pill::after, .toasts .toast::after { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--border-width-hairline)); border: var(--border-width-hairline) solid transparent; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity var(--duration-menu) var(--ease-out);
+  background: radial-gradient(var(--glass-shine-size) circle at var(--mx, 50%) var(--my, 0%), var(--glass-shine), transparent 70%) padding-box, radial-gradient(var(--glass-shine-size) circle at var(--mx, 50%) var(--my, 0%), var(--glass-shine-rim), transparent 60%) border-box; }
+.toasts-pill:hover::after, .toasts .toast:not(.is-behind):hover::after { opacity: 1; }
+.toasts .toast.is-behind::after { opacity: 0; }
+/* Притінок під стосом: справа, від верху екрана до кінця сповіщень, м'яко сходить ліворуч і донизу */
+.toasts::before { content: ""; position: absolute; z-index: -1; top: calc(-1 * var(--toast-top)); right: calc(-1 * var(--toast-offset)); bottom: calc(-1 * var(--space-10)); left: calc(-1 * var(--space-16)); pointer-events: none; background: radial-gradient(farthest-side at 100% 0%, var(--color-scrim-toasts), transparent) , linear-gradient(to left, var(--color-scrim-toasts), transparent); -webkit-mask: linear-gradient(to bottom, #000 calc(100% - var(--space-10)), transparent), linear-gradient(to right, transparent, #000 var(--space-16)); -webkit-mask-composite: source-in; mask: linear-gradient(to bottom, #000 calc(100% - var(--space-10)), transparent) intersect, linear-gradient(to right, transparent, #000 var(--space-16)); }
+@media (prefers-reduced-motion: reduce) { .toasts-pill::after, .toasts .toast::after { transition: none; } }

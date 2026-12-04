@@ -336,7 +336,17 @@
       '<rect x="' + e + '" y="' + e + '" width="' + Math.max(0, w - 2 * e) + '" height="' + Math.max(0, h - 2 * e) + '" rx="' + Math.max(0, r - e) + '" fill="hsl(0 0% 50% / 0.95)" style="filter:blur(' + Math.round(e / 2) + 'px)"/>' +
       "</svg>");
   }
+  function shine(el) {
+    if (el.dataset.shine) return;
+    el.dataset.shine = "1";
+    el.addEventListener("pointermove", function (e) {
+      var b = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (e.clientX - b.left) + "px");
+      el.style.setProperty("--my", (e.clientY - b.top) + "px");
+    });
+  }
   function glass(el) {
+    shine(el);
     if (!chromium || lessGlass || el.dataset.glass) return;
     if (!glassSvg) {
       glassSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");

@@ -144,6 +144,7 @@
       scrim.setAttribute("aria-hidden", "true");
       section.prepend(scrim);
     }
+    if (typeof scrimFilter === "function") scrimFilter(section.querySelector(".toasts-scrim"));
     var stack = section.querySelector(".toasts-list") || section;
     if (stack.classList.contains("is-stack")) return;
     var root = getComputedStyle(document.documentElement);
@@ -393,6 +394,56 @@
       el.style.setProperty("backdrop-filter", "url(#" + id + ") saturate(var(--liquid-saturate))");
     }
     el.classList.add("is-liquid");
+    draw();
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(el);
+  }
+
+  /* Розмитий притінок під стосом без різкого краю. Маску на backdrop-filter Chrome не застосовує (край виходить прямокутником),
+     тому в Chromium розмиття, притінок і м'який край ліворуч і знизу рахує SVG-фільтр: розмита копія фону
+     накладається на незмінений фон через градієнтну маску всередині фільтра. Деінде лишається CSS-варіант з kit.css. */
+  function scrimFilter(el) {
+    if (!chromium || el.dataset.glass) return;
+    if (!glassSvg) {
+      glassSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      glassSvg.setAttribute("aria-hidden", "true");
+      glassSvg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+      document.body.appendChild(glassSvg);
+    }
+    var id = "kit-scrim-" + (++glassN);
+    el.dataset.glass = id;
+    var f = document.createElementNS("http://www.w3.org/2000/svg", "filter");
+    f.id = id;
+    glassSvg.appendChild(f);
+    var last = "";
+    function draw() {
+      var w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+      if (!w || !h) return;
+      var key = w + "x" + h;
+      if (key === last) return;
+      last = key;
+      var fade = px("--scrim-fade", 96), blur = px("--scrim-blur", 24);
+      var dim = 1 - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scrim-dim")) || 0.06);
+      var fx = Math.min(1, fade / w), fy = Math.max(0, 1 - fade / h);
+      var mask = "data:image/svg+xml," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">' +
+        '<defs><linearGradient id="x" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="' + fx + '" stop-color="#fff"/></linearGradient>' +
+        '<linearGradient id="y" x1="0" x2="0" y1="0" y2="1"><stop offset="' + fy + '" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+        '<mask id="m"><rect width="' + w + '" height="' + h + '" fill="url(#y)"/></mask></defs>' +
+        '<rect width="' + w + '" height="' + h + '" fill="url(#x)" mask="url(#m)"/></svg>');
+      f.setAttribute("x", "0"); f.setAttribute("y", "0"); f.setAttribute("width", w); f.setAttribute("height", h);
+      f.setAttribute("filterUnits", "userSpaceOnUse");
+      f.setAttribute("color-interpolation-filters", "sRGB");
+      f.innerHTML =
+        '<feGaussianBlur in="SourceGraphic" stdDeviation="' + blur + '" edgeMode="duplicate" result="b"/>' +
+        '<feColorMatrix in="b" type="matrix" values="' + dim + ' 0 0 0 0  0 ' + dim + ' 0 0 0  0 0 ' + dim + ' 0 0  0 0 0 1 0" result="bd"/>' +
+        '<feImage x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" href="' + mask + '" result="m"/>' +
+        '<feComposite in="bd" in2="m" operator="in" result="bm"/>' +
+        '<feComposite in="bm" in2="SourceGraphic" operator="over"/>';
+      el.style.setProperty("background", "none");
+      el.style.setProperty("-webkit-mask", "none");
+      el.style.setProperty("mask", "none");
+      el.style.setProperty("backdrop-filter", "url(#" + id + ")");
+    }
     draw();
     if (window.ResizeObserver) new ResizeObserver(draw).observe(el);
   }

@@ -271,6 +271,28 @@
   --duration-snackbar: 5000ms;      /* «Перенесено… · Скасувати» зникає саме */
   --duration-spin: 900ms;           /* коло «Синхронізую з Trello…» */
 
+  /* ——— Кіт (design-system/kit.css, 2026-12-04): розміри з каркаса вайрфреймів, яких ще не було в токенах ——— */
+  --nav-width: 88px;                /* вузька рейка навігації */
+  --nav-width-wide: 240px;          /* широка рейка з підписами */
+  --nav-padding-y: 20px;
+  --nav-padding-x: 14px;
+  --header-padding-top: 28px;       /* шапка: 28 згори, 24 з боків, 8 знизу (макет Figma) */
+  --logo-size: 44px;                /* логотип у навігації */
+  --logo-size-sm: 36px;             /* логотип у шапці першого запуску */
+  --badge-padding-x: 6px;           /* бейдж лічильника на колі навігації */
+  --skeleton-card-height: 76px;     /* заглушка картки */
+  --skeleton-preview-height: 120px; /* заглушка прев'ю (скрін похвали) */
+  --skeleton-field-height: 36px;    /* заглушка поля */
+  --skeleton-button-width: 120px;
+  --skeleton-chip-width: 140px;
+  --progress-height: 8px;           /* смуга прогресу нагороди */
+  --progress-thin-height: 4px;      /* смуга кроків першого запуску */
+  --skeleton-line-short: 60%;       /* коротший рядок-заглушка */
+  --line-height-none: 1;            /* ключове число впритул до підпису */
+  --rotate-full: 1turn;             /* оберт кола синхронізації */
+  --z-decor: -1;                    /* фігура-декор під вмістом зони й картки */
+  --z-toast: 20;                    /* стос сповіщень над вмістом */
+
   /* ——— Іконки: coolicons (design-system/icons.css), у колі ——— */
   --icon-size-sm: 16px;
   --icon-size-md: 20px;

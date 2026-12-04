@@ -2,3 +2,6 @@ node_modules/
 
 # Референси мудборду: чужі концепти, лише локально (research/moodboard.md)
 research/moodboard/
+
+# Ключі (OpenAI gpt-image тощо): лише локально
+.env

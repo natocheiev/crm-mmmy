@@ -44,6 +44,12 @@ window.NAV_TREE = [
     ],
   },
   {
+    branch: "Дизайн-система",
+    items: [
+      { title: "Кіт компонентів", href: "design-system/docs/index.html" },
+    ],
+  },
+  {
     branch: "Екрани",
     items: [
       {

@@ -1,0 +1,358 @@
+/*
+  CRM-MMMY — кіт компонентів, напрям «Фігури» (урок 7, 2026-12-04).
+  Склад — design-system/inventory.md: компонент, що стоїть на двох і більше екранах.
+  Вітрина — design-system/docs/index.html.
+
+  Правила кіта:
+  — значення лише через змінні design-system/tokens.css (іконки — design-system/icons.css);
+  — кіт плаский: один файл, класи компонентів, без рівнів токенів (рівні — урок 8);
+  — каркас вайрфреймів і рамка .device сюди не входять — вони в wireframes/_frame.css;
+  — стани взаємодії (hover, focus-visible, disabled) — урок 9, тут їх немає;
+  — шапка і навігація мають ту саму розмітку, що у вайрфреймах; інші компоненти — один API на всі назви
+    (відповідність старих назв — inventory.md, колонка «У вайрфреймах»).
+  Статус ніколи не лише кольором: поруч текст або іконка.
+*/
+
+/* ========== 0. Службове ========== */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* група: колір, глибший тон, іконка — для картки, тегу, чипа, частки смуги XP */
+[data-group="genesis"]  { --g: var(--color-group-genesis);  --g-deep: var(--color-group-genesis-deep);  --ico: var(--icon-suitcase); }
+[data-group="monolead"] { --g: var(--color-group-monolead); --g-deep: var(--color-group-monolead-deep); --ico: var(--icon-chat-circle-dots); }
+[data-group="personal"] { --g: var(--color-group-personal); --g-deep: var(--color-group-personal-deep); --ico: var(--icon-house-01); }
+
+/* ========== 1. Іконка ==========
+   <span class="icon icon-star" aria-hidden="true"></span>; колір — колір тексту */
+.icon { display: inline-block; flex: none; width: var(--icon-size-md); height: var(--icon-size-md); background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; vertical-align: middle; }
+.icon.icon-sm { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.icon.icon-lg { width: var(--icon-size-lg); height: var(--icon-size-lg); }
+.icon-add-plus-circle { --ico: var(--icon-add-plus-circle); } .icon-calendar-days { --ico: var(--icon-calendar-days); }
+.icon-caret-down-sm { --ico: var(--icon-caret-down-sm); } .icon-caret-right-sm { --ico: var(--icon-caret-right-sm); }
+.icon-caret-up-sm { --ico: var(--icon-caret-up-sm); } .icon-chat-circle-dots { --ico: var(--icon-chat-circle-dots); }
+.icon-chevron-down { --ico: var(--icon-chevron-down); } .icon-circle-check { --ico: var(--icon-circle-check); }
+.icon-circle-warning { --ico: var(--icon-circle-warning); } .icon-circle { --ico: var(--icon-circle); }
+.icon-close-md { --ico: var(--icon-close-md); } .icon-cloud-off { --ico: var(--icon-cloud-off); }
+.icon-download { --ico: var(--icon-download); } .icon-gift { --ico: var(--icon-gift); }
+.icon-house-01 { --ico: var(--icon-house-01); } .icon-link { --ico: var(--icon-link); }
+.icon-moving-desk { --ico: var(--icon-moving-desk); } .icon-pause { --ico: var(--icon-pause); }
+.icon-play { --ico: var(--icon-play); } .icon-search-magnifying-glass { --ico: var(--icon-search-magnifying-glass); }
+.icon-star { --ico: var(--icon-star); } .icon-suitcase { --ico: var(--icon-suitcase); }
+.icon-swatches-palette { --ico: var(--icon-swatches-palette); } .icon-triangle-warning { --ico: var(--icon-triangle-warning); }
+
+/* ========== 2. Логотип ========== */
+.logo-mark { display: block; flex: none; width: var(--logo-size); height: var(--logo-size); border-radius: var(--radius-sm); }
+
+/* ========== 3. Текст ========== */
+.muted { color: var(--color-text-muted); }
+.hint { margin: 0; font-family: var(--font-body); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.lead { margin: 0; font-family: var(--font-body); font-size: var(--font-size-md); line-height: var(--line-height-body); color: var(--color-text-muted); }
+.note { margin: 0; font-family: var(--font-body); font-size: var(--font-size-sm); color: var(--color-text); }
+
+/* ========== 4. Навігація — розмітка як у вайрфреймах; широка рейка — html.nav-wide або обгортка .nav-wide ========== */
+.app-nav { box-sizing: border-box; width: var(--nav-width); min-height: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding: var(--nav-padding-y) var(--nav-padding-x); background: transparent; color: var(--color-text); font-family: var(--font-body); }
+.app-nav ul { margin: 0; padding: 0; list-style: none; }
+.app-nav a { color: var(--color-text); text-decoration: none; }
+.nav-top { display: grid; justify-items: center; gap: var(--space-4); width: 100%; }
+.nav-logo { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-weight: var(--font-weight-medium); }
+.nav-text { display: none; font-size: var(--font-size-md); }
+.nav-toggle { width: auto; height: auto; display: inline-flex; align-items: center; gap: 0; padding: 0 0 0 var(--space-1); border: var(--space-1) solid transparent; border-radius: var(--radius-pill); background: var(--color-primary) padding-box; color: var(--color-on-primary); font: inherit; cursor: pointer; --ico: var(--icon-caret-right-sm); }
+.nav-toggle-mark { flex: none; width: var(--nav-toggle-mark-width); height: var(--nav-toggle-mark-height); background: currentColor; -webkit-mask: var(--nav-toggle-mark) center / contain no-repeat; mask: var(--nav-toggle-mark) center / contain no-repeat; }
+.nav-toggle::after { content: ""; flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.nav-items, .nav-bottom { display: grid; gap: var(--space-2); justify-items: center; width: 100%; }
+.nav-items { margin-top: auto; margin-bottom: auto; }
+.nav-items li, .nav-bottom li { width: 100%; display: grid; justify-items: center; }
+.nav-items a, .nav-bottom a { position: relative; width: var(--space-12); height: var(--space-12); display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--color-nav-item); color: var(--color-on-primary); }
+.nav-items a::before, .nav-bottom a::before { content: ""; flex: none; width: var(--icon-size-md); height: var(--icon-size-md); background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.nav-items a[aria-current="page"], .nav-bottom a[aria-current="page"] { background: var(--color-nav-active); color: var(--color-text); }
+.nav-items a.nav-add { background: var(--color-primary); color: var(--color-on-primary); --ico: var(--icon-add-plus-circle); }
+.nav-items a.nav-add::before { width: var(--icon-size-lg); height: var(--icon-size-lg); }
+.app-nav a[data-key="board"] { --ico: var(--icon-moving-desk); }
+.app-nav a[data-key="inbox"] { --ico: var(--icon-download); }
+.app-nav a[data-key="day"] { --ico: var(--icon-calendar-days); }
+.app-nav a[data-key="rewards"] { --ico: var(--icon-gift); }
+.app-nav a[data-key="sources"] { --ico: var(--icon-link); }
+.app-nav a[data-key="theme"] { --ico: var(--icon-swatches-palette); }
+/* бейдж лічильника */
+.app-nav .count { position: absolute; top: calc(var(--space-1) * -1); right: calc(var(--space-2) * -1); min-width: var(--icon-size-lg); height: var(--icon-size-lg); padding: 0 var(--badge-padding-x); box-sizing: border-box; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--color-badge); color: var(--color-on-badge); font-family: var(--font-num-table-family); font-size: var(--font-size-xs); font-weight: var(--font-num-table-weight); font-variant-numeric: var(--font-num-table-variant); }
+.app-nav a[data-key="rewards"] .count { display: none; }
+/* широка рейка: ті самі кола, підпис поруч; логотип без назви; загогулина рожева */
+:is(html.nav-wide, .nav-wide) .app-nav { width: var(--nav-width-wide); align-items: stretch; }
+:is(html.nav-wide, .nav-wide) .nav-top { grid-template-columns: auto; justify-items: start; align-items: center; }
+:is(html.nav-wide, .nav-wide) .nav-toggle { color: var(--color-nav-active); }
+:is(html.nav-wide, .nav-wide) .nav-toggle::after { transform: scaleX(-1); }
+:is(html.nav-wide, .nav-wide) :is(.nav-items, .nav-bottom), :is(html.nav-wide, .nav-wide) :is(.nav-items, .nav-bottom) li { justify-items: stretch; }
+:is(html.nav-wide, .nav-wide) .nav-text { display: inline; color: var(--color-text); white-space: nowrap; }
+:is(html.nav-wide, .nav-wide) :is(.nav-logo, .nav-toggle) .nav-text { display: none; }
+:is(html.nav-wide, .nav-wide) :is(.nav-items, .nav-bottom) a { --circle: var(--color-nav-item); --ink: var(--color-on-primary); display: flex; align-items: center; justify-content: flex-start; gap: var(--space-4); width: auto; height: var(--space-12); padding: 0; background: transparent; color: var(--color-text); font-weight: var(--font-weight-semibold); font-size: var(--font-size-count); }
+:is(html.nav-wide, .nav-wide) :is(.nav-items, .nav-bottom) a[aria-current="page"] { --circle: var(--color-nav-active); --ink: var(--color-text); background: transparent; }
+:is(html.nav-wide, .nav-wide) .nav-items a.nav-add { --circle: var(--color-primary); background: transparent; color: var(--color-text); }
+:is(html.nav-wide, .nav-wide) :is(.nav-items, .nav-bottom) a::before { width: var(--space-12); height: var(--space-12); border-radius: var(--radius-pill); background: var(--circle); -webkit-mask: none; mask: none; }
+:is(html.nav-wide, .nav-wide) :is(.nav-items, .nav-bottom) a::after { content: ""; position: absolute; left: calc((var(--space-12) - var(--icon-size-md)) / 2); top: calc((var(--space-12) - var(--icon-size-md)) / 2); width: var(--icon-size-md); height: var(--icon-size-md); background: var(--ink); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+:is(html.nav-wide, .nav-wide) .nav-items a.nav-add::after { left: calc((var(--space-12) - var(--icon-size-lg)) / 2); top: calc((var(--space-12) - var(--icon-size-lg)) / 2); width: var(--icon-size-lg); height: var(--icon-size-lg); }
+:is(html.nav-wide, .nav-wide) .app-nav .count { position: static; margin-left: auto; height: auto; padding: 0 var(--space-2); background: var(--color-primary); color: var(--color-on-primary-muted); font-family: var(--font-body); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); }
+:is(html.nav-wide, .nav-wide) .app-nav a[data-key="rewards"] .count { display: inline; background: transparent; color: var(--color-text); font-size: var(--font-size-body); padding: 0; }
+
+/* ========== 5. Шапка — розмітка як у вайрфреймах ==========
+   Варіанти: з фільтром груп і пошуком (Дошка), з фільтром (Підсумок дня), з вкладками (Мотивація), з назвою екрана. */
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-10); padding: var(--header-padding-top) var(--space-6) var(--space-2); font-family: var(--font-body); color: var(--color-text); }
+.app-header h1 { margin: 0; font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-2xl); line-height: var(--line-height-tight); }
+.app-header .row { display: flex; flex: none; flex-wrap: nowrap; align-items: center; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.app-header .today { margin: 0; padding: 0; border: 0; background: none; color: var(--color-text); font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-xl); line-height: var(--line-height-tight); white-space: nowrap; }
+.today-toggle { display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; --ico: var(--icon-caret-up-sm); }
+.today-toggle[aria-expanded="false"] { --ico: var(--icon-caret-down-sm); }
+.today-toggle::after { content: ""; flex: none; width: var(--icon-size-lg); height: var(--icon-size-lg); background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+/* пошук: рожева кругла кнопка впритул до чипів; відкритий — поле до дати */
+.search { display: flex; align-items: center; gap: var(--space-2); min-width: 0; border-radius: var(--radius-pill); }
+.app-header-filters .row + .search { margin-left: calc(var(--space-2) - var(--space-10)); margin-right: auto; }
+.search-btn { display: inline-grid; place-items: center; padding: var(--space-2); border: var(--border-width-hairline) solid var(--color-search); border-radius: var(--radius-pill); background: var(--color-search); color: var(--color-text); cursor: pointer; --ico: var(--icon-search-magnifying-glass); }
+.search-btn::before { content: ""; width: var(--icon-size-md); height: var(--icon-size-md); background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.search.is-open { flex: 1 1 0; margin-right: 0; padding: var(--space-2); background: var(--color-search-field); border: var(--border-width-hairline) solid var(--color-search-line); }
+.search.is-open .search-btn { padding: 0; background: transparent; border-color: transparent; }
+.search-input { -webkit-appearance: none; appearance: none; flex: 1 1 0; width: 0; min-width: 0; height: var(--icon-size-md); padding: 0 var(--space-2); border: 0; border-radius: 0; background: transparent; color: var(--color-text); caret-color: var(--color-text-muted); font-family: var(--font-body); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
+.search-input::-webkit-search-cancel-button { display: none; }
+
+/* ========== 6. Шапка і підвал першого запуску ========== */
+.fr-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-5) var(--space-8); font-family: var(--font-body); }
+.fr-top a, .fr-top p { margin: 0; font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); color: var(--color-text); }
+.fr-brand { display: flex; align-items: center; gap: var(--space-2); text-decoration: none; }
+.fr-brand .logo-mark { width: var(--logo-size-sm); height: var(--logo-size-sm); }
+.fr-foot { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-8); font-family: var(--font-body); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.fr-foot p { margin: 0; }
+.fr-foot ul { display: flex; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.fr-foot a { color: var(--color-text-muted); }
+
+/* ========== 7. Кнопка ==========
+   .btn — контурна; .btn.primary — головна (одна на екрані); .btn.btn-block — на всю ширину (перший запуск);
+   .btn.btn-sm — на картці (у вайрфреймах: .card .btn). */
+.btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); border: var(--border-width) solid var(--color-text); border-radius: var(--radius-pill); background: transparent; color: var(--color-text); font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); line-height: var(--line-height-tight); text-decoration: none; cursor: pointer; }
+.btn.primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.btn.btn-block { display: flex; width: 100%; height: var(--space-12); padding: 0 var(--space-4); }
+.btn.btn-sm, .card .btn { justify-self: start; padding: var(--space-1) var(--space-3); font-size: var(--font-size-xs); }
+
+/* ========== 8. Чип і вкладки ==========
+   .chip — фільтр; вибраний — aria-pressed / aria-selected / aria-current. .tabs — ряд чипів-вкладок;
+   .tabs.tabs-sm — малі вкладки на плитці (графік). У вайрфреймах вкладки «Мотивації» — .mot-tabs з a.btn. */
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); border: var(--border-width-hairline) solid var(--color-chip-line); border-radius: var(--radius-pill); background: transparent; color: var(--color-text); font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); line-height: var(--line-height-tight); text-decoration: none; cursor: pointer; }
+.chip[data-group]::before { content: ""; flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.chip:is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.tabs, .mot-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.mot-tabs a.btn { padding: var(--space-2) var(--space-4); border: var(--border-width-hairline) solid var(--color-chip-line); }
+.mot-tabs a.btn[aria-current="page"] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.tabs.tabs-sm { gap: var(--space-1); }
+.tabs.tabs-sm .chip { padding: var(--space-1) var(--space-3); font-size: var(--font-size-xs); background: var(--color-tile); border-color: var(--color-tile); }
+.tabs.tabs-sm .chip:is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+
+/* ========== 9. Тег ==========
+   .tag — пігулка на плитці; .tag[data-group] — залита кольором групи з іконкою;
+   .tag-group — іконка групи, що навколо (на картці); на залитій картці теги білі. */
+.tag { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--color-tile); color: var(--color-text); font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-xs); line-height: var(--line-height-tight); white-space: nowrap; }
+.tag[data-group] { background: var(--g); color: var(--color-on-group); }
+.tag[data-group]::before, .tag-group::before { content: ""; flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.tag-group { padding-left: var(--space-2); }
+.card[data-group] .tag { background: var(--color-pill-on-group); color: var(--color-text); }
+
+/* ========== 10. XP ========== */
+.xp { flex: none; font-family: var(--font-num-table-family); font-weight: var(--font-num-table-weight); font-size: var(--font-num-table-size); font-variant-numeric: var(--font-num-table-variant); color: var(--color-text); white-space: nowrap; }
+
+/* ========== 11. Картка ==========
+   .card — світла картка (нагорода, похвала, ачівка); .card[data-group] — картка задачі, залита кольором групи
+   з фігурою глибшого тону. Будова картки задачі: .card-head (теги + XP) → назва → кнопка чи примітка. */
+.card { position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; display: grid; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-card); corner-shape: squircle; background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-card); font-family: var(--font-body); font-size: var(--font-size-md); line-height: var(--line-height-body); }
+.card > * { margin: 0; }
+.card :is(h3, h4) { margin: 0; font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
+.card :is(h3, h4) a { color: inherit; text-decoration: none; }
+.card .meta { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; }
+.card[data-group] { background: var(--g); color: var(--color-on-group); }
+.card[data-group]::before { content: ""; position: absolute; z-index: var(--z-decor); pointer-events: none; background: var(--g-deep); }
+.card[data-group="genesis"]::before { right: var(--decor-card-genesis-right); top: var(--decor-card-genesis-top); width: var(--decor-card-genesis-size); height: var(--decor-card-genesis-size); -webkit-mask: var(--decor-flower) center / contain no-repeat; mask: var(--decor-flower) center / contain no-repeat; transform: rotate(var(--decor-card-genesis-rotate)); }
+.card[data-group="monolead"]::before { right: var(--decor-card-monolead-right); top: var(--decor-card-monolead-top); width: var(--decor-card-monolead-size); height: var(--decor-card-monolead-size); -webkit-mask: var(--decor-plus) center / contain no-repeat; mask: var(--decor-plus) center / contain no-repeat; transform: rotate(var(--decor-card-monolead-rotate)); }
+.card[data-group="personal"]::before { right: var(--decor-card-personal-right); top: var(--decor-card-personal-top); width: var(--decor-card-personal-width); height: var(--decor-card-personal-height); -webkit-mask: var(--decor-heart) center / contain no-repeat; mask: var(--decor-heart) center / contain no-repeat; transform: rotate(var(--decor-card-personal-rotate)); }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.card .xp { opacity: var(--opacity-xp); }
+/* позначка стану на картці: слово + іконка */
+.card-status { display: inline-flex; align-items: center; gap: var(--space-2); }
+.card-status::before { content: ""; flex: none; box-sizing: border-box; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--status-icon) center / contain no-repeat; mask: var(--status-icon) center / contain no-repeat; }
+.card-status[data-status="waiting"] { --status-icon: var(--icon-circle); }
+.card-status[data-status="pending"] { --status-icon: var(--icon-cloud-off); }
+.card-status[data-status="sync"]::before { -webkit-mask: none; mask: none; background: none; border: var(--border-width-strong) solid currentColor; border-top-color: transparent; border-radius: var(--radius-pill); animation: kit-spin var(--duration-spin) linear infinite; }
+
+/* ========== 12. Зона ==========
+   .zone — плитка зони; колір — модифікатор зони; .zone-head — заголовок з дією; data-state="empty-*|error" — стан;
+   .zone.zone-state — панель стану на сірих екранах (кроки сценарію всередині екрана). */
+.zone { position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5); border: 0; border-radius: var(--radius-tile); corner-shape: squircle; background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-card); font-family: var(--font-body); font-size: var(--font-size-md); line-height: var(--line-height-body); }
+.zone > * { margin-top: 0; margin-bottom: 0; }
+.zone h2 { margin: 0; font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-xl); line-height: var(--line-height-tight); }
+.zone-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.zone a:not(.btn) { color: inherit; text-underline-offset: var(--link-underline-offset); }
+/* «Вхідне»: заголовок-число і стан джерел в один ряд */
+.incoming-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); flex-wrap: nowrap; }
+.incoming-head > .stat { flex: 1 1 0; min-width: 0; }
+.incoming-head > .sync-pairs { flex: 1 1 0; min-width: 0; justify-content: space-between; }
+.zone-incoming::before, .zone-incoming::after, .zone-done::before, .zone-done::after, .zone-timer::before, .zone-today::before, .zone-time::before { content: ""; position: absolute; z-index: var(--z-decor); pointer-events: none; }
+.zone-incoming { background: var(--color-accent); color: var(--color-on-accent); --rest-hatch: var(--color-rest-hatch-olive); --rest-line: var(--color-rest-line-olive); }
+.zone-incoming .muted { color: inherit; font-size: var(--font-size-body); line-height: var(--line-height-tight); }
+.zone-incoming::before, .zone-incoming::after, .zone-done::before, .zone-done::after { width: var(--decor-incoming-size); height: var(--decor-incoming-size); background: var(--color-accent-deep); -webkit-mask: var(--decor-flower) center / contain no-repeat; mask: var(--decor-flower) center / contain no-repeat; transform: rotate(var(--decor-incoming-rotate)); }
+.zone-incoming::before { right: var(--decor-incoming-right); top: var(--decor-incoming-top); }
+.zone-incoming::after { left: var(--decor-incoming-2-left); top: var(--decor-incoming-2-top); }
+.zone-timer { background: var(--color-zone-timer); gap: var(--space-3); }
+.zone-timer::before { left: var(--decor-timer-left); top: var(--decor-timer-top); width: var(--decor-timer-width); height: var(--decor-timer-height); background: var(--color-zone-timer-deep); -webkit-mask: var(--decor-heart) center / contain no-repeat; mask: var(--decor-heart) center / contain no-repeat; transform: rotate(var(--decor-timer-rotate)); }
+.zone-today { background: var(--color-zone-today); gap: var(--space-3); --rest-hatch: var(--color-rest-hatch-yellow); --rest-line: var(--color-rest-line-yellow); }
+.zone-today::before { left: var(--decor-today-left); top: var(--decor-today-top); width: var(--decor-today-size); height: var(--decor-today-size); background: var(--color-zone-today-deep); -webkit-mask: var(--decor-plus) center / contain no-repeat; mask: var(--decor-plus) center / contain no-repeat; transform: rotate(var(--decor-today-rotate)); }
+.zone-done { background: var(--color-zone-today); color: var(--color-text); --rest-hatch: var(--color-rest-hatch-yellow); --rest-line: var(--color-rest-line-yellow); }
+.zone-done::before, .zone-done::after { background: var(--color-zone-today-deep); }
+.zone-done::before { right: var(--decor-done-right); top: var(--decor-done-top); }
+.zone-done::after { left: var(--decor-done-2-left); top: var(--decor-done-2-top); }
+.zone-time { background: var(--color-zone-time); color: var(--color-text); gap: var(--space-3); --rest-hatch: var(--color-rest-hatch-olive); --rest-line: var(--color-rest-line-olive); }
+.zone-time::before { left: var(--decor-today-left); top: var(--decor-today-top); width: var(--decor-today-size); height: var(--decor-today-size); background: var(--color-zone-time-deep); -webkit-mask: var(--decor-plus) center / contain no-repeat; mask: var(--decor-plus) center / contain no-repeat; transform: rotate(var(--decor-today-rotate)); }
+.zone-toy { background: transparent; box-shadow: var(--shadow-none); border: var(--border-width-hairline) solid var(--color-border); }
+.zone-plan { background: var(--color-column); border-radius: var(--radius-column); box-shadow: var(--shadow-none); }
+/* стани зони: світла плитка без фігури, у заголовку іконка стану */
+.zone[data-state] { background: var(--color-surface); color: var(--color-text); --sync-ring: var(--color-surface); }
+.zone[data-state]::before, .zone[data-state]::after { display: none; }
+.zone[data-state] h2 { display: flex; align-items: center; gap: var(--space-2); }
+.zone[data-state] h2::before { content: ""; flex: none; width: var(--icon-size-md); height: var(--icon-size-md); background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.zone[data-state="error"]:not(:has(.alert)) h2 { color: var(--color-error-text); --ico: var(--icon-circle-warning); }
+.zone[data-state="error"]:has(.alert) h2::before { display: none; }
+.zone[data-state="empty-today"] h2 { --ico: var(--icon-star); }
+.zone[data-state="empty-sources"] h2 { --ico: var(--icon-link); }
+.zone.zone-state { border: var(--border-width) solid var(--color-border-strong); box-shadow: var(--shadow-none); }
+
+/* ========== 13. Ключове число і плитки чисел ========== */
+.stat { display: flex; align-items: center; gap: var(--space-3); flex-wrap: nowrap; margin: 0; }
+.stat-num { font-family: var(--font-num-key-family); font-weight: var(--font-num-key-weight); font-size: var(--font-num-key-size); line-height: var(--line-height-none); letter-spacing: var(--font-num-key-tracking); font-variant-numeric: var(--font-num-key-variant); }
+.stat-label { flex: 1 1 0; min-width: 0; font-family: var(--font-display); font-weight: var(--font-weight-semibold); font-size: var(--font-size-lead); line-height: var(--line-height-tight); color: inherit; text-wrap: balance; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.stats > div { display: grid; gap: 0; padding: var(--space-3) calc(var(--space-3) + var(--border-width-strong)); border-radius: var(--radius-card); corner-shape: squircle; background: var(--color-tile); }
+.stats b { font-family: var(--font-num-key-family); font-weight: var(--font-num-key-weight); font-size: var(--font-size-2xl); line-height: var(--line-height-tight); letter-spacing: var(--font-num-key-tracking); font-variant-numeric: var(--font-num-key-variant); }
+.stats span { font-family: var(--font-body); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.stats sup.u { font-size: var(--font-size-xs); }
+.zone-today .stats > div { background: var(--color-zone-today-tile); }
+.zone-time .stats > div { background: var(--color-zone-time-tile); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-row-line); }
+
+/* ========== 14. Смуга XP ==========
+   частки — колір та іконка групи; на жовтій зоні — тони жовтого (.dark, .mid); залишок .rest — штрих і пунктир.
+   Ширина частки — .s1….s5 (пропорція з даних). */
+.seg { display: flex; gap: var(--space-1); margin: 0; }
+.seg > span { display: flex; align-items: center; min-width: 0; padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); color: var(--color-text); font-family: var(--font-body); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); white-space: nowrap; overflow: hidden; }
+.seg .s1 { flex: 1; } .seg .s2 { flex: 2; } .seg .s3 { flex: 3; } .seg .s4 { flex: 4; } .seg .s5 { flex: 5; }
+.seg [data-group] { gap: var(--space-1); background: var(--g); color: var(--color-on-group); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-text); }
+.seg [data-group]::before { content: ""; flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+:is(.zone-today, .zone-done) .seg .dark { color: var(--color-text); background: var(--color-zone-today); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-text); }
+:is(.zone-today, .zone-done) .seg .mid { color: var(--color-text); background: var(--color-zone-today-seg-2); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-zone-today-seg-2-line); }
+.seg .rest { background: repeating-linear-gradient(var(--pattern-rest-angle), var(--rest-hatch, var(--color-rest-hatch)) 0 var(--pattern-rest-stroke), transparent var(--pattern-rest-stroke) var(--pattern-rest-step)); box-shadow: none; border: var(--border-width-hairline) dashed var(--rest-line, var(--color-rest-line)); color: var(--color-text); }
+
+/* ========== 15. Стан джерел — «назва | час» внакладку, рамка кольору зони вирізає «укус» ========== */
+.sync-pairs { display: flex; flex-wrap: nowrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.sync-pair { display: inline-flex; flex-wrap: nowrap; align-items: center; color: var(--color-text); font-family: var(--font-body); }
+.sync-pair > span:not(.visually-hidden) { padding: var(--space-1) var(--space-3) var(--space-1) calc(var(--space-3) + var(--border-width-strong)); border: var(--border-width-strong) solid var(--sync-ring, var(--color-accent)); border-radius: var(--radius-pill); background: var(--status-source-connected-bg); color: var(--status-source-connected-text); font-size: var(--font-size-xs); line-height: var(--line-height-tight); white-space: nowrap; }
+.sync-pair .sp-name { padding-right: var(--space-3); font-weight: var(--font-weight-bold); }
+.sync-pair .sp-time { position: relative; margin-left: calc(var(--space-2) * -1); font-family: var(--font-num-table-family); font-weight: var(--font-num-table-weight); font-variant-numeric: var(--font-num-table-variant); }
+.sync-pair.is-error > span:not(.visually-hidden) { background: var(--status-source-error-bg); color: var(--status-source-error-text); }
+.sync-pair.is-off > span:not(.visually-hidden) { background: var(--status-source-off-bg); color: var(--status-source-off-text); }
+.sync-pair.is-wait .sp-time { color: var(--color-text-muted); }
+
+/* ========== 16. Чекліст (у вайрфреймах: .tw-list .tw-check на Дошці, .list з чекбоксами в Задачі) ========== */
+.checklist { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-family: var(--font-body); font-size: var(--font-size-md); color: var(--color-text); }
+.checklist label { display: flex; align-items: flex-start; gap: var(--space-2); }
+.checklist input { margin: var(--space-1) 0 0; accent-color: var(--color-primary); }
+.checklist label:has(input:checked) { text-decoration: line-through; }
+
+/* ========== 17. Поле і форма ========== */
+.form { display: grid; gap: var(--space-4); margin: 0; }
+.field { display: grid; gap: var(--space-1); margin: 0; font-family: var(--font-body); color: var(--color-text); }
+.field > label, .field > legend { font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); }
+fieldset.field { padding: var(--space-3) var(--space-4); border: var(--border-width-hairline) solid var(--color-border); border-radius: var(--radius-card); }
+fieldset.field > legend { padding: 0 var(--space-1); }
+fieldset.field > label:has(input) { display: flex; align-items: center; gap: var(--space-2); font-weight: var(--font-weight-regular); font-size: var(--font-size-md); }
+.field :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) { box-sizing: border-box; width: 100%; padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-input); background: var(--color-surface); color: var(--color-text); font-family: var(--font-body); font-size: var(--font-size-md); line-height: var(--line-height-body); }
+.field :is(input[type="radio"], input[type="checkbox"]) { accent-color: var(--color-primary); }
+.field.has-error :is(input, select, textarea) { border: var(--border-width-strong) solid var(--color-error-text); }
+.field .field-error { margin: 0; color: var(--color-error-text); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); }
+
+/* ========== 18. Помилка (у вайрфреймах: .error-text в застосунку, .alert у першому запуску) ========== */
+.alert { display: flex; align-items: flex-start; gap: var(--space-2); margin: 0; padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-card); background: var(--color-error); color: var(--color-text); box-shadow: inset 0 0 0 var(--border-width) var(--color-error-text); font-family: var(--font-body); font-size: var(--font-size-md); line-height: var(--line-height-body); text-align: left; }
+.alert::before { content: ""; flex: none; width: var(--icon-size-md); height: var(--icon-size-md); background: var(--color-error-text); -webkit-mask: var(--icon-triangle-warning) center / contain no-repeat; mask: var(--icon-triangle-warning) center / contain no-repeat; }
+.alert b { color: var(--color-error-text); font-weight: var(--font-weight-bold); }
+.alert > div > b:first-child { display: block; }
+
+/* ========== 19. Цитата (похвала) — плитка без бічної смуги ========== */
+.quote { margin: 0; padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-card); background: var(--color-tile); color: var(--color-text); font-family: var(--font-body); font-size: var(--font-size-md); }
+.zone-today .quote { background: var(--color-zone-today-tile); }
+.zone-time .quote { background: var(--color-zone-time-tile); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-row-line); }
+
+/* ========== 20. Таблиця — рядки-плитки ========== */
+.table { width: 100%; border-collapse: separate; border-spacing: 0 var(--space-2); background: transparent; font-family: var(--font-body); font-size: var(--font-size-md); color: var(--color-text); }
+.table th { padding: 0 var(--space-3); border: 0; text-align: left; color: var(--color-text-muted); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
+.table td { padding: var(--space-2) var(--space-3); border: 0; background: var(--color-tile); vertical-align: middle; font-family: var(--font-num-table-family); font-variant-numeric: var(--font-num-table-variant); }
+.table td:first-child { border-radius: var(--radius-card) 0 0 var(--radius-card); }
+.table td:last-child { border-radius: 0 var(--radius-card) var(--radius-card) 0; }
+.zone-done .table th { color: var(--color-text); }
+.zone-done .table td { background: var(--color-column); }
+.zone-plan .table td { background: var(--color-bg); }
+:is(.zone-done, .zone-plan) .table td { border-top: var(--border-width-hairline) solid var(--color-row-line); border-bottom: var(--border-width-hairline) solid var(--color-row-line); }
+:is(.zone-done, .zone-plan) .table td:first-child { border-left: var(--border-width-hairline) solid var(--color-row-line); }
+:is(.zone-done, .zone-plan) .table td:last-child { border-right: var(--border-width-hairline) solid var(--color-row-line); }
+.table select { padding: var(--space-1) var(--space-3); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-input); background: var(--color-surface); color: var(--color-text); font-family: var(--font-body); font-size: var(--font-size-sm); }
+
+/* ========== 21. Прогрес і кроки ==========
+   progress.progress — XP до нагороди (олива — «зароблено»); .progress.is-thin — смуга першого запуску;
+   .steps — кроки: пройдений — олива, поточний — чорний (aria-current="step"), наступні — плитка. */
+.progress { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: var(--progress-height); border: 0; border-radius: var(--radius-pill); overflow: hidden; background: var(--color-tile); color: var(--color-accent); }
+.progress::-webkit-progress-bar { background: var(--color-tile); }
+.progress::-webkit-progress-value { background: var(--color-accent); border-radius: var(--radius-pill); }
+.progress::-moz-progress-bar { background: var(--color-accent); border-radius: var(--radius-pill); }
+.progress.is-thin { height: var(--progress-thin-height); border-radius: 0; }
+.progress.is-thin::-webkit-progress-value { background: var(--color-primary); border-radius: 0; }
+.progress.is-thin::-moz-progress-bar { background: var(--color-primary); border-radius: 0; }
+.steps { display: flex; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-family: var(--font-body); }
+.steps li { flex: 1; padding: var(--space-2); border-radius: var(--radius-pill); background: var(--color-tile); color: var(--color-text-muted); text-align: center; font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
+.steps li.done { background: var(--color-accent); color: var(--color-on-accent); }
+.steps li[aria-current="step"] { background: var(--color-primary); color: var(--color-on-primary); }
+
+/* ========== 22. Розділювач «або» ========== */
+.or { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--color-text-muted); font-family: var(--font-body); font-size: var(--font-size-xs); }
+.or::before, .or::after { content: ""; flex: 1; height: var(--border-width-hairline); background: var(--color-border); }
+
+/* ========== 23. Заглушки завантаження ==========
+   .placeholder + форма: .ph-line (.short), .ph-card, .ph-button, .ph-field, .ph-preview, .ph-chip, .ph-logo, .ph-mark;
+   .spinner — коло очікування. Текст у заглушці — підпис сюжету для вайрфрейму. */
+.placeholder { display: block; box-sizing: border-box; margin: 0; border-radius: var(--radius-sm); background: var(--color-tile); color: var(--color-text-muted); font-family: var(--font-body); font-size: var(--font-size-xs); }
+.placeholder.ph-line { height: var(--space-3); margin: var(--space-2) 0; }
+.placeholder.ph-line.short { width: var(--skeleton-line-short); }
+.placeholder.ph-card { height: var(--skeleton-card-height); border-radius: var(--radius-card); }
+.placeholder.ph-button { width: var(--skeleton-button-width); height: var(--space-8); border-radius: var(--radius-pill); }
+.placeholder.ph-field { height: var(--skeleton-field-height); margin: var(--space-2) 0; border-radius: var(--radius-input); }
+.placeholder.ph-preview { min-height: var(--skeleton-preview-height); padding: var(--space-3); border-radius: var(--radius-card); }
+.placeholder.ph-chip { display: inline-block; width: var(--skeleton-chip-width); height: var(--space-8); border-radius: var(--radius-pill); }
+.placeholder.ph-logo { width: var(--icon-size-md); height: var(--icon-size-md); border-radius: var(--radius-pill); font-size: 0; }
+.placeholder.ph-mark { display: grid; place-items: center; width: var(--space-16); height: var(--space-16); border-radius: var(--radius-card); }
+.spinner { display: inline-block; flex: none; box-sizing: border-box; width: var(--icon-size-sm); height: var(--icon-size-sm); border: var(--border-width-strong) solid currentColor; border-top-color: transparent; border-radius: var(--radius-pill); animation: kit-spin var(--duration-spin) linear infinite; }
+
+/* ========== 24. Сповіщення — плашка вгорі праворуч; на Підсумку дня — рядок таблиці ========== */
+.toasts { position: absolute; top: var(--toast-offset); right: var(--toast-offset); z-index: var(--z-toast); width: var(--toast-width); display: grid; gap: var(--space-2); }
+.toast { position: relative; box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border: var(--border-width-hairline) solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-raised); font-family: var(--font-body); animation: kit-toast-in var(--duration-toast-in) var(--ease-out) both; }
+.toast > a { flex: 1; min-width: 0; display: flex; gap: var(--space-3); align-items: flex-start; color: var(--color-text); text-decoration: none; }
+.toast-ico { flex: none; width: var(--icon-badge-size); height: var(--icon-badge-size); display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--toast-tone, var(--color-column)); }
+.toast-ico::after { content: ""; width: var(--icon-size-md); height: var(--icon-size-md); background: var(--color-text); -webkit-mask: var(--toast-icon) center / contain no-repeat; mask: var(--toast-icon) center / contain no-repeat; }
+.toast-text { display: grid; gap: var(--space-1); min-width: 0; font-size: var(--font-size-sm); line-height: var(--line-height-body); }
+.toast-text b { font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-md); }
+.toast-text span { color: var(--color-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast time { flex: none; padding-top: var(--space-1); color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.toast-close { flex: none; width: var(--space-8); height: var(--space-8); display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; cursor: pointer; }
+.toast-close::before { content: ""; width: var(--icon-size-sm); height: var(--icon-size-sm); background: var(--color-text-muted); -webkit-mask: var(--icon-close-md) center / contain no-repeat; mask: var(--icon-close-md) center / contain no-repeat; }
+.toast.is-new::before { content: ""; position: absolute; top: var(--space-2); left: var(--space-2); width: var(--space-2); height: var(--space-2); border-radius: var(--radius-pill); background: var(--color-badge); animation: kit-toast-blink var(--duration-toast-blink) ease-in-out 2; }
+[data-kind="approve"]     { --toast-icon: var(--icon-circle-check);     --toast-tone: var(--color-zone-today); }
+[data-kind="achievement"] { --toast-icon: var(--icon-star);             --toast-tone: var(--color-zone-timer); }
+[data-kind="task"]        { --toast-icon: var(--icon-chat-circle-dots); --toast-tone: var(--color-group-monolead); }
+[data-kind="inbox"], [data-kind="nudge"] { --toast-icon: var(--icon-download); --toast-tone: var(--color-accent); }
+[data-kind="xp"]          { --toast-icon: var(--icon-gift);             --toast-tone: var(--color-zone-time-tile); }
+/* рядок «Сповіщень за сьогодні»: та сама іконка без кола */
+.notes-table .toast-ico { width: var(--icon-size-lg); height: var(--icon-size-lg); background: none; }
+.notes-table .note-row { display: flex; align-items: center; gap: var(--space-3); }
+.notes-table time { color: var(--color-text-muted); font-variant-numeric: var(--font-num-table-variant); }
+
+/* ========== Рух ========== */
+@keyframes kit-spin { to { transform: rotate(var(--rotate-full)); } }
+@keyframes kit-toast-in { from { opacity: 0; transform: translateY(calc(-1 * var(--space-2))); } to { opacity: 1; transform: none; } }
+@keyframes kit-toast-blink { 50% { opacity: var(--opacity-count); } }
+@media (prefers-reduced-motion: reduce) { .card-status[data-status="sync"]::before, .spinner, .toast, .toast.is-new::before { animation: none; } }

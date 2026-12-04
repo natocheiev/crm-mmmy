@@ -615,3 +615,20 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .toasts-scrim { position: absolute; z-index: -1; top: calc(-1 * var(--toast-top)); right: calc(-1 * var(--toast-offset)); bottom: calc(-1 * var(--scrim-fade)); left: calc(-1 * var(--scrim-fade)); pointer-events: none; background: var(--color-scrim-toasts); -webkit-backdrop-filter: blur(var(--scrim-blur)); backdrop-filter: blur(var(--scrim-blur));
   -webkit-mask: linear-gradient(to bottom, #000 calc(100% - var(--scrim-fade)), transparent), linear-gradient(to right, transparent, #000 var(--scrim-fade)); -webkit-mask-composite: source-in; mask: linear-gradient(to bottom, #000 calc(100% - var(--scrim-fade)), transparent), linear-gradient(to right, transparent, #000 var(--scrim-fade)); mask-composite: intersect; }
 @media (prefers-reduced-motion: reduce) { .toasts-pill::after, .toasts .toast::after { transition: none; } }
+
+/* Вікно сповіщень з'являється плавно (автор 2026-12-04): секція не змінює прозорість — інакше скло (backdrop-filter) у Chrome
+   «вискакує» наприкінці; натомість кожна скляна частина сама випливає згори: опускається, росте й проявляється, по черзі. */
+.toasts, .toasts.is-closed { opacity: 1; transform: none; }
+.toasts { transition: visibility 0s; }
+.toasts.is-closed { visibility: hidden; pointer-events: none; transition: visibility 0s linear var(--duration-menu); }
+.toasts-scrim, .toasts-pill, .toasts-empty { transition: opacity var(--duration-menu) var(--ease-out), translate var(--duration-slide) var(--ease-spring), scale var(--duration-slide) var(--ease-spring); }
+.is-stack > .toast { transition: transform var(--duration-slide) var(--ease-spring), opacity var(--duration-menu) var(--ease-out), translate var(--duration-slide) var(--ease-spring), scale var(--duration-slide) var(--ease-spring); }
+.toasts.is-closed :is(.toasts-pill, .toasts-empty, .toasts-list > .toast) { opacity: 0; translate: 0 calc(-1 * var(--space-4)); scale: var(--menu-enter-scale); }
+.toasts.is-closed .toasts-scrim { opacity: 0; }
+.toasts.is-opening .toasts-pill + .toasts-pill { transition-delay: var(--menu-stagger); }
+.toasts.is-opening .toasts-list > .toast:nth-child(1) { transition-delay: 0s, calc(2 * var(--menu-stagger)), calc(2 * var(--menu-stagger)), calc(2 * var(--menu-stagger)); }
+.toasts.is-opening .toasts-list > .toast:nth-child(2) { transition-delay: 0s, calc(3 * var(--menu-stagger)), calc(3 * var(--menu-stagger)), calc(3 * var(--menu-stagger)); }
+.toasts.is-opening .toasts-list > .toast:nth-child(3) { transition-delay: 0s, calc(4 * var(--menu-stagger)), calc(4 * var(--menu-stagger)), calc(4 * var(--menu-stagger)); }
+.toasts.is-opening .toasts-list > .toast:nth-child(4) { transition-delay: 0s, calc(5 * var(--menu-stagger)), calc(5 * var(--menu-stagger)), calc(5 * var(--menu-stagger)); }
+.toasts.is-opening .toasts-list > .toast:nth-child(5) { transition-delay: 0s, calc(6 * var(--menu-stagger)), calc(6 * var(--menu-stagger)), calc(6 * var(--menu-stagger)); }
+@media (prefers-reduced-motion: reduce) { .toasts-scrim, .toasts-pill, .toasts-empty, .is-stack > .toast { transition: opacity var(--duration-fast) linear; } .toasts.is-closed :is(.toasts-pill, .toasts-empty, .toasts-list > .toast) { translate: none; scale: none; } }

@@ -253,6 +253,11 @@
         if (label) { toggle.setAttribute("aria-label", label); toggle.title = label; }
       }
       if (v) setExpanded(false);
+      if (!v && bell) {
+        section.classList.add("is-opening");
+        clearTimeout(section._openT);
+        section._openT = setTimeout(function () { section.classList.remove("is-opening"); }, ms("--duration-slide", 420) * 2);
+      }
       bellBadge();
     }
     function bellBadge(ring) {
@@ -268,6 +273,25 @@
     if (bell) {
       bell.addEventListener("click", function () { setHidden(!hidden); });
       bell.addEventListener("animationend", function () { bell.classList.remove("is-ring"); });
+      /* Відкрите вікно сповіщень — модальне для кліку: клік деінде спершу закриває вікно і нічого іншого не натискає.
+         Події цього кліку (pointerdown → mouseup → click) перехоплюємо ще на шляху вниз, до будь-яких кнопок і списків. */
+      var eat = false;
+      document.addEventListener("pointerdown", function (e) {
+        eat = !hidden && !section.contains(e.target) && !bell.contains(e.target);
+        if (!eat) return;
+        e.preventDefault(); e.stopPropagation();
+        setHidden(true);
+      }, true);
+      ["mousedown", "pointerup", "mouseup", "click", "dblclick", "contextmenu"].forEach(function (type) {
+        document.addEventListener(type, function (e) {
+          if (!eat) return;
+          e.preventDefault(); e.stopPropagation();
+          if (type === "click") eat = false;
+        }, true);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !hidden) { setHidden(true); bell.focus(); }
+      });
     }
     stack.addEventListener("mouseenter", function () { if (!hidden) setExpanded(true); });
     section.addEventListener("mouseleave", function () { setExpanded(false); });

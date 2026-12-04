@@ -193,6 +193,7 @@
       started = true;
       t.classList.add("is-entering");
       stack.prepend(t);
+      glass(t);
       t.style.transform = "translateY(" + (-t.offsetHeight / 2) + "px) scale(" + (parseFloat(root.getPropertyValue("--stack-enter-scale")) || 0.92) + ")";
       void t.offsetWidth;
       t.classList.remove("is-entering");
@@ -316,9 +317,74 @@
     } else start();
   }
 
-  window.Kit = { chipSlider: chipSlider, dropdown: dropdown, toastStack: toastStack };
+
+  /* Рідке скло, як у Пункті керування macOS: край плашки заломлює те, що під нею (лінза тягне зсередини — без бахроми ззовні),
+     кольори на краю трохи розходяться, середина — розмита. Карта зсуву малюється під розмір плашки.
+     backdrop-filter з SVG-фільтром малює лише Chromium; деінде лишається звичайне розмите скло з kit.css. */
+  var glassSvg = null, glassN = 0;
+  var chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(function (b) { return /Chromium/.test(b.brand); }));
+  var lessGlass = window.matchMedia && matchMedia("(prefers-reduced-transparency: reduce)").matches;
+  function glassMap(w, h, r, edge) {
+    var e = Math.round(edge);
+    return "data:image/svg+xml," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '">' +
+      '<defs><linearGradient id="r" x1="100%" y1="0%" x2="0%" y2="0%"><stop offset="0%" stop-color="#000"/><stop offset="100%" stop-color="#f00"/></linearGradient>' +
+      '<linearGradient id="b" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#000"/><stop offset="100%" stop-color="#00f"/></linearGradient></defs>' +
+      '<rect width="' + w + '" height="' + h + '" fill="#000"/>' +
+      '<rect width="' + w + '" height="' + h + '" rx="' + r + '" fill="url(#r)"/>' +
+      '<rect width="' + w + '" height="' + h + '" rx="' + r + '" fill="url(#b)" style="mix-blend-mode:difference"/>' +
+      '<rect x="' + e + '" y="' + e + '" width="' + Math.max(0, w - 2 * e) + '" height="' + Math.max(0, h - 2 * e) + '" rx="' + Math.max(0, r - e) + '" fill="hsl(0 0% 50% / 0.95)" style="filter:blur(' + Math.round(e / 2) + 'px)"/>' +
+      "</svg>");
+  }
+  function glass(el) {
+    if (!chromium || lessGlass || el.dataset.glass) return;
+    if (!glassSvg) {
+      glassSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      glassSvg.setAttribute("aria-hidden", "true");
+      glassSvg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+      document.body.appendChild(glassSvg);
+    }
+    var id = "kit-glass-" + (++glassN);
+    el.dataset.glass = id;
+    var f = document.createElementNS("http://www.w3.org/2000/svg", "filter");
+    f.id = id;
+    glassSvg.appendChild(f);
+    var last = "";
+    function draw() {
+      var w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+      if (!w || !h) return;
+      var key = w + "x" + h;
+      if (key === last) return;
+      last = key;
+      var r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, h / 2);
+      var edge = Math.min(w, h) * px("--liquid-edge", 0.22);
+      var sc = px("--liquid-refraction", 40), spread = px("--liquid-dispersion", 6), blur = px("--liquid-blur", 6);
+      var map = glassMap(w, h, r, edge);
+      function shift(scale, keep, name) {
+        return '<feDisplacementMap in="soft" in2="map" scale="' + scale + '" xChannelSelector="R" yChannelSelector="B" result="d' + name + '"/>' +
+          '<feColorMatrix in="d' + name + '" type="matrix" values="' + keep + '" result="' + name + '"/>';
+      }
+      f.setAttribute("x", "0"); f.setAttribute("y", "0"); f.setAttribute("width", w); f.setAttribute("height", h);
+      f.setAttribute("filterUnits", "userSpaceOnUse");
+      f.setAttribute("color-interpolation-filters", "sRGB");
+      f.innerHTML =
+        '<feGaussianBlur in="SourceGraphic" stdDeviation="' + blur + '" result="soft"/>' +
+        '<feImage x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" href="' + map + '" result="map"/>' +
+        shift(sc, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0", "red") +
+        shift(sc + spread, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0", "green") +
+        shift(sc + 2 * spread, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0", "blue") +
+        '<feBlend in="red" in2="green" mode="screen" result="rg"/><feBlend in="rg" in2="blue" mode="screen"/>';
+      el.style.setProperty("backdrop-filter", "url(#" + id + ") saturate(var(--liquid-saturate))");
+    }
+    el.classList.add("is-liquid");
+    draw();
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(el);
+  }
+
+  window.Kit = { chipSlider: chipSlider, dropdown: dropdown, toastStack: toastStack, glass: glass };
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("select").forEach(dropdown);
     document.querySelectorAll(".toasts").forEach(toastStack);
+    document.querySelectorAll(".toasts-pill, .toasts .toast, .liquid").forEach(glass);
   });
 })();

@@ -78,6 +78,11 @@
   --color-glass-line: rgba(20, 20, 20, 0.05);    /* тонка межа скляного сповіщення */
   --glass-blur: 32px;                            /* розмиття під склом: Figma Glass, радіус 64 = CSS blur 32 */
   --glass-light: inset 1px 1px 0 rgba(255, 255, 255, 0.8), inset -1px -1px 0 rgba(255, 255, 255, 0.3); /* світло краю скла, кут −45°, сила 0.8 */
+  --liquid-blur: 12px;                           /* рідке скло (Chromium): розмиття під серединою, px як stdDeviation */
+  --liquid-refraction: 40px;                     /* сила лінзи на краю */
+  --liquid-dispersion: 4px;                      /* розходження кольорів на краю */
+  --liquid-edge: 0.22;                           /* товщина краю-лінзи — частка меншої сторони */
+  --liquid-saturate: 1.6;                        /* соковитість того, що під склом, як у macOS */
   --color-badge: #DB5995;            /* бейдж лічильника на пункті навігації */
   --color-on-badge: #FFFFFF;
   --color-search: #FFB5DE;           /* кругла кнопка пошуку */

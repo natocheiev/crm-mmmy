@@ -272,6 +272,19 @@
   --duration-spin: 900ms;           /* коло «Синхронізую з Trello…» */
 
   /* ——— Кіт (design-system/kit.css, 2026-12-04): розміри з каркаса вайрфреймів, яких ще не було в токенах ——— */
+  /* Кнопка (2026-12-04): розміри, стани */
+  --btn-height-sm: 28px;            /* на картці */
+  --btn-height-md: 36px;            /* типова */
+  --btn-height-lg: 48px;            /* перший запуск, на всю ширину */
+  --btn-padding-x-sm: 12px;
+  --btn-padding-x-md: 16px;
+  --btn-padding-x-lg: 24px;
+  --btn-icon-size-sm: 16px;
+  --btn-icon-size-md: 18px;
+  --btn-icon-size-lg: 20px;
+  --opacity-disabled: 0.4;          /* недоступна кнопка */
+  --press-offset: 1px;              /* натиснута кнопка зсувається вниз */
+  --duration-fast: 150ms;           /* наведення, натискання */
   --nav-width: 88px;                /* вузька рейка навігації */
   --nav-width-wide: 240px;          /* широка рейка з підписами */
   --nav-padding-y: 20px;

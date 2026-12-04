@@ -40,6 +40,12 @@
   .ds-w-form { width: 420px; }
   .ds-icons { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); width: 100%; }
   .ds-icons figure { margin: 0; display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-3); border-radius: var(--radius-card); background: var(--color-surface); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+  .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: 0; }
+  .ds-stack { display: grid; gap: var(--space-3); }
+  .ds-states { display: grid; grid-template-columns: max-content repeat(6, max-content); align-items: center; gap: var(--space-4) var(--space-5); }
+  .ds-state-head, .ds-state-row { margin: 0; font-size: var(--font-size-xs); color: var(--color-text-muted); }
+  .ds-state-head { font-weight: var(--font-weight-bold); }
+  .ds-state-row { font-weight: var(--font-weight-bold); color: var(--color-text); }
   .ds-code { margin: 0; }
   .ds-code summary { cursor: pointer; font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); }
   .ds-code pre { margin: var(--space-2) 0 0; padding: var(--space-4); max-height: 320px; overflow: auto; border-radius: var(--radius-card); background: var(--color-primary); color: var(--color-on-primary); font-family: ui-monospace, Menlo, monospace; font-size: var(--font-size-xs); line-height: var(--line-height-body); white-space: pre-wrap; }
@@ -275,22 +281,59 @@
   <!-- ===== Кнопка ===== -->
   <section class="ds-comp" id="btn" aria-labelledby="h-btn">
     <h2 id="h-btn">Кнопка</h2>
-    <p class="ds-meta"><code>.btn</code> · усі 16 екранів · головна — одна на екрані. У вайрфреймах: <code>a.btn</code>, <code>button.primary</code>, <code>button</code> без класу, <code>.card .btn</code>.</p>
+    <p class="ds-meta"><code>.btn</code> · усі 16 екранів · головна — одна на екрані. Варіанти: <code>.primary</code>, контурна, <code>.ghost</code>, <code>.btn-icon</code>. Розміри: <code>.btn-sm</code>, типовий, <code>.btn-lg</code>, <code>.btn-block</code>. У вайрфреймах: <code>a.btn</code>, <code>button.primary</code>, <code>button</code> без класу, <code>.card .btn</code>, <code>.btn-block</code>.</p>
     <div class="ds-case">
-      <p class="ds-label">Головна · контурна · на картці</p>
+      <p class="ds-label">Варіанти: головна · контурна · текстова · лише іконка</p>
       <div class="ds-stage ds-example">
         <a class="btn primary" href="../../wireframes/inbox-loading.html">Розібрати · 3</a>
         <a class="btn" href="../../wireframes/praise.html">Зберегти похвалу</a>
-        <a class="btn btn-sm" href="../../wireframes/task-loading.html">В роботу</a>
+        <a class="btn ghost" href="../../wireframes/board.html">Скасувати</a>
+        <button type="button" class="btn primary btn-icon" aria-label="Почати таймер" title="Почати таймер"><span class="icon icon-play" aria-hidden="true"></span></button>
+        <button type="button" class="btn btn-icon" aria-label="Закрити сповіщення" title="Закрити сповіщення"><span class="icon icon-close-md" aria-hidden="true"></span></button>
       </div>
     </div>
     <div class="ds-case">
-      <p class="ds-label">На всю ширину (перший запуск): головна · з логотипом сервісу</p>
+      <p class="ds-label">З іконкою перед текстом</p>
+      <div class="ds-stage ds-example">
+        <button type="button" class="btn primary"><span class="icon icon-play" aria-hidden="true"></span>Почати таймер</button>
+        <a class="btn" href="../../wireframes/capture-loading.html"><span class="icon icon-add-plus-circle" aria-hidden="true"></span>Додати свою задачу</a>
+        <a class="btn ghost" href="../../wireframes/sources.html"><span class="icon icon-link" aria-hidden="true"></span>Підключити Trello</a>
+      </div>
+    </div>
+    <div class="ds-case">
+      <p class="ds-label">Розміри: мала (на картці, 28 px) · типова (36 px) · велика (перший запуск, 48 px)</p>
       <div class="ds-stage is-col ds-example">
-        <div class="ds-w-form" style="display:grid;gap:var(--space-3)">
+        <div class="ds-row"><a class="btn primary btn-sm" href="../../wireframes/task-loading.html">В роботу</a><a class="btn primary" href="../../wireframes/task-loading.html">В роботу</a><a class="btn primary btn-lg" href="../../wireframes/task-loading.html">В роботу</a></div>
+        <div class="ds-row"><a class="btn btn-sm" href="../../wireframes/task-loading.html">В роботу</a><a class="btn" href="../../wireframes/task-loading.html">В роботу</a><a class="btn btn-lg" href="../../wireframes/task-loading.html">В роботу</a></div>
+        <div class="ds-row"><button type="button" class="btn btn-icon btn-sm" aria-label="Закрити сповіщення"><span class="icon icon-close-md" aria-hidden="true"></span></button><button type="button" class="btn btn-icon" aria-label="Закрити сповіщення"><span class="icon icon-close-md" aria-hidden="true"></span></button><button type="button" class="btn btn-icon btn-lg" aria-label="Закрити сповіщення"><span class="icon icon-close-md" aria-hidden="true"></span></button></div>
+      </div>
+    </div>
+    <div class="ds-case">
+      <p class="ds-label">Стани кожного варіанта</p>
+      <div class="ds-stage ds-example">
+        <div class="ds-states">
+          <p class="ds-state-head"></p><p class="ds-state-head">Звичайна</p><p class="ds-state-head">Наведення</p><p class="ds-state-head">Натиснуто</p><p class="ds-state-head">Фокус з клавіатури</p><p class="ds-state-head">Недоступна</p><p class="ds-state-head">Завантаження</p>
+          <p class="ds-state-row">Головна</p><a class="btn primary" href="../../wireframes/inbox-loading.html">Розібрати · 3</a><a class="btn primary is-hover" href="../../wireframes/inbox-loading.html">Розібрати · 3</a><a class="btn primary is-active" href="../../wireframes/inbox-loading.html">Розібрати · 3</a><a class="btn primary is-focus" href="../../wireframes/inbox-loading.html">Розібрати · 3</a><button type="button" class="btn primary" disabled>Розібрати · 3</button><button type="button" class="btn primary is-loading" disabled aria-busy="true"><span class="spinner" aria-hidden="true"></span>Входжу…</button>
+          <p class="ds-state-row">Контурна</p><a class="btn" href="../../wireframes/inbox-loading.html">Зберегти похвалу</a><a class="btn is-hover" href="../../wireframes/inbox-loading.html">Зберегти похвалу</a><a class="btn is-active" href="../../wireframes/inbox-loading.html">Зберегти похвалу</a><a class="btn is-focus" href="../../wireframes/inbox-loading.html">Зберегти похвалу</a><button type="button" class="btn" disabled>Зберегти похвалу</button><button type="button" class="btn is-loading" disabled aria-busy="true"><span class="spinner" aria-hidden="true"></span>Входжу…</button>
+          <p class="ds-state-row">Текстова</p><a class="btn ghost" href="../../wireframes/inbox-loading.html">Скасувати</a><a class="btn ghost is-hover" href="../../wireframes/inbox-loading.html">Скасувати</a><a class="btn ghost is-active" href="../../wireframes/inbox-loading.html">Скасувати</a><a class="btn ghost is-focus" href="../../wireframes/inbox-loading.html">Скасувати</a><button type="button" class="btn ghost" disabled>Скасувати</button><button type="button" class="btn ghost is-loading" disabled aria-busy="true"><span class="spinner" aria-hidden="true"></span>Входжу…</button>
+        </div>
+      </div>
+    </div>
+    <div class="ds-case">
+      <p class="ds-label">На всю ширину (Реєстрація, Вхід): головна · з логотипом сервісу · завантаження</p>
+      <div class="ds-stage is-col ds-example">
+        <div class="ds-w-form ds-stack">
           <a class="btn btn-block primary" href="../../wireframes/login-loading.html">Увійти</a>
           <a class="btn btn-block" href="../../wireframes/signup-done.html"><span class="placeholder ph-logo" aria-hidden="true">логотип Google</span>Продовжити з Google</a>
+          <button type="button" class="btn btn-block primary is-loading" disabled aria-busy="true"><span class="spinner" aria-hidden="true"></span>Входжу…</button>
         </div>
+      </div>
+    </div>
+    <div class="ds-case">
+      <p class="ds-label">На кольоровій зоні і картці: головна + контурна (Вхідне, помилка Trello) · на картці</p>
+      <div class="ds-stage ds-example">
+        <div class="zone zone-incoming"><p class="ds-row"><a class="btn primary" href="../../wireframes/board-loading.html">Спробувати ще</a><a class="btn" href="../../wireframes/sources.html">Підключити Trello</a></p></div>
+        <article class="card ds-w-card" data-group="genesis"><div class="card-head"><p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~2 год</span></p><span class="xp">XP 40</span></div><h4><a href="../../wireframes/task.html">Банер для email-розсилки</a></h4><a class="btn" href="../../wireframes/task-loading.html">В роботу</a></article>
       </div>
     </div>
   </section>

@@ -7,7 +7,7 @@
   — значення лише через змінні design-system/tokens.css (іконки — design-system/icons.css);
   — кіт плаский: один файл, класи компонентів, без рівнів токенів (рівні — урок 8);
   — каркас вайрфреймів і рамка .device сюди не входять — вони в wireframes/_frame.css;
-  — стани взаємодії (hover, focus-visible, disabled) — урок 9, тут їх немає;
+  — стани взаємодії (hover, focus-visible, disabled) поки є лише в кнопки (рішення автора 2026-12-04), решта — урок 9;
   — шапка і навігація мають ту саму розмітку, що у вайрфреймах; інші компоненти — один API на всі назви
     (відповідність старих назв — inventory.md, колонка «У вайрфреймах»).
   Статус ніколи не лише кольором: поруч текст або іконка.
@@ -122,12 +122,43 @@
 .fr-foot a { color: var(--color-text-muted); }
 
 /* ========== 7. Кнопка ==========
-   .btn — контурна; .btn.primary — головна (одна на екрані); .btn.btn-block — на всю ширину (перший запуск);
-   .btn.btn-sm — на картці (у вайрфреймах: .card .btn). */
-.btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); border: var(--border-width) solid var(--color-text); border-radius: var(--radius-pill); background: transparent; color: var(--color-text); font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); line-height: var(--line-height-tight); text-decoration: none; cursor: pointer; }
+   Варіанти: .btn — контурна (другорядна дія); .btn.primary — головна (одна на екрані);
+             .btn.ghost — текстова (третинна: «Скасувати»); .btn.btn-icon — лише іконка (з aria-label).
+   Розміри:  .btn-sm — на картці (у вайрфреймах: .card .btn); типовий; .btn-lg — перший запуск.
+             .btn-block — на всю ширину (з .btn-lg — як на Реєстрації і Вході).
+   Іконка:   <span class="icon icon-…"> перед текстом; на кнопці бере розмір кнопки.
+   Стани:    наведення, натиснуто, фокус з клавіатури, недоступно ([disabled] / aria-disabled="true"),
+             завантаження (.is-loading + aria-busy="true" + .spinner).
+             .is-hover, .is-active, .is-focus — лише щоб показати стан у вітрині. */
+.btn { --btn-h: var(--btn-height-md); --btn-px: var(--btn-padding-x-md); --btn-ico: var(--btn-icon-size-md);
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--btn-h); padding: 0 var(--btn-px);
+  border: var(--border-width) solid var(--color-text); border-radius: var(--radius-pill);
+  background: transparent; color: var(--color-text);
+  font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); line-height: var(--line-height-tight);
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: box-shadow var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out); }
+.btn .icon { width: var(--btn-ico); height: var(--btn-ico); }
+
+/* Варіанти */
 .btn.primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
-.btn.btn-block { display: flex; width: 100%; height: var(--space-12); padding: 0 var(--space-4); }
-.btn.btn-sm, .card .btn { justify-self: start; padding: var(--space-1) var(--space-3); font-size: var(--font-size-xs); }
+.btn.ghost { border-color: transparent; }
+.btn.btn-icon { width: var(--btn-h); padding: 0; }
+
+/* Розміри */
+.btn.btn-sm, .card .btn { --btn-h: var(--btn-height-sm); --btn-px: var(--btn-padding-x-sm); --btn-ico: var(--btn-icon-size-sm); justify-self: start; font-size: var(--font-size-xs); }
+.btn.btn-lg { --btn-h: var(--btn-height-lg); --btn-px: var(--btn-padding-x-lg); --btn-ico: var(--btn-icon-size-lg); font-size: var(--font-size-md); }
+.btn.btn-block { display: flex; width: 100%; --btn-h: var(--btn-height-lg); }
+
+/* Стани */
+.btn:is(:hover, .is-hover) { box-shadow: var(--shadow-raised); }
+.btn.primary:is(:hover, .is-hover) { background: var(--color-primary-soft); border-color: var(--color-primary-soft); }
+.btn.ghost:is(:hover, .is-hover) { box-shadow: none; background: var(--color-tile); }
+.btn:is(:active, .is-active) { box-shadow: none; transform: translateY(var(--press-offset)); }
+.btn:is(:focus-visible, .is-focus) { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.btn:is(:disabled, [aria-disabled="true"]) { opacity: var(--opacity-disabled); box-shadow: none; transform: none; cursor: not-allowed; }
+.btn.is-loading { cursor: progress; }
+.btn.is-loading:disabled { opacity: 1; }
 
 /* ========== 8. Чип і вкладки ==========
    .chip — фільтр; вибраний — aria-pressed / aria-selected / aria-current. .tabs — ряд чипів-вкладок;
@@ -355,4 +386,4 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 @keyframes kit-spin { to { transform: rotate(var(--rotate-full)); } }
 @keyframes kit-toast-in { from { opacity: 0; transform: translateY(calc(-1 * var(--space-2))); } to { opacity: 1; transform: none; } }
 @keyframes kit-toast-blink { 50% { opacity: var(--opacity-count); } }
-@media (prefers-reduced-motion: reduce) { .card-status[data-status="sync"]::before, .spinner, .toast, .toast.is-new::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:is(:active, .is-active) { transform: none; } .card-status[data-status="sync"]::before, .spinner, .toast, .toast.is-new::before { animation: none; } }

@@ -493,3 +493,5 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 .toasts.is-hidden .toasts-pill:has(.toasts-clear) { padding: 5px; }
 .toasts .toast { border-color: var(--color-glass-line); background: var(--color-glass); box-shadow: var(--shadow-raised); }
 .toasts .toast-text b { line-height: var(--line-height-body); }
+/* Скло (Figma Glass): розмиття того, що під плашкою, і світлий край з лівого верхнього кута. Заломлення й дисперсію Figma CSS не відтворює. */
+.toasts-pill, .toasts .toast { -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); box-shadow: var(--glass-light), var(--shadow-raised); }

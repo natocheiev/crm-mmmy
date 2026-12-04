@@ -127,7 +127,7 @@
    Розміри:  .btn-sm — на картці (у вайрфреймах: .card .btn); типовий; .btn-lg — перший запуск.
              .btn-block — на всю ширину (з .btn-lg — як на Реєстрації і Вході).
    Іконка:   <span class="icon icon-…"> перед текстом; на кнопці бере розмір кнопки.
-   Стани:    наведення (контурна заливається чорним, головна світлішає, текстова — тло; без тіні), натиснуто (кнопка стискається), фокус з клавіатури, недоступно ([disabled] / aria-disabled="true"),
+   Стани:    наведення (контурна й текстова заливаються тлом плитки, у чорної тьмяніє текст; без тіні), натиснуто (кнопка стискається), фокус з клавіатури, недоступно ([disabled] / aria-disabled="true"),
              завантаження (.is-loading + aria-busy="true" + .spinner).
              .is-hover, .is-active, .is-focus — лише щоб показати стан у вітрині. */
 .btn { --btn-h: var(--btn-height-md); --btn-px: var(--btn-padding-x-md); --btn-ico: var(--btn-icon-size-md);
@@ -151,9 +151,8 @@
 .btn.btn-block { display: flex; width: 100%; --btn-h: var(--btn-height-lg); }
 
 /* Стани */
-.btn:is(:hover, .is-hover) { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
-.btn.ghost:is(:hover, .is-hover) { background: var(--color-tile); border-color: transparent; color: var(--color-text); }
-.btn.primary:is(:hover, .is-hover) { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+.btn:is(:hover, .is-hover) { background: var(--color-tile); }
+.btn.primary:is(:hover, .is-hover) { background: var(--color-primary); color: var(--color-on-primary-muted); }
 .btn:is(:active, .is-active) { transform: scale(var(--press-scale)); }
 .btn:is(:focus-visible, .is-focus) { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 .btn:is(:disabled, [aria-disabled="true"]) { opacity: var(--opacity-disabled); transform: none; pointer-events: none; cursor: not-allowed; }

@@ -138,6 +138,12 @@
     return (el.getAttribute("data-" + key) || "{N}").replace("{N}", n);
   }
   function toastStack(section) {
+    if (!section.querySelector(".toasts-scrim")) {
+      var scrim = document.createElement("div");
+      scrim.className = "toasts-scrim";
+      scrim.setAttribute("aria-hidden", "true");
+      section.prepend(scrim);
+    }
     var stack = section.querySelector(".toasts-list") || section;
     if (stack.classList.contains("is-stack")) return;
     var root = getComputedStyle(document.documentElement);

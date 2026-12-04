@@ -585,3 +585,9 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .toasts.is-closed { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(calc(-1 * var(--space-4))) scale(var(--menu-enter-scale)); transform-origin: top right; transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s linear var(--duration-menu); }
 .toasts { transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s; }
 @media (prefers-reduced-motion: reduce) { .bell-btn, .toasts, .toasts.is-closed { transition: none; } .bell-btn.is-ring::before, .bell-count.is-pop { animation: none; } }
+
+/* Рамка панелі сповіщень (референс автора 2026-12-04 — панель сповіщень Trello): шапка і стос в одній панелі,
+   шапку відділяє тонка лінія. Панель — плитка з тінню, бо лежить над вмістом. */
+.toasts { box-sizing: border-box; padding: var(--space-2) var(--space-3) var(--space-3); background: var(--color-tile); border: var(--border-width-hairline) solid var(--color-border); border-radius: var(--radius-tile); box-shadow: var(--shadow-raised); }
+.toasts .toasts-head { padding: var(--space-1) 0 var(--space-3); margin-bottom: var(--space-1); border-bottom: var(--border-width-hairline) solid var(--color-border); }
+.toasts .toast { box-shadow: var(--shadow-card); }

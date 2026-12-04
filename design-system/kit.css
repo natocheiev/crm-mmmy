@@ -28,7 +28,7 @@
 .icon.icon-lg { width: var(--icon-size-lg); height: var(--icon-size-lg); }
 .icon-add-plus-circle { --ico: var(--icon-add-plus-circle); } .icon-calendar-days { --ico: var(--icon-calendar-days); }
 .icon-caret-down-sm { --ico: var(--icon-caret-down-sm); } .icon-caret-right-sm { --ico: var(--icon-caret-right-sm); }
-.icon-caret-up-sm { --ico: var(--icon-caret-up-sm); } .icon-chat-circle-dots { --ico: var(--icon-chat-circle-dots); }
+.icon-bell { --ico: var(--icon-bell); } .icon-caret-up-sm { --ico: var(--icon-caret-up-sm); } .icon-chat-circle-dots { --ico: var(--icon-chat-circle-dots); }
 .icon-chevron-down { --ico: var(--icon-chevron-down); } .icon-circle-check { --ico: var(--icon-circle-check); }
 .icon-circle-warning { --ico: var(--icon-circle-warning); } .icon-circle { --ico: var(--icon-circle); }
 .icon-close-md { --ico: var(--icon-close-md); } .icon-cloud-off { --ico: var(--icon-cloud-off); }
@@ -461,3 +461,21 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:is(:active, .is-active) { transform: none; } .card-status[data-status="sync"]::before, .spinner, .toast, .toast.is-new::before { animation: none; } }
 .toasts.is-hidden .toasts-head .toasts-clear { display: none; }
+
+/* Дзвіник у шапці Дошки (макет автора 2026-12-04): чорне коло ліворуч від дати, відкриває й ховає стос сповіщень.
+   Поки стос захований, бейдж рахує нові, а дзвіник гойдається, коли приходить нове. */
+.bell-btn { position: relative; flex: none; display: inline-grid; place-items: center; padding: var(--space-2); border: var(--border-width-hairline) solid var(--color-primary); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); cursor: pointer; text-decoration: none; transition: color var(--duration-fast) var(--ease-out), transform var(--duration-press) var(--ease-out); }
+.bell-btn::before { content: ""; width: var(--icon-size-md); height: var(--icon-size-md); background: currentColor; -webkit-mask: var(--icon-bell) center / contain no-repeat; mask: var(--icon-bell) center / contain no-repeat; transform-origin: top center; }
+.bell-btn:hover { color: var(--color-on-primary-muted); }
+.bell-btn:active { transform: scale(var(--press-scale)); }
+.bell-btn.is-ring::before { animation: kit-bell-ring var(--duration-pop) var(--ease-out); }
+.bell-count { position: absolute; top: calc(var(--space-1) * -1); right: calc(var(--space-2) * -1); box-sizing: border-box; display: grid; place-items: center; min-width: var(--icon-size-lg); height: var(--icon-size-lg); padding: 0 var(--badge-padding-x); border-radius: var(--radius-pill); background: var(--color-badge); color: var(--color-on-badge); font-family: var(--font-num-table-family); font-size: var(--font-size-xs); font-weight: var(--font-num-table-weight); font-variant-numeric: var(--font-num-table-variant); }
+.bell-count[hidden] { display: none; }
+.bell-count.is-pop { animation: kit-badge-pop var(--duration-pop) var(--ease-spring); }
+.app-header .bell-btn + .today { margin-left: calc(var(--space-3) - var(--space-10)); }
+.app-header .search + .bell-btn { margin-left: auto; }
+@keyframes kit-bell-ring { 20% { transform: rotate(var(--icon-pop-rotate)); } 45% { transform: rotate(calc(-1 * var(--icon-pop-rotate))); } 70% { transform: rotate(calc(var(--icon-pop-rotate) / 2)); } }
+/* Стос, захований дзвіником, зникає цілком */
+.toasts.is-closed { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(calc(-1 * var(--space-4))) scale(var(--menu-enter-scale)); transform-origin: top right; transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s linear var(--duration-menu); }
+.toasts { transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .bell-btn, .toasts, .toasts.is-closed { transition: none; } .bell-btn.is-ring::before, .bell-count.is-pop { animation: none; } }

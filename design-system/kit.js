@@ -201,6 +201,7 @@
       var list = items();
       list.slice(MAX).forEach(function (old) { dismiss(old, 0, true); });
       layout();
+      if (typeof bellBadge === "function") bellBadge(true);
     }
     function dismiss(t, toX, quiet, delay) {
       t.classList.add("is-leaving");
@@ -229,16 +230,37 @@
     }
     function tick() { if (!expanded) next(); }
 
-    /* «×» ховає стос для роботи, стрілка повертає; нові далі рахуються в лічильнику */
+    /* Сховати для роботи. Є дзвіник у шапці (aria-controls = id стосу) — стос зникає цілком, дзвіник рахує нові й повертає стос;
+       без дзвіника стрілка згортає стос до рядка «Сповіщення · N нових». */
     var toggle = section.querySelector(".toasts-toggle"), hidden = false;
-    if (toggle) toggle.addEventListener("click", function () {
-      hidden = !hidden;
-      section.classList.toggle("is-hidden", hidden);
-      var label = toggle.getAttribute(hidden ? "data-show" : "data-hide");
-      toggle.setAttribute("aria-expanded", String(!hidden));
-      if (label) { toggle.setAttribute("aria-label", label); toggle.title = label; }
-      if (hidden) setExpanded(false);
-    });
+    var bell = section.id ? document.querySelector('.bell-btn[aria-controls="' + section.id + '"]') : null;
+    var bellCount = bell && bell.querySelector(".bell-count");
+    function setHidden(v) {
+      hidden = v;
+      section.classList.toggle(bell ? "is-closed" : "is-hidden", v);
+      if (bell) bell.setAttribute("aria-expanded", String(!v));
+      if (toggle) {
+        var label = toggle.getAttribute(v ? "data-show" : "data-hide");
+        toggle.setAttribute("aria-expanded", String(!v));
+        if (label) { toggle.setAttribute("aria-label", label); toggle.title = label; }
+      }
+      if (v) setExpanded(false);
+      bellBadge();
+    }
+    function bellBadge(ring) {
+      if (!bellCount) return;
+      var unread = items().filter(function (t) { return t.classList.contains("is-new"); }).length;
+      var show = hidden && unread > 0, text = String(unread);
+      if (show && bellCount.textContent !== text) { bellCount.classList.remove("is-pop"); void bellCount.offsetWidth; bellCount.classList.add("is-pop"); }
+      bellCount.textContent = text;
+      bellCount.hidden = !show;
+      if (ring && hidden) { bell.classList.remove("is-ring"); void bell.offsetWidth; bell.classList.add("is-ring"); }
+    }
+    if (toggle) toggle.addEventListener("click", function () { setHidden(!hidden); if (bell && hidden) bell.focus(); });
+    if (bell) {
+      bell.addEventListener("click", function () { setHidden(!hidden); });
+      bell.addEventListener("animationend", function () { bell.classList.remove("is-ring"); });
+    }
     stack.addEventListener("mouseenter", function () { if (!hidden) setExpanded(true); });
     section.addEventListener("mouseleave", function () { setExpanded(false); });
     section.addEventListener("focusin", function (e) { if (!hidden && !e.target.closest(".toasts-head")) setExpanded(true); });

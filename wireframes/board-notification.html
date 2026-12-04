@@ -12,16 +12,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="flow-node" content="NOTE_APPROVED NOTE_NEW NOTE_ACH NOTE_XP NOTE_XP_PENDING BOARD_COUNTER BOARD_NUDGE">
   <title>Дошка · сповіщення — вайрфрейм</title>
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261204p">
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261204p">
-  <link rel="stylesheet" href="_frame.css?v=20261204p">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261204q">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261204q">
+  <link rel="stylesheet" href="_frame.css?v=20261204q">
   <!-- Активний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css, іконки — design-system/icons.css (DESIGN.md, «Напрями і вибір») -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="_visual.css?v=20261204p">
-  <script src="../design-system/kit.js?v=20261204p" defer></script>
-  <script src="_frame.js?v=20261204p" defer></script>
+  <link rel="stylesheet" href="_visual.css?v=20261204q">
+  <script src="../design-system/kit.js?v=20261204q" defer></script>
+  <script src="_frame.js?v=20261204q" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -34,7 +34,7 @@
   <!-- Сповіщення (sitemap.md, «Сповіщення»; рішення автора 2026-12-03): маленькі плашки вгорі праворуч, як системні на Mac.
        Клік — перейти туди, де ця інформація; «×» — закрити; саме зникає за кілька секунд. Нове блимає крапкою.
        Коли вкладка CRM не активна — справжнє системне сповіщення браузера (Notification API). -->
-  <section class="toasts" aria-label="Сповіщення">
+  <section class="toasts" id="toasts" aria-label="Сповіщення">
     <header class="toasts-head">
       <h2 class="toasts-title">Сповіщення</h2>
       <span class="toasts-badge" data-one="{N} нове" data-few="{N} нові" data-many="{N} нових" data-total="усього {N}">2 нові</span>
@@ -83,6 +83,7 @@
       </div>
       <div class="search" role="search"><button type="button" class="search-btn" aria-label="Пошук" title="Пошук" aria-expanded="false" aria-controls="board-search"></button><input class="search-input" id="board-search" type="search" aria-label="Знайти картку на дошці" autocomplete="off" hidden></div>
       <p class="visually-hidden" role="status" id="board-search-status"></p>
+      <button type="button" class="bell-btn" aria-label="Сповіщення" title="Сповіщення" aria-controls="toasts" aria-expanded="true"><span class="bell-count" hidden></span></button>
       <button type="button" class="today today-toggle" aria-expanded="true" aria-controls="board-zones">Вівторок, 17 листопада<span class="visually-hidden"> — згорнути картки над дошкою</span></button>
     </header>
 

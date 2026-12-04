@@ -129,6 +129,7 @@
       <button type="button" class="chip" data-group="personal" aria-pressed="false">Особисте · 2</button>
       </div>
       <div class="search" role="search"><button type="button" class="search-btn" aria-label="Пошук" title="Пошук" aria-expanded="false" aria-controls="board-search"></button><input class="search-input" id="board-search" type="search" aria-label="Знайти картку на дошці" autocomplete="off" hidden></div>
+      <a class="bell-btn" href="../../wireframes/board-notification.html" aria-label="Сповіщення" title="Сповіщення"></a>
       <button type="button" class="today today-toggle" aria-expanded="true" aria-controls="board-zones">Вівторок, 17 листопада<span class="visually-hidden"> — згорнути картки над дошкою</span></button>
     </header>
       </div>
@@ -164,6 +165,7 @@
       <button type="button" class="chip" data-group="personal" aria-pressed="false">Особисте · 2</button>
       </div>
       <div class="search is-open" role="search"><button type="button" class="search-btn" aria-label="Пошук" title="Пошук" aria-expanded="true" aria-controls="board-search-2"></button><input class="search-input" id="board-search-2" type="search" aria-label="Знайти картку на дошці" autocomplete="off" value="банер"></div>
+      <a class="bell-btn" href="../../wireframes/board-notification.html" aria-label="Сповіщення" title="Сповіщення"></a>
       <button type="button" class="today today-toggle" aria-expanded="false" aria-controls="board-zones">Вівторок, 17 листопада<span class="visually-hidden"> — розгорнути картки над дошкою</span></button>
     </header>
       </div>
@@ -757,9 +759,10 @@
     <h2 id="h-toast">Сповіщення</h2>
     <p class="ds-meta"><code>.toasts</code>, <code>.toast[data-kind]</code> · 2 екрани: плашки вгорі праворуч на Дошці, рядки «Сповіщень за сьогодні» на Підсумку дня. Нове — <code>.is-new</code> (крапка блимає двічі).</p>
     <div class="ds-case">
-      <p class="ds-label">Стос плашок: апрув (нове) · нове без відмітки · нова задача · чекає понад 4 години · ачівка</p>
+      <p class="ds-label">Дзвіник і стос: дзвіник ховає й повертає стос, рахує нові; стос — апрув (нове) · нове без відмітки · нова задача · чекає понад 4 години · ачівка</p>
       <div class="ds-stage is-toasts ds-example">
-  <section class="toasts" aria-label="Сповіщення">
+  <button type="button" class="bell-btn" aria-label="Сповіщення" title="Сповіщення" aria-controls="toasts" aria-expanded="true"><span class="bell-count" hidden></span></button>
+  <section class="toasts" id="toasts" aria-label="Сповіщення">
     <header class="toasts-head">
       <h2 class="toasts-title">Сповіщення</h2>
       <span class="toasts-badge" data-one="{N} нове" data-few="{N} нові" data-many="{N} нових" data-total="усього {N}">2 нові</span>

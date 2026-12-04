@@ -764,10 +764,14 @@
   <button type="button" class="bell-btn" aria-label="Сповіщення" title="Сповіщення" aria-controls="toasts" aria-expanded="true"><span class="bell-count" hidden></span></button>
   <section class="toasts" id="toasts" aria-label="Сповіщення">
     <header class="toasts-head">
-      <h2 class="toasts-title">Сповіщення</h2>
-      <span class="toasts-badge" data-one="{N} нове" data-few="{N} нові" data-many="{N} нових" data-total="усього {N}">2 нові</span>
-      <button type="button" class="btn ghost btn-sm toasts-clear">Очистити все</button>
-      <button type="button" class="toasts-toggle" aria-expanded="true" aria-label="Сховати сповіщення" title="Сховати сповіщення" data-hide="Сховати сповіщення" data-show="Показати сповіщення"></button>
+      <div class="toasts-pill">
+        <h2 class="toasts-title">Сповіщення</h2>
+        <span class="toasts-badge" data-one="{N} нове" data-few="{N} нові" data-many="{N} нових" data-total="усього {N}">2 нові</span>
+      </div>
+      <div class="toasts-pill">
+        <button type="button" class="btn ghost btn-sm toasts-clear">Очистити все</button>
+        <button type="button" class="toasts-toggle" aria-expanded="true" aria-label="Сховати сповіщення" title="Сховати сповіщення" data-hide="Сховати сповіщення" data-show="Показати сповіщення"></button>
+      </div>
     </header>
     <div class="toasts-list" aria-live="polite" data-now="щойно">
       <article class="toast is-new" data-kind="approve"><a href="../../wireframes/task.html"><span class="toast-ico" aria-hidden="true"></span><span class="toast-text"><b>Апрув · +30 XP</b><span>«Сторінка 404» — апрув у Trello, XP у гаманці</span></span></a><time>щойно</time><button type="button" class="toast-close" aria-label="Закрити сповіщення"></button></article>

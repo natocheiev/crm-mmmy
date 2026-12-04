@@ -524,7 +524,7 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 
 /* Стос сповіщень (kit.js, Kit.toastStack): нові прилітають згори, позаду визирають ще два,
    наведення розгортає стос у список, свайп убік або «×» прибирає. Без скрипта — звичайний список. */
-.toasts.is-stack { display: block; transition: height var(--duration-slide) var(--ease-spring); }
+.is-stack { position: relative; display: block; transition: height var(--duration-slide) var(--ease-spring); }
 .is-stack > .toast { position: absolute; top: 0; left: 0; right: 0; transform-origin: center bottom; animation: none; touch-action: pan-y; cursor: grab; will-change: transform; transition: transform var(--duration-slide) var(--ease-spring), opacity var(--duration-fast) var(--ease-out); }
 .is-stack > .toast > * { transition: opacity var(--duration-fast) var(--ease-out); }
 .is-stack > .toast.is-behind { overflow: hidden; }
@@ -538,3 +538,21 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 
 /* Картка задачі має сталу найбільшу ширину — як у колонці канбана; ширшою не буває (рішення автора 2026-12-04) */
 .card[data-group] { box-sizing: border-box; width: 100%; max-width: var(--card-max-width); }
+
+/* Шапка стосу сповіщень (kit.js): «Сповіщення», лічильник «N нових» / «усього N», «Очистити все»; порожньо — «Усе переглянуто» */
+.toasts-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); background: var(--color-surface); border: var(--border-width-hairline) solid var(--color-border); border-radius: var(--radius-pill); box-shadow: var(--shadow-raised); }
+.toasts-title { margin: 0; font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
+.toasts-badge { display: inline-flex; align-items: center; min-height: var(--space-5); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.toasts-badge.is-total { background: var(--color-tile); color: var(--color-text); }
+.toasts-badge.is-pop { animation: kit-badge-pop var(--duration-pop) var(--ease-spring); }
+.toasts-head .toasts-clear { margin-left: auto; }
+.toasts-empty { display: flex; align-items: center; justify-content: center; gap: var(--space-2); box-sizing: border-box; margin: 0; padding: var(--space-5); border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-card); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.toasts-empty[hidden] { display: none; }
+.toasts-empty.is-shown { animation: kit-empty-in var(--duration-slide) var(--ease-spring); }
+.is-stack ~ .toasts-empty:not([hidden]) { margin-top: calc(-1 * var(--space-2)); }
+@keyframes kit-badge-pop { 40% { transform: scale(var(--icon-hover-scale)); } }
+@keyframes kit-empty-in { from { opacity: 0; transform: scale(var(--stack-empty-scale)); } }
+@media (prefers-reduced-motion: reduce) { .toasts-badge.is-pop, .toasts-empty.is-shown { animation: none; } }
+.toasts-head .toasts-clear { border-color: transparent; padding: var(--space-1) var(--space-3); font-size: var(--font-size-xs); }
+.toasts-head .toasts-clear:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+.toasts-empty .icon { display: inline-block; flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--icon-circle-check) center / contain no-repeat; mask: var(--icon-circle-check) center / contain no-repeat; }

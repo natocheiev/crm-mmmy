@@ -36,7 +36,7 @@
 | Прогрес і кроки | `progress.progress`, `.progress.is-thin`, `.steps` | `progress.mot-progress`, `.fr-progress > span`, `.steps` | прогрес — 4: rewards, trophies, connect, onboarding; кроки — 2: connect, task | XP до нагороди; тонка смуга першого запуску | крок пройдено / поточний / наступний |
 | Розділювач «або» | `.or` | так само | 2: login, signup | — | — |
 | Заглушки завантаження | `.placeholder` + `.ph-line`, `.ph-card`, `.ph-button`, `.ph-field`, `.ph-preview`, `.ph-chip`, `.ph-logo`, `.ph-mark`; `.spinner` | так само | 12: board, capture, connect, day, inbox, onboarding, praise, rewards, sources, task, theme, trophies; спінер — 3: connect, login, signup | рядок, картка, кнопка, поле, прев'ю, чип, лого, знак | стан «завантаження» кожного екрана |
-| Сповіщення | `.toasts`, `.toast[data-kind]`, `.notes-table .note-row` | так само | 2: board (плашки), day («Сповіщення за сьогодні») | апрув, ачівка, нова задача, без відмітки, чекає понад 4 год, XP | нове (крапка); стос (`.is-stack`, kit.js): прилітають згори, позаду визирають ще два, наведення розгортає, свайп убік або «×» прибирає |
+| Сповіщення | `.toasts`, `.toast[data-kind]`, `.notes-table .note-row` | так само | 2: board (плашки), day («Сповіщення за сьогодні») | апрув, ачівка, нова задача, без відмітки, чекає понад 4 год, XP | нове (крапка); стос (`.is-stack`, kit.js): прилітають згори, позаду визирають ще два, наведення розгортає, свайп убік або «×» прибирає; шапка `.toasts-head` (лічильник `.toasts-badge`, `.toasts-clear`), порожньо — `.toasts-empty` |
 
 ## Не в кіті: компонент одного екрана
 

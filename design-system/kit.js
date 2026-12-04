@@ -4,7 +4,8 @@
    1. Kit.chipSlider(group) — спільне чорне тло переїжджає на вибраний чип, іконка підстрибує.
    2. Kit.dropdown(select)  — список з галочкою: галочка пружно перевертається, меню виринає, пункти — по черзі.
    3. Kit.toastStack(el)    — стос сповіщень: нові прилітають згори, позаду видно ще два,
-                              наведення розгортає стос у список, свайп убік або «×» прибирає. */
+                              наведення розгортає стос у список, свайп убік або «×» прибирає;
+                              шапка: «N нових» / «усього N» і «Очистити все». */
 (function () {
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function ms(name, fallback) {
@@ -131,16 +132,42 @@
   document.addEventListener("mousedown", function (e) { if (openDrop && !e.target.closest(".dropdown")) openDrop.close(); });
 
   /* ---------- 3. Стос сповіщень ---------- */
-  function toastStack(stack) {
+  function plural(el, n) {
+    var m10 = n % 10, m100 = n % 100;
+    var key = (m10 === 1 && m100 !== 11) ? "one" : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? "few" : "many";
+    return (el.getAttribute("data-" + key) || "{N}").replace("{N}", n);
+  }
+  function toastStack(section) {
+    var stack = section.querySelector(".toasts-list") || section;
     if (stack.classList.contains("is-stack")) return;
-    var PEEK = 3, peekY = px("--stack-peek-y", 10), peekScale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--stack-peek-scale")) || 0.05;
-    var gap = px("--space-2", 8), arrive = ms("--stack-arrive-interval", 700);
-    var queue = Array.prototype.slice.call(stack.querySelectorAll(":scope > .toast")).reverse(); // найстаріше прилітає першим
-    queue.forEach(function (t) { t.remove(); });
+    var root = getComputedStyle(document.documentElement);
+    var PEEK = 3, MAX = 5, peekY = px("--stack-peek-y", 10), peekScale = parseFloat(root.getPropertyValue("--stack-peek-scale")) || 0.05;
+    var gap = px("--space-2", 8), arrive = ms("--stack-arrive-interval", 700), loop = ms("--stack-loop-interval", 3500), stagger = ms("--menu-stagger", 40);
+    var badge = section.querySelector(".toasts-badge"), clearBtn = section.querySelector(".toasts-clear"), empty = section.querySelector(".toasts-empty");
+    var templates = Array.prototype.slice.call(stack.querySelectorAll(":scope > .toast"));
+    var queue = templates.slice().reverse(); // найстаріше прилітає першим
+    templates.forEach(function (t) { t.remove(); });
     stack.classList.add("is-stack");
-    var expanded = false;
+    var expanded = false, cursor = 0, timer = null, lastBadge = "", started = false;
 
     function items() { return Array.prototype.filter.call(stack.children, function (t) { return t.classList.contains("toast") && !t.classList.contains("is-leaving"); }); }
+    function head() {
+      if (!started) return;
+      var list = items(), unread = list.filter(function (t) { return t.classList.contains("is-new"); }).length;
+      if (badge) {
+        var text = unread > 0 ? plural(badge, unread) : (badge.getAttribute("data-total") || "{N}").replace("{N}", list.length);
+        if (text !== lastBadge) {
+          badge.textContent = text; lastBadge = text;
+          badge.classList.toggle("is-total", unread === 0);
+          badge.classList.remove("is-pop"); void badge.offsetWidth; badge.classList.add("is-pop");
+        }
+      }
+      if (clearBtn) clearBtn.disabled = list.length === 0;
+      if (empty) {
+        if (list.length === 0 && empty.hidden) { empty.hidden = false; empty.classList.remove("is-shown"); void empty.offsetWidth; empty.classList.add("is-shown"); }
+        else if (list.length > 0) empty.hidden = true;
+      }
+    }
     function layout() {
       var list = items(), y = 0;
       list.forEach(function (t) { t.style.height = ""; });
@@ -161,24 +188,29 @@
       });
       var peeking = Math.min(list.length, PEEK);
       stack.style.height = (list.length ? (expanded ? y - gap : h0 + Math.max(0, peeking - 1) * peekY) : 0) + "px";
+      head();
     }
     function add(t) {
+      started = true;
       t.classList.add("is-entering");
       stack.prepend(t);
-      t.style.transform = "translateY(" + (-t.offsetHeight / 2) + "px) scale(" + (getComputedStyle(document.documentElement).getPropertyValue("--stack-enter-scale").trim() || 0.92) + ")";
+      t.style.transform = "translateY(" + (-t.offsetHeight / 2) + "px) scale(" + (parseFloat(root.getPropertyValue("--stack-enter-scale")) || 0.92) + ")";
       void t.offsetWidth;
       t.classList.remove("is-entering");
-      t.classList.add("is-arrived");
-      layout();
+      t.classList.remove("is-arrived"); void t.offsetWidth; t.classList.add("is-arrived");
       if (expanded) t.classList.remove("is-new");
+      var list = items();
+      list.slice(MAX).forEach(function (old) { dismiss(old, 0, true); });
+      layout();
     }
-    function dismiss(t, toX) {
+    function dismiss(t, toX, quiet, delay) {
       t.classList.add("is-leaving");
       var y = parseFloat((t.style.transform.match(/,\s*(-?[\d.]+)px/) || [0, 0])[1]) || 0;
-      t.style.transform = toX ? "translate(" + toX + "px, " + y + "px)" : "translate(0px, " + y + "px) scale(" + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--stack-leave-scale")) || 0.9) + ")";
+      t.style.transitionDelay = delay ? delay + "ms" : "";
+      t.style.transform = toX ? "translate(" + toX + "px, " + y + "px)" : "translate(0px, " + y + "px) scale(" + (parseFloat(root.getPropertyValue("--stack-leave-scale")) || 0.9) + ")";
       t.style.zIndex = "0";
-      layout();
-      setTimeout(function () { t.remove(); layout(); }, reduce ? 0 : ms("--duration-slide", 420));
+      if (!quiet) layout();
+      setTimeout(function () { t.remove(); layout(); }, reduce ? 0 : ms("--duration-slide", 420) + (delay || 0));
     }
     function setExpanded(v) {
       if (expanded === v) return;
@@ -187,10 +219,25 @@
       if (v) items().forEach(function (t) { t.classList.remove("is-new"); });
       layout();
     }
-    stack.addEventListener("mouseenter", function () { setExpanded(true); });
-    stack.addEventListener("mouseleave", function () { setExpanded(false); });
-    stack.addEventListener("focusin", function () { setExpanded(true); });
-    stack.addEventListener("focusout", function (e) { if (!stack.contains(e.relatedTarget)) setExpanded(false); });
+    /* нове прилітає, поки стос згорнутий — як у референсі */
+    function next() {
+      var t = templates[cursor % templates.length].cloneNode(true);
+      cursor++;
+      t.classList.add("is-new");
+      t.inert = false; t.removeAttribute("style");
+      var time = t.querySelector("time"); if (time && stack.getAttribute("data-now")) time.textContent = stack.getAttribute("data-now");
+      add(t);
+    }
+    function tick() { if (!expanded) next(); }
+
+    section.addEventListener("mouseenter", function () { setExpanded(true); });
+    section.addEventListener("mouseleave", function () { setExpanded(false); });
+    section.addEventListener("focusin", function () { setExpanded(true); });
+    section.addEventListener("focusout", function (e) { if (!section.contains(e.relatedTarget)) setExpanded(false); });
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      items().forEach(function (t, i) { dismiss(t, 0, true, reduce ? 0 : i * stagger); });
+      layout();
+    });
     stack.addEventListener("click", function (e) {
       var b = e.target.closest(".toast-close");
       if (b) { e.preventDefault(); e.stopPropagation(); dismiss(b.closest(".toast")); return; }
@@ -214,7 +261,7 @@
       drag.t.style.opacity = String(Math.max(0, 1 - Math.abs(dx) / px("--stack-swipe-fade", 160)));
       layout();
     });
-    window.addEventListener("pointerup", function (e) {
+    window.addEventListener("pointerup", function () {
       if (!drag) return;
       var t = drag.t, dx = t._dx || 0, moved = drag.moved; drag = null;
       t.classList.remove("is-dragging");
@@ -227,12 +274,14 @@
 
     if (window.ResizeObserver) new ResizeObserver(function () { layout(); }).observe(stack);
     function start() {
-      if (reduce) { queue.forEach(add); return; }
-      queue.forEach(function (t, i) { setTimeout(function () { add(t); }, i * arrive); });
+      if (reduce) { queue.forEach(add); }
+      else queue.forEach(function (t, i) { setTimeout(function () { add(t); }, i * arrive); });
+      cursor = 0;
+      setTimeout(function () { timer = setInterval(tick, loop); }, queue.length * arrive);
     }
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); start(); } }, { threshold: 0.3 });
-      io.observe(stack.parentElement || stack);
+      io.observe(section.parentElement || section);
     } else start();
   }
 

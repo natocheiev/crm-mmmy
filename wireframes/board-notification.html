@@ -12,16 +12,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="flow-node" content="NOTE_APPROVED NOTE_NEW NOTE_ACH NOTE_XP NOTE_XP_PENDING BOARD_COUNTER BOARD_NUDGE">
   <title>Дошка · сповіщення — вайрфрейм</title>
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261204i">
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261204i">
-  <link rel="stylesheet" href="_frame.css?v=20261204i">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261204l">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261204l">
+  <link rel="stylesheet" href="_frame.css?v=20261204l">
   <!-- Активний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css, іконки — design-system/icons.css (DESIGN.md, «Напрями і вибір») -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="_visual.css?v=20261204i">
-  <script src="../design-system/kit.js?v=20261204i" defer></script>
-  <script src="_frame.js?v=20261204i" defer></script>
+  <link rel="stylesheet" href="_visual.css?v=20261204l">
+  <script src="../design-system/kit.js?v=20261204l" defer></script>
+  <script src="_frame.js?v=20261204l" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -34,12 +34,20 @@
   <!-- Сповіщення (sitemap.md, «Сповіщення»; рішення автора 2026-12-03): маленькі плашки вгорі праворуч, як системні на Mac.
        Клік — перейти туди, де ця інформація; «×» — закрити; саме зникає за кілька секунд. Нове блимає крапкою.
        Коли вкладка CRM не активна — справжнє системне сповіщення браузера (Notification API). -->
-  <section class="toasts" aria-label="Сповіщення" aria-live="polite">
-    <article class="toast is-new" data-kind="approve"><a href="task.html"><span class="toast-ico" aria-hidden="true"></span><span class="toast-text"><b>Апрув · +30 XP</b><span>«Сторінка 404» — апрув у Trello, XP у гаманці</span></span></a><time>щойно</time><button type="button" class="toast-close" aria-label="Закрити сповіщення"></button></article>
-    <article class="toast is-new" data-kind="inbox"><a href="inbox-loading.html"><span class="toast-ico" aria-hidden="true"></span><span class="toast-text"><b>Нове в Monolead без відмітки</b><span>«Скинь, будь ласка, іконки в SVG» — у «Можливих задачах» уже 4</span></span></a><time>1 хв</time><button type="button" class="toast-close" aria-label="Закрити сповіщення"></button></article>
-    <article class="toast" data-kind="task"><a href="board.html"><span class="toast-ico" aria-hidden="true"></span><span class="toast-text"><b>Нова задача з Telegram</b><span>«Іконки для мобільного меню» · Monolead</span></span></a><time>2 хв</time><button type="button" class="toast-close" aria-label="Закрити сповіщення"></button></article>
-    <article class="toast" data-kind="nudge"><a href="inbox-loading.html"><span class="toast-ico" aria-hidden="true"></span><span class="toast-text"><b>Чекає понад 4 години</b><span>«Можеш глянути макет картки товару до вечора?» — схоже на задачу</span></span></a><time>з 09:40</time><button type="button" class="toast-close" aria-label="Закрити сповіщення"></button></article>
-    <article class="toast" data-kind="achievement"><a href="trophies-loading.html"><span class="toast-ico" aria-hidden="true"></span><span class="toast-text"><b>Нова ачівка</b><span>«Перший апрув» — подивитися в «Мотивації»</span></span></a><time>2 хв</time><button type="button" class="toast-close" aria-label="Закрити сповіщення"></button></article>
+  <section class="toasts" aria-label="Сповіщення">
+    <header class="toasts-head">
+      <h2 class="toasts-title">Сповіщення</h2>
+      <span class="toasts-badge" data-one="{N} нове" data-few="{N} нові" data-many="{N} нових" data-total="усього {N}">2 нові</span>
+      <button type="button" class="btn ghost btn-sm toasts-clear">Очистити все</button>
+    </header>
+    <div class="toasts-list" aria-live="polite" data-now="щойно">
+      <article class="toast is-new" data-kind="approve"><a href="task.html"><span class="toast-ico" aria-hidden="true"></span><span class="toast-text"><b>Апрув · +30 XP</b><span>«Сторінка 404» — апрув у Trello, XP у гаманці</span></span></a><time>щойно</time><button type="button" class="toast-close" aria-label="Закрити сповіщення"></button></article>
+      <article class="toast is-new" data-kind="inbox"><a href="inbox-loading.html"><span class="toast-ico" aria-hidden="true"></span><span class="toast-text"><b>Нове в Monolead без відмітки</b><span>«Скинь, будь ласка, іконки в SVG» — у «Можливих задачах» уже 4</span></span></a><time>1 хв</time><button type="button" class="toast-close" aria-label="Закрити сповіщення"></button></article>
+      <article class="toast" data-kind="task"><a href="board.html"><span class="toast-ico" aria-hidden="true"></span><span class="toast-text"><b>Нова задача з Telegram</b><span>«Іконки для мобільного меню» · Monolead</span></span></a><time>2 хв</time><button type="button" class="toast-close" aria-label="Закрити сповіщення"></button></article>
+      <article class="toast" data-kind="nudge"><a href="inbox-loading.html"><span class="toast-ico" aria-hidden="true"></span><span class="toast-text"><b>Чекає понад 4 години</b><span>«Можеш глянути макет картки товару до вечора?» — схоже на задачу</span></span></a><time>з 09:40</time><button type="button" class="toast-close" aria-label="Закрити сповіщення"></button></article>
+      <article class="toast" data-kind="achievement"><a href="trophies-loading.html"><span class="toast-ico" aria-hidden="true"></span><span class="toast-text"><b>Нова ачівка</b><span>«Перший апрув» — подивитися в «Мотивації»</span></span></a><time>2 хв</time><button type="button" class="toast-close" aria-label="Закрити сповіщення"></button></article>
+    </div>
+    <p class="toasts-empty" hidden><span class="icon icon-circle-check" aria-hidden="true"></span>Усе переглянуто</p>
   </section>
 
 

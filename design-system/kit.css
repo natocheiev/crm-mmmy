@@ -218,6 +218,9 @@
 .card-status[data-status="pending"] { --status-icon: var(--icon-cloud-off); }
 .card-status[data-status="sync"]::before { -webkit-mask: none; mask: none; background: none; border: var(--border-width-strong) solid currentColor; border-top-color: transparent; border-radius: var(--radius-pill); animation: kit-spin var(--duration-spin) linear infinite; }
 
+/* Картка задачі має сталу найбільшу ширину — як у колонці канбана; ширшою не буває (рішення автора 2026-12-04) */
+.card[data-group] { box-sizing: border-box; width: 100%; max-width: var(--card-max-width); }
+
 /* Сховано фільтром груп у шапці: вибрано одну групу — картки інших груп зникають */
 .card[hidden] { display: none; }
 

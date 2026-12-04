@@ -535,3 +535,6 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .is-stack > .toast.is-arrived .toast-ico { animation: kit-ico-in var(--duration-pop) var(--ease-spring) var(--icon-enter-delay) both; }
 @keyframes kit-ico-in { from { transform: scale(var(--icon-enter-scale)) rotate(var(--icon-enter-rotate)); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .dropdown::after, .dropdown-menu, .dropdown-item, .toasts.is-stack, .is-stack > .toast, .is-stack > .toast > * { transition: none; } .dropdown-menu, .dropdown-item { transform: none; } .is-stack > .toast.is-arrived .toast-ico { animation: none; } }
+
+/* Картка задачі має сталу найбільшу ширину — як у колонці канбана; ширшою не буває (рішення автора 2026-12-04) */
+.card[data-group] { box-sizing: border-box; width: 100%; max-width: var(--card-max-width); }

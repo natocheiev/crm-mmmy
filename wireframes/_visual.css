@@ -409,6 +409,7 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .toast[data-kind="achievement"] { --toast-icon: var(--icon-star); --toast-tone: var(--color-zone-timer); }
 .toast[data-kind="task"] { --toast-icon: var(--icon-chat-circle-dots); --toast-tone: var(--color-group-monolead); }
 .toast[data-kind="inbox"] { --toast-icon: var(--icon-download); --toast-tone: var(--color-accent); }
+.toast[data-kind="nudge"] { --toast-icon: var(--icon-download); --toast-tone: var(--color-accent); } /* «чекає понад 4 год» — теж про Можливі задачі */
 .toast[data-kind="xp"] { --toast-icon: var(--icon-gift); --toast-tone: var(--color-zone-time-tile); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(calc(-1 * var(--space-2))); } to { opacity: 1; transform: none; } }
 @keyframes toast-blink { 50% { opacity: var(--opacity-count, .5); } }

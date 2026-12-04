@@ -480,10 +480,16 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 .toasts { transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s; }
 @media (prefers-reduced-motion: reduce) { .bell-btn, .toasts, .toasts.is-closed { transition: none; } .bell-btn.is-ring::before, .bell-count.is-pop { animation: none; } }
 
-/* Шапка стосу (макет автора 2026-12-04): дві світлі пігулки з тінню — «Сповіщення · N нових» ліворуч,
-   «Очистити все» і стрілка праворуч; між ними — тло екрана. */
-.toasts .toasts-head { justify-content: space-between; padding: 0; margin-bottom: var(--space-2); }
-.toasts-pill { display: flex; align-items: center; gap: var(--space-2); min-height: var(--btn-height-lg); box-sizing: border-box; padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4); background: var(--color-surface); border-radius: var(--radius-pill); box-shadow: var(--shadow-raised); }
-.toasts-pill + .toasts-pill { padding-left: var(--space-2); }
-.toasts-head .toasts-pill .toasts-clear { margin-left: 0; }
-.toasts.is-hidden .toasts-pill:has(.toasts-clear) { padding-left: var(--space-1); }
+/* Сповіщення за макетом Figma 181:1824 (автор, 2026-12-04): скляні плашки — біле 20 % з тінню.
+   Шапка: дві пігулки, між ними — тло; «Очистити все» — чорне жирне. Від шапки до стосу 16 px. */
+.toasts .toasts-head { justify-content: space-between; padding: 0; margin-bottom: var(--space-2); } /* + gap стосу 8 px = 16 px, як у макеті */
+.toasts-pill { display: flex; align-items: center; gap: var(--space-2); box-sizing: border-box; padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2); background: var(--color-glass); border-radius: var(--radius-tile); box-shadow: var(--shadow-raised); }
+.toasts-pill + .toasts-pill { padding: 5px; }
+.toasts-pill .toasts-title { font-weight: var(--font-weight-medium); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
+.toasts-head .toasts-pill .toasts-clear { margin-left: 0; min-height: 0; height: auto; padding: 0 var(--space-2); border: 0; background: transparent; color: var(--color-text); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); line-height: var(--line-height-body); }
+.toasts-head .toasts-pill .toasts-clear:hover { background: transparent; color: var(--color-text-muted); }
+.toasts-pill .toasts-toggle { width: var(--icon-size-lg); height: var(--icon-size-lg); color: var(--color-text); }
+.toasts-pill .toasts-toggle:hover { background: transparent; color: var(--color-text-muted); }
+.toasts.is-hidden .toasts-pill:has(.toasts-clear) { padding: 5px; }
+.toasts .toast { border-color: var(--color-glass-line); background: var(--color-glass); box-shadow: var(--shadow-raised); }
+.toasts .toast-text b { line-height: var(--line-height-body); }

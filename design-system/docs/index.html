@@ -133,6 +133,25 @@
       </div>
     </div>
     <div class="ds-case">
+      <p class="ds-label">Фільтр у дії: натисни групу — лишаються лише її картки; «Усі» показує всі</p>
+      <div class="ds-stage is-col is-pad0">
+    <header class="app-header app-header-filters">
+      <h1 class="visually-hidden">Дошка</h1>
+      <div class="row" role="group" aria-label="Фільтр за групою">
+      <button type="button" class="chip" aria-pressed="true">Усі · 3</button>
+      <button type="button" class="chip" data-group="genesis" aria-pressed="false">Genesis · 1</button>
+      <button type="button" class="chip" data-group="monolead" aria-pressed="false">Monolead · 1</button>
+      <button type="button" class="chip" data-group="personal" aria-pressed="false">Особисте · 1</button>
+      </div>
+    </header>
+        <div class="ds-grid-3" style="padding:0 var(--space-6) var(--space-6)">
+            <article class="card" data-group="genesis"><div class="card-head"><p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~2 год</span></p><span class="xp">XP 40</span></div><h4><a href="../../wireframes/task.html">Банер для email-розсилки</a></h4></article>
+            <article class="card" data-group="monolead"><div class="card-head"><p class="meta"><span class="tag tag-group">Monolead</span><span class="tag">Прохання</span><span class="tag">~30 хв</span></p><span class="xp">XP 10</span></div><h4><a href="../../wireframes/task.html">Допомогти програмісту з експортом SVG</a></h4></article>
+            <article class="card" data-group="personal"><div class="card-head"><p class="meta"><span class="tag tag-group">Особисте</span><span class="tag">лікар</span><span class="tag">~15 хв</span></p><span class="xp">XP 5</span></div><h4><a href="../../wireframes/task.html">Записатися до стоматолога</a></h4></article>
+        </div>
+      </div>
+    </div>
+    <div class="ds-case">
       <p class="ds-label">Дошка: пошук відкритий, зони згорнуто</p>
       <div class="ds-stage is-col is-pad0 ds-example">
     <header class="app-header app-header-filters">
@@ -779,6 +798,18 @@
     var lines = html.split('\n'), ind = Math.min.apply(null, lines.filter(function (l) { return l.trim(); }).map(function (l) { return l.match(/^ */)[0].length; }));
     code.textContent = lines.map(function (l) { return l.slice(ind); }).join('\n');
     pre.appendChild(code); d.appendChild(s); d.appendChild(pre); ex.after(d);
+  });
+  /* Фільтр груп у шапці: вибрано одне — «Усі» або група; картки інших груп ховаються в межах прикладу. */
+  document.querySelectorAll('.app-header [role="group"]').forEach(function (bar) {
+    var chips = bar.querySelectorAll('.chip[aria-pressed]');
+    var scope = bar.closest('.ds-case');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        var g = chip.getAttribute('data-group');
+        scope.querySelectorAll('article.card[data-group]').forEach(function (card) { card.hidden = !!g && card.getAttribute('data-group') !== g; });
+      });
+    });
   });
 </script>
 </body>

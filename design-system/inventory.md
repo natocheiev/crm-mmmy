@@ -13,7 +13,7 @@
 | Компонент | Клас у кіті | У вайрфреймах | Екрани | Варіанти | Стани екрана |
 |---|---|---|---|---|---|
 | Навігація | `.app-nav` (`.nav-top`, `.nav-logo`, `.nav-toggle`, `.nav-items`, `.nav-bottom`, `.nav-add`, `.count`) | так само | 11: board, capture, day, inbox, praise, rewards, sources, task, theme, trophies, wishes | вузька; широка (`html.nav-wide` або обгортка `.nav-wide`) | поточний пункт; бейдж лічильника |
-| Шапка | `.app-header` (`.app-header-filters`, `.today`, `.today-toggle`, `.search`) | так само | 11 (ті самі); з фільтрами — 6: board, day, inbox, praise, rewards, trophies | з фільтром груп і пошуком; з вкладками; з назвою екрана | пошук закритий / відкритий; зони розгорнуто / згорнуто |
+| Шапка | `.app-header` (`.app-header-filters`, `.today`, `.today-toggle`, `.search`) | так само | 11 (ті самі); з фільтрами — 6: board, day, inbox, praise, rewards, trophies | з фільтром груп і пошуком; з вкладками; з назвою екрана | пошук закритий / відкритий; зони розгорнуто / згорнуто; фільтр груп: вибрано одне — «Усі» або група, картки й рядки інших груп ховаються |
 | Шапка і підвал першого запуску | `.fr-top`, `.fr-brand`, `.fr-foot` | так само | шапка — 5: onboarding, signup, login, connect, mood; підвал — 2: signup, login | з кроком «Крок 1 з 3»; з посиланням «Увійти» | — |
 | Логотип | `.logo-mark` | `img.logo-mark` (у кольорі), `span.logo-mark` «CM» (у сірому) | 16 — усі | у навігації; у шапці першого запуску (менший) | — |
 | Іконка | `.icon` + `.icon-<файл>` (`.icon-sm`, `.icon-lg`) | інлайн `svg.ico` (сірі), маска `--ico` у псевдоелементі (кольорові) | 9: capture, inbox, praise, rewards, sources, task, theme, trophies, wishes; у кольорі — усюди через маску | 16 / 20 / 24 px | — |

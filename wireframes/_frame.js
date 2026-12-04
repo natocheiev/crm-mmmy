@@ -320,3 +320,37 @@
     });
   });
 })();
+
+// Фільтр груп у шапці (Дошка, Підсумок дня): вибрано завжди одне — «Усі» або одна група.
+// Група ховає картки й рядки інших груп і перераховує число в заголовках колонок канбана.
+(function () {
+  function groupOf(el) {
+    if (el.matches("[data-group]")) return el.getAttribute("data-group");
+    var t = el.querySelector(".tag[data-group]");
+    return t ? t.getAttribute("data-group") : null;
+  }
+  function apply(root, g) {
+    root.querySelectorAll("article.card[data-group], tbody tr").forEach(function (el) {
+      var own = groupOf(el);
+      if (own === null) return;
+      el.hidden = !!g && own !== g;
+    });
+    root.querySelectorAll(".kanban h3 > .muted").forEach(function (n) {
+      var col = n.closest("h3").parentElement;
+      n.textContent = col.querySelectorAll("article.card:not([hidden])").length;
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('.app-header [role="group"]').forEach(function (bar) {
+      var chips = bar.querySelectorAll(".chip[aria-pressed]");
+      if (!chips.length) return;
+      var root = bar.closest(".app-body") || document;
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+          apply(root, chip.getAttribute("data-group"));
+        });
+      });
+    });
+  });
+})();

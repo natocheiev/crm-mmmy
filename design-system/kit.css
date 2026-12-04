@@ -206,6 +206,9 @@
 .card-status[data-status="pending"] { --status-icon: var(--icon-cloud-off); }
 .card-status[data-status="sync"]::before { -webkit-mask: none; mask: none; background: none; border: var(--border-width-strong) solid currentColor; border-top-color: transparent; border-radius: var(--radius-pill); animation: kit-spin var(--duration-spin) linear infinite; }
 
+/* Сховано фільтром груп у шапці: вибрано одну групу — картки інших груп зникають */
+.card[hidden] { display: none; }
+
 /* ========== 12. Зона ==========
    .zone — плитка зони; колір — модифікатор зони; .zone-head — заголовок з дією; data-state="empty-*|error" — стан;
    .zone.zone-state — панель стану на сірих екранах (кроки сценарію всередині екрана). */

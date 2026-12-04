@@ -125,7 +125,11 @@ button, a.btn { font-family: var(--font-body); font-weight: var(--font-weight-bo
 /* ---------- 5. Кнопки: однакові на всіх сторінках ---------- */
 a.btn, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle)) { background: transparent; color: var(--color-text); border: var(--border-width) solid var(--color-text); padding: var(--space-2) var(--space-4); }
 a.btn.primary, button.primary { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
-a.btn:hover, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle)):hover { box-shadow: var(--shadow-raised); }
+a.btn, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle)) { transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-press) var(--ease-out); }
+a.btn:hover, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle)):hover { background: var(--color-tile); }
+a.btn.primary:hover, button.primary:hover { background: var(--color-primary-soft); border-color: var(--color-primary-soft); }
+a.btn:active, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle)):not(:disabled):active { transform: scale(var(--press-scale)); }
+@media (prefers-reduced-motion: reduce) { a.btn, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle)) { transition: none; } a.btn:active, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle)):active { transform: none; } }
 .card .btn { justify-self: start; padding: var(--space-1) var(--space-3); font-size: var(--font-size-xs); }
 
 /* ---------- 6. Зони над дошкою: кожна залита своїм кольором, з великою фігурою-декором ---------- */

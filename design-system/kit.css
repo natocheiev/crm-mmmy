@@ -127,7 +127,7 @@
    Розміри:  .btn-sm — на картці (у вайрфреймах: .card .btn); типовий; .btn-lg — перший запуск.
              .btn-block — на всю ширину (з .btn-lg — як на Реєстрації і Вході).
    Іконка:   <span class="icon icon-…"> перед текстом; на кнопці бере розмір кнопки.
-   Стани:    наведення, натиснуто, фокус з клавіатури, недоступно ([disabled] / aria-disabled="true"),
+   Стани:    наведення (тло, без тіні), натиснуто (кнопка стискається), фокус з клавіатури, недоступно ([disabled] / aria-disabled="true"),
              завантаження (.is-loading + aria-busy="true" + .spinner).
              .is-hover, .is-active, .is-focus — лише щоб показати стан у вітрині. */
 .btn { --btn-h: var(--btn-height-md); --btn-px: var(--btn-padding-x-md); --btn-ico: var(--btn-icon-size-md);
@@ -137,7 +137,7 @@
   background: transparent; color: var(--color-text);
   font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); line-height: var(--line-height-tight);
   text-decoration: none; white-space: nowrap; cursor: pointer;
-  transition: box-shadow var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out); }
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-press) var(--ease-out); }
 .btn .icon { width: var(--btn-ico); height: var(--btn-ico); }
 
 /* Варіанти */
@@ -151,12 +151,11 @@
 .btn.btn-block { display: flex; width: 100%; --btn-h: var(--btn-height-lg); }
 
 /* Стани */
-.btn:is(:hover, .is-hover) { box-shadow: var(--shadow-raised); }
+.btn:is(:hover, .is-hover) { background: var(--color-tile); }
 .btn.primary:is(:hover, .is-hover) { background: var(--color-primary-soft); border-color: var(--color-primary-soft); }
-.btn.ghost:is(:hover, .is-hover) { box-shadow: none; background: var(--color-tile); }
-.btn:is(:active, .is-active) { box-shadow: none; transform: translateY(var(--press-offset)); }
+.btn:is(:active, .is-active) { transform: scale(var(--press-scale)); }
 .btn:is(:focus-visible, .is-focus) { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
-.btn:is(:disabled, [aria-disabled="true"]) { opacity: var(--opacity-disabled); box-shadow: none; transform: none; cursor: not-allowed; }
+.btn:is(:disabled, [aria-disabled="true"]) { opacity: var(--opacity-disabled); transform: none; cursor: not-allowed; }
 .btn.is-loading { cursor: progress; }
 .btn.is-loading:disabled { opacity: 1; }
 

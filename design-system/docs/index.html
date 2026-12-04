@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../icons.css">
 <link rel="stylesheet" href="../kit.css">
+<script src="../kit.js" defer></script>
 <style>
   /* Оформлення самої вітрини (не кіт): класи .ds-*, значення з токенів. */
   body { margin: 0; background: var(--color-neutral-100); color: var(--color-text); font-family: var(--font-body); font-size: var(--font-size-md); line-height: var(--line-height-body); }
@@ -799,41 +800,11 @@
     code.textContent = lines.map(function (l) { return l.slice(ind); }).join('\n');
     pre.appendChild(code); d.appendChild(s); d.appendChild(pre); ex.after(d);
   });
-  /* Перемикання фільтра: спільне чорне тло переїжджає на вибраний чип, іконка підстрибує (як у wireframes/_frame.js). */
-  function chipSlider(bar) {
-    var chips = bar.querySelectorAll(".chip[aria-pressed]");
-    if (!chips.length) return;
-    var ind = document.createElement("span");
-    ind.className = "chip-indicator";
-    ind.setAttribute("aria-hidden", "true");
-    bar.prepend(ind);
-    bar.classList.add("has-indicator");
-    function place(animate) {
-      var sel = bar.querySelector('.chip[aria-pressed="true"]');
-      ind.style.opacity = sel ? "" : "0";
-      if (!sel) return;
-      if (!animate) ind.style.transition = "none";
-      ind.style.width = sel.offsetWidth + "px";
-      ind.style.height = sel.offsetHeight + "px";
-      ind.style.transform = "translate(" + sel.offsetLeft + "px, " + sel.offsetTop + "px)";
-      if (!animate) { void ind.offsetWidth; ind.style.transition = ""; }
-    }
-    place(false);
-    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { place(false); }); chips.forEach(function (c) { ro.observe(c); }); }
-    chips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
-        place(true);
-        chip.classList.remove("is-pop"); void chip.offsetWidth; chip.classList.add("is-pop");
-      });
-      chip.addEventListener("animationend", function () { chip.classList.remove("is-pop"); });
-    });
-  }
   /* Фільтр груп: вибрано одне — «Усі» або група; картки інших груп ховаються в межах прикладу. */
   document.querySelectorAll('.app-header [role="group"], #chip .tabs[role="group"]').forEach(function (bar) {
     var chips = bar.querySelectorAll('.chip[aria-pressed]');
     var scope = bar.closest('.ds-case');
-    chipSlider(bar);
+    Kit.chipSlider(bar);
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         var g = chip.getAttribute('data-group');

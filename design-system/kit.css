@@ -400,4 +400,35 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 @keyframes kit-spin { to { transform: rotate(var(--rotate-full)); } }
 @keyframes kit-toast-in { from { opacity: 0; transform: translateY(calc(-1 * var(--space-2))); } to { opacity: 1; transform: none; } }
 @keyframes kit-toast-blink { 50% { opacity: var(--opacity-count); } }
+/* Список з галочкою (kit.js, Kit.dropdown): галочка пружно перевертається, меню виринає, пункти — по черзі.
+   Без скрипта лишається звичайний select. */
+.dropdown { position: relative; display: block; }
+.dropdown.dropdown > select { appearance: none; -webkit-appearance: none; background-image: none; padding-right: calc(var(--space-3) + var(--icon-size-md) + var(--space-2)); cursor: pointer; }
+.dropdown.dropdown > select:disabled { cursor: not-allowed; }
+.dropdown::after { content: ""; position: absolute; top: 50%; right: var(--space-3); width: var(--icon-size-md); height: var(--icon-size-md); margin-top: calc(-0.5 * var(--icon-size-md)); background: var(--color-text); -webkit-mask: var(--icon-chevron-down) center / contain no-repeat; mask: var(--icon-chevron-down) center / contain no-repeat; pointer-events: none; transition: transform var(--duration-chevron) var(--ease-spring); }
+.dropdown-bare::after { right: 0; }
+.dropdown.is-open::after { transform: rotate(calc(var(--rotate-full) / 2)); }
+.dropdown-menu { position: absolute; top: calc(100% + var(--space-1)); left: 0; z-index: var(--z-menu); box-sizing: border-box; display: grid; min-width: 100%; margin: 0; padding: var(--space-1); list-style: none; background: var(--color-surface); border: var(--border-width-hairline) solid var(--color-border); border-radius: var(--radius-card); box-shadow: var(--shadow-raised); transform-origin: top center; opacity: 0; transform: translateY(calc(-1 * var(--menu-shift))) scale(var(--menu-enter-scale)); transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring); }
+.dropdown.is-open .dropdown-menu { opacity: 1; transform: none; }
+.dropdown-item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-input); color: var(--color-text); font-family: var(--font-body); font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); line-height: var(--line-height-tight); white-space: nowrap; cursor: pointer; opacity: 0; transform: translateY(calc(-1 * var(--menu-item-shift))); transition: opacity var(--duration-menu) var(--ease-out), transform var(--duration-menu) var(--ease-spring), background-color var(--duration-fast) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--menu-stagger) + var(--menu-stagger) / 2); }
+.dropdown.is-open .dropdown-item { opacity: 1; transform: none; }
+.dropdown.is-closing .dropdown-item, .dropdown-item.is-active { transition-delay: 0s; }
+.dropdown-item.is-active { background: var(--color-tile); }
+.dropdown-item[aria-selected="true"] { font-weight: var(--font-weight-bold); }
+.dropdown-item[aria-selected="true"]::after { content: ""; flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--icon-circle-check) center / contain no-repeat; mask: var(--icon-circle-check) center / contain no-repeat; }
+
+/* Стос сповіщень (kit.js, Kit.toastStack): нові прилітають згори, позаду визирають ще два,
+   наведення розгортає стос у список, свайп убік або «×» прибирає. Без скрипта — звичайний список. */
+.toasts.is-stack { display: block; transition: height var(--duration-slide) var(--ease-spring); }
+.is-stack > .toast { position: absolute; top: 0; left: 0; right: 0; transform-origin: center bottom; animation: none; touch-action: pan-y; cursor: grab; will-change: transform; transition: transform var(--duration-slide) var(--ease-spring), opacity var(--duration-fast) var(--ease-out); }
+.is-stack > .toast > * { transition: opacity var(--duration-fast) var(--ease-out); }
+.is-stack > .toast.is-behind { overflow: hidden; }
+.is-stack > .toast.is-behind > *, .is-stack > .toast.is-behind::before { opacity: 0; }
+.is-stack > .toast.is-gone, .is-stack > .toast.is-leaving { opacity: 0; }
+.is-stack > .toast.is-entering { opacity: 0; transition: none; }
+.is-stack > .toast.is-dragging { cursor: grabbing; transition: none; }
+.is-stack > .toast.is-arrived .toast-ico { animation: kit-ico-in var(--duration-pop) var(--ease-spring) var(--icon-enter-delay) both; }
+@keyframes kit-ico-in { from { transform: scale(var(--icon-enter-scale)) rotate(var(--icon-enter-rotate)); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dropdown::after, .dropdown-menu, .dropdown-item, .toasts.is-stack, .is-stack > .toast, .is-stack > .toast > * { transition: none; } .dropdown-menu, .dropdown-item { transform: none; } .is-stack > .toast.is-arrived .toast-ico { animation: none; } }
+
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:is(:active, .is-active) { transform: none; } .card-status[data-status="sync"]::before, .spinner, .toast, .toast.is-new::before { animation: none; } }

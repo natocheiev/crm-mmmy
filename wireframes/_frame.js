@@ -340,42 +340,13 @@
       n.textContent = col.querySelectorAll("article.card:not([hidden])").length;
     });
   }
-  // Спільне чорне тло пружно переїжджає на вибраний чип, іконка вибраного підстрибує (kit.css, «Перемикання фільтра»).
-  function chipSlider(bar) {
-    var chips = bar.querySelectorAll(".chip[aria-pressed]");
-    if (!chips.length) return;
-    var ind = document.createElement("span");
-    ind.className = "chip-indicator";
-    ind.setAttribute("aria-hidden", "true");
-    bar.prepend(ind);
-    bar.classList.add("has-indicator");
-    function place(animate) {
-      var sel = bar.querySelector('.chip[aria-pressed="true"]');
-      ind.style.opacity = sel ? "" : "0";
-      if (!sel) return;
-      if (!animate) ind.style.transition = "none";
-      ind.style.width = sel.offsetWidth + "px";
-      ind.style.height = sel.offsetHeight + "px";
-      ind.style.transform = "translate(" + sel.offsetLeft + "px, " + sel.offsetTop + "px)";
-      if (!animate) { void ind.offsetWidth; ind.style.transition = ""; }
-    }
-    place(false);
-    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { place(false); }); chips.forEach(function (c) { ro.observe(c); }); }
-    chips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
-        place(true);
-        chip.classList.remove("is-pop"); void chip.offsetWidth; chip.classList.add("is-pop");
-      });
-      chip.addEventListener("animationend", function () { chip.classList.remove("is-pop"); });
-    });
-  }
+  // Анімація перемикання — Kit.chipSlider (design-system/kit.js).
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll('.app-header [role="group"]').forEach(function (bar) {
       var chips = bar.querySelectorAll(".chip[aria-pressed]");
       if (!chips.length) return;
       var root = bar.closest(".app-body") || document;
-      chipSlider(bar);
+      if (window.Kit) Kit.chipSlider(bar);
       chips.forEach(function (chip) {
         chip.addEventListener("click", function () { apply(root, chip.getAttribute("data-group")); });
       });

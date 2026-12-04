@@ -6,7 +6,7 @@
 
 **Імена.** Імена компонентів беремо звідси (CLAUDE.md §11). У колонці «Клас у кіті» — один API для компонента. «У вайрфреймах» — під якими назвами той самий компонент стоїть зараз. Ці назви перейменуємо, коли вайрфрейми перейдуть на кіт. Шапка і навігація мають у кіті ту саму розмітку, що у вайрфреймах.
 
-**Значення** — лише змінні з [tokens.css](./tokens.css); іконки — [icons.css](./icons.css).
+**Значення** — лише змінні з [tokens.css](./tokens.css); іконки — [icons.css](./icons.css). Поведінка (перемикання фільтра, список з галочкою, стос сповіщень) — [kit.js](./kit.js).
 
 ## Компоненти кіта
 
@@ -29,14 +29,14 @@
 | Смуга XP | `.seg` (`.s1…s5`, `.dark`, `.mid`, `.rest`) | так само | 3: board, day, rewards | частки груп; тони жовтого | залишок «у плані ще» |
 | Стан джерел | `.sync-pairs`, `.sync-pair` | так само | 2: board, sources | — | підключено, помилка, відключено, очікує |
 | Чекліст | `.checklist` | `.tw-list .tw-check` (Дошка), `.list` з чекбоксами (Задача) | 2: board, task | — | пункт виконано |
-| Поле і форма | `.form`, `.field`, `fieldset.field`, `.hint`, `.field-error` | `.form`, `.field`, `.hint`, `.has-error`, `.auth .field .error-text` | поле — 10: capture, connect, inbox, login, praise, rewards, signup, sources, theme, wishes; набір варіантів — 7 | текст, вибір, вибір з варіантів (radio), велике поле | помилка поля (`.has-error`) |
+| Поле і форма | `.form`, `.field`, `fieldset.field`, `.hint`, `.field-error` | `.form`, `.field`, `.hint`, `.has-error`, `.auth .field .error-text` | поле — 10: capture, connect, inbox, login, praise, rewards, signup, sources, theme, wishes; набір варіантів — 7 | текст, вибір, вибір з варіантів (radio), велике поле | помилка поля (`.has-error`); вибір відкриває список з галочкою (`.dropdown`, kit.js): галочка перевертається, меню виринає, пункти — по черзі |
 | Помилка | `.alert` | `.error-text` (застосунок), `.alert` (перший запуск) | error-text — 9: capture, inbox, praise, rewards, signup, sources, theme, trophies, wishes; alert — 4: connect, login, mood, signup | — | — |
 | Цитата | `.quote` | `blockquote` без класу | 4: capture, day, inbox, praise | на плитці; на жовтій і оливковій зоні | — |
 | Таблиця | `.table` | `table` без класу, `.notes-table` | 3: day, sources, theme | рядки-плитки; рядки з межею в зоні | — |
 | Прогрес і кроки | `progress.progress`, `.progress.is-thin`, `.steps` | `progress.mot-progress`, `.fr-progress > span`, `.steps` | прогрес — 4: rewards, trophies, connect, onboarding; кроки — 2: connect, task | XP до нагороди; тонка смуга першого запуску | крок пройдено / поточний / наступний |
 | Розділювач «або» | `.or` | так само | 2: login, signup | — | — |
 | Заглушки завантаження | `.placeholder` + `.ph-line`, `.ph-card`, `.ph-button`, `.ph-field`, `.ph-preview`, `.ph-chip`, `.ph-logo`, `.ph-mark`; `.spinner` | так само | 12: board, capture, connect, day, inbox, onboarding, praise, rewards, sources, task, theme, trophies; спінер — 3: connect, login, signup | рядок, картка, кнопка, поле, прев'ю, чип, лого, знак | стан «завантаження» кожного екрана |
-| Сповіщення | `.toasts`, `.toast[data-kind]`, `.notes-table .note-row` | так само | 2: board (плашки), day («Сповіщення за сьогодні») | апрув, ачівка, нова задача, без відмітки, чекає понад 4 год, XP | нове (крапка) |
+| Сповіщення | `.toasts`, `.toast[data-kind]`, `.notes-table .note-row` | так само | 2: board (плашки), day («Сповіщення за сьогодні») | апрув, ачівка, нова задача, без відмітки, чекає понад 4 год, XP | нове (крапка); стос (`.is-stack`, kit.js): прилітають згори, позаду визирають ще два, наведення розгортає, свайп убік або «×» прибирає |
 
 ## Не в кіті: компонент одного екрана
 

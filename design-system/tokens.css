@@ -293,6 +293,26 @@
   --icon-hover-scale: 1.15;         /* іконка чипа при наведенні */
   --icon-pop-scale: 1.25;
   --icon-pop-rotate: 10deg;
+  /* Список з галочкою (2026-12-04, за референсом автора — shadcn button-group-12) */
+  --duration-menu: 320ms;           /* меню виринає */
+  --duration-chevron: 450ms;        /* галочка пружно перевертається */
+  --menu-enter-scale: 0.97;
+  --menu-shift: 4px;                /* меню виринає згори на стільки */
+  --menu-item-shift: 5px;
+  --menu-stagger: 40ms;             /* пункти з'являються по черзі */
+  --z-menu: 30;
+  /* Стос сповіщень (2026-12-04, за референсом автора — shadcn card-26) */
+  --stack-peek-y: 10px;             /* на скільки визирає сповіщення позаду */
+  --stack-peek-scale: 0.05;         /* на скільки кожне наступне менше */
+  --stack-enter-scale: 0.92;        /* нове прилітає трохи меншим */
+  --stack-leave-scale: 0.9;         /* закрите «×» тане й зменшується */
+  --stack-arrive-interval: 700ms;   /* сповіщення прилітають по одному */
+  --stack-swipe-dismiss: 90px;      /* свайп далі цього прибирає сповіщення */
+  --stack-swipe-fade: 160px;        /* на цій відстані сповіщення зникає повністю */
+  --stack-swipe-out: 420px;         /* куди відлітає прибране свайпом */
+  --icon-enter-scale: 0.4;          /* іконка нового сповіщення розкручується з малої */
+  --icon-enter-rotate: -20deg;
+  --icon-enter-delay: 100ms;
   --nav-width: 88px;                /* вузька рейка навігації */
   --nav-width-wide: 240px;          /* широка рейка з підписами */
   --nav-padding-y: 20px;

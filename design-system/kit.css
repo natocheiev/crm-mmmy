@@ -435,7 +435,7 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 @media (prefers-reduced-motion: reduce) { .dropdown::after, .dropdown-menu, .dropdown-item, .toasts.is-stack, .is-stack > .toast, .is-stack > .toast > * { transition: none; } .dropdown-menu, .dropdown-item { transform: none; } .is-stack > .toast.is-arrived .toast-ico { animation: none; } }
 
 /* Шапка стосу сповіщень (kit.js): «Сповіщення», лічильник «N нових» / «усього N», «Очистити все»; порожньо — «Усе переглянуто» */
-.toasts-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0 var(--space-1) var(--space-1); background: var(--color-bg); border-radius: var(--radius-pill); }
+.toasts-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0 var(--space-1) var(--space-1); }
 .toasts-title { margin: 0; font-family: var(--font-display); font-weight: var(--font-weight-semibold); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
 .toasts-badge { display: inline-flex; align-items: center; min-height: var(--space-6); padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .toasts-badge.is-pop { animation: kit-badge-pop var(--duration-pop) var(--ease-spring); }

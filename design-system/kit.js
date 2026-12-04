@@ -158,7 +158,6 @@
         var text = unread > 0 ? plural(badge, unread) : (badge.getAttribute("data-total") || "{N}").replace("{N}", list.length);
         if (text !== lastBadge) {
           badge.textContent = text; lastBadge = text;
-          badge.classList.toggle("is-total", unread === 0);
           badge.classList.remove("is-pop"); void badge.offsetWidth; badge.classList.add("is-pop");
         }
       }
@@ -230,9 +229,19 @@
     }
     function tick() { if (!expanded) next(); }
 
-    section.addEventListener("mouseenter", function () { setExpanded(true); });
+    /* «×» ховає стос для роботи, стрілка повертає; нові далі рахуються в лічильнику */
+    var toggle = section.querySelector(".toasts-toggle"), hidden = false;
+    if (toggle) toggle.addEventListener("click", function () {
+      hidden = !hidden;
+      section.classList.toggle("is-hidden", hidden);
+      var label = toggle.getAttribute(hidden ? "data-show" : "data-hide");
+      toggle.setAttribute("aria-expanded", String(!hidden));
+      if (label) { toggle.setAttribute("aria-label", label); toggle.title = label; }
+      if (hidden) setExpanded(false);
+    });
+    stack.addEventListener("mouseenter", function () { if (!hidden) setExpanded(true); });
     section.addEventListener("mouseleave", function () { setExpanded(false); });
-    section.addEventListener("focusin", function () { setExpanded(true); });
+    section.addEventListener("focusin", function (e) { if (!hidden && !e.target.closest(".toasts-head")) setExpanded(true); });
     section.addEventListener("focusout", function (e) { if (!section.contains(e.relatedTarget)) setExpanded(false); });
     if (clearBtn) clearBtn.addEventListener("click", function () {
       items().forEach(function (t, i) { dismiss(t, 0, true, reduce ? 0 : i * stagger); });

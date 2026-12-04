@@ -123,13 +123,13 @@ button, a.btn { font-family: var(--font-body); font-weight: var(--font-weight-bo
 .search-empty { margin: 0; padding: var(--space-2) var(--space-3); color: var(--color-text-muted); font-size: var(--font-size-sm); }
 
 /* ---------- 5. Кнопки: однакові на всіх сторінках ---------- */
-a.btn, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle, .toast-close)) { background: transparent; color: var(--color-text); border: var(--border-width) solid var(--color-text); padding: var(--space-2) var(--space-4); }
+a.btn, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle, .toast-close, .toasts-toggle)) { background: transparent; color: var(--color-text); border: var(--border-width) solid var(--color-text); padding: var(--space-2) var(--space-4); }
 a.btn.primary, button.primary { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
-a.btn, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle, .toast-close)) { transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-press) var(--ease-out); }
-a.btn:hover, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle, .toast-close)):not(:disabled):hover { background: var(--color-tile); }
+a.btn, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle, .toast-close, .toasts-toggle)) { transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-press) var(--ease-out); }
+a.btn:hover, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle, .toast-close, .toasts-toggle)):not(:disabled):hover { background: var(--color-tile); }
 a.btn.primary:hover, button.primary:not(:disabled):hover { background: var(--color-primary); color: var(--color-on-primary-muted); }
-a.btn:active, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle, .toast-close)):not(:disabled):active { transform: scale(var(--press-scale)); }
-@media (prefers-reduced-motion: reduce) { a.btn, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle, .toast-close)) { transition: none; } a.btn:active, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle, .toast-close)):active { transform: none; } }
+a.btn:active, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle, .toast-close, .toasts-toggle)):not(:disabled):active { transform: scale(var(--press-scale)); }
+@media (prefers-reduced-motion: reduce) { a.btn, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle, .toast-close, .toasts-toggle)) { transition: none; } a.btn:active, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .today-toggle, .toast-close, .toasts-toggle)):active { transform: none; } }
 .card .btn { justify-self: start; padding: var(--space-1) var(--space-3); font-size: var(--font-size-xs); }
 
 /* ---------- 6. Зони над дошкою: кожна залита своїм кольором, з великою фігурою-декором ---------- */
@@ -395,7 +395,7 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
    Маленьке сповіщення вгорі праворуч, як системне на Mac: іконка, один рядок, час. Клік — перейти туди, де інформація;
    «×» — закрити. Нове коротко блимає. Коли вкладка не активна — системне сповіщення браузера (Notification API). */
 .device { position: relative; }
-.toasts { position: absolute; top: var(--toast-offset); right: var(--toast-offset); z-index: 20; width: var(--toast-width); display: grid; gap: var(--space-2); }
+.toasts { position: absolute; top: var(--toast-top); right: var(--toast-offset); z-index: 20; width: var(--toast-width); display: grid; gap: var(--space-2); }
 .toast { position: relative; display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); background: var(--color-surface); border: var(--border-width-hairline) solid var(--color-border); border-radius: var(--radius-card); box-shadow: var(--shadow-raised); animation: toast-in var(--duration-toast-in) var(--ease-out) both; }
 .toast > a { flex: 1; min-width: 0; display: flex; gap: var(--space-3); align-items: flex-start; color: var(--color-text); text-decoration: none; }
 .toast > a:hover b { text-decoration: underline; }
@@ -540,19 +540,30 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .card[data-group] { box-sizing: border-box; width: 100%; max-width: var(--card-max-width); }
 
 /* Шапка стосу сповіщень (kit.js): «Сповіщення», лічильник «N нових» / «усього N», «Очистити все»; порожньо — «Усе переглянуто» */
-.toasts-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); background: var(--color-surface); border: var(--border-width-hairline) solid var(--color-border); border-radius: var(--radius-pill); box-shadow: var(--shadow-raised); }
-.toasts-title { margin: 0; font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
-.toasts-badge { display: inline-flex; align-items: center; min-height: var(--space-5); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
-.toasts-badge.is-total { background: var(--color-tile); color: var(--color-text); }
+.toasts-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0 var(--space-1) var(--space-1); background: var(--color-bg); border-radius: var(--radius-pill); }
+.toasts-title { margin: 0; font-family: var(--font-display); font-weight: var(--font-weight-semibold); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
+.toasts-badge { display: inline-flex; align-items: center; min-height: var(--space-6); padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .toasts-badge.is-pop { animation: kit-badge-pop var(--duration-pop) var(--ease-spring); }
-.toasts-head .toasts-clear { margin-left: auto; }
+.toasts-head .toasts-clear { margin-left: auto; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.toasts-head .toasts-clear:hover { color: var(--color-text); }
+.toasts-toggle { flex: none; display: grid; place-items: center; width: var(--btn-height-sm); height: var(--btn-height-sm); padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-text-muted); cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.toasts-toggle:hover { background: var(--color-tile); color: var(--color-text); }
+.toasts-toggle::before { content: ""; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--icon-chevron-down) center / contain no-repeat; mask: var(--icon-chevron-down) center / contain no-repeat; transform: rotate(calc(var(--rotate-full) / 2)); transition: transform var(--duration-chevron) var(--ease-spring); }
+/* Сховано для роботи: лишається тільки рядок «Сповіщення · N нових», стос і «Очистити все» зникають; нові далі рахуються */
+.toasts.is-hidden .toasts-toggle::before { transform: none; }
+.toasts.is-hidden .toasts-head { margin-left: auto; padding-right: var(--space-1); }
+.toasts .toasts-list, .toasts .toasts-empty, .toasts-head .toasts-clear { transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s linear 0s; }
+.toasts.is-hidden .toasts-list, .toasts.is-hidden .toasts-empty, .toasts.is-hidden .toasts-clear { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s linear var(--duration-menu); }
+.toasts.is-hidden .toasts-list, .toasts.is-hidden .toasts-empty { transform: translateY(calc(-1 * var(--space-4))) scale(var(--menu-enter-scale)); transform-origin: top right; }
+.toasts.is-hidden { width: auto; }
 .toasts-empty { display: flex; align-items: center; justify-content: center; gap: var(--space-2); box-sizing: border-box; margin: 0; padding: var(--space-5); border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-card); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--font-size-sm); }
 .toasts-empty[hidden] { display: none; }
 .toasts-empty.is-shown { animation: kit-empty-in var(--duration-slide) var(--ease-spring); }
 .is-stack ~ .toasts-empty:not([hidden]) { margin-top: calc(-1 * var(--space-2)); }
 @keyframes kit-badge-pop { 40% { transform: scale(var(--icon-hover-scale)); } }
 @keyframes kit-empty-in { from { opacity: 0; transform: scale(var(--stack-empty-scale)); } }
-@media (prefers-reduced-motion: reduce) { .toasts-badge.is-pop, .toasts-empty.is-shown { animation: none; } }
-.toasts-head .toasts-clear { border-color: transparent; padding: var(--space-1) var(--space-3); font-size: var(--font-size-xs); }
+@media (prefers-reduced-motion: reduce) { .toasts-badge.is-pop, .toasts-empty.is-shown { animation: none; } .toasts .toasts-list, .toasts .toasts-empty, .toasts-head .toasts-clear, .toasts-toggle::before { transition: none; } }
+.toasts-head .toasts-clear { border-color: transparent; padding: var(--space-1) var(--space-3); }
 .toasts-head .toasts-clear:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
 .toasts-empty .icon { display: inline-block; flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--icon-circle-check) center / contain no-repeat; mask: var(--icon-circle-check) center / contain no-repeat; }
+.toasts.is-hidden .toasts-head .toasts-clear { display: none; }

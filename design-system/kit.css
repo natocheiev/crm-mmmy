@@ -377,7 +377,7 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 .spinner { display: inline-block; flex: none; box-sizing: border-box; width: var(--icon-size-sm); height: var(--icon-size-sm); border: var(--border-width-strong) solid currentColor; border-top-color: transparent; border-radius: var(--radius-pill); animation: kit-spin var(--duration-spin) linear infinite; }
 
 /* ========== 24. Сповіщення — плашка вгорі праворуч; на Підсумку дня — рядок таблиці ========== */
-.toasts { position: absolute; top: var(--toast-offset); right: var(--toast-offset); z-index: var(--z-toast); width: var(--toast-width); display: grid; gap: var(--space-2); }
+.toasts { position: absolute; top: var(--toast-top); right: var(--toast-offset); z-index: var(--z-toast); width: var(--toast-width); display: grid; gap: var(--space-2); }
 .toast { position: relative; box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border: var(--border-width-hairline) solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-raised); font-family: var(--font-body); animation: kit-toast-in var(--duration-toast-in) var(--ease-out) both; }
 .toast > a { flex: 1; min-width: 0; display: flex; gap: var(--space-3); align-items: flex-start; color: var(--color-text); text-decoration: none; }
 .toast-ico { flex: none; width: var(--icon-badge-size); height: var(--icon-badge-size); display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--toast-tone, var(--color-column)); }
@@ -435,18 +435,29 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 @media (prefers-reduced-motion: reduce) { .dropdown::after, .dropdown-menu, .dropdown-item, .toasts.is-stack, .is-stack > .toast, .is-stack > .toast > * { transition: none; } .dropdown-menu, .dropdown-item { transform: none; } .is-stack > .toast.is-arrived .toast-ico { animation: none; } }
 
 /* Шапка стосу сповіщень (kit.js): «Сповіщення», лічильник «N нових» / «усього N», «Очистити все»; порожньо — «Усе переглянуто» */
-.toasts-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); background: var(--color-surface); border: var(--border-width-hairline) solid var(--color-border); border-radius: var(--radius-pill); box-shadow: var(--shadow-raised); }
-.toasts-title { margin: 0; font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
-.toasts-badge { display: inline-flex; align-items: center; min-height: var(--space-5); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
-.toasts-badge.is-total { background: var(--color-tile); color: var(--color-text); }
+.toasts-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0 var(--space-1) var(--space-1); background: var(--color-bg); border-radius: var(--radius-pill); }
+.toasts-title { margin: 0; font-family: var(--font-display); font-weight: var(--font-weight-semibold); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
+.toasts-badge { display: inline-flex; align-items: center; min-height: var(--space-6); padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .toasts-badge.is-pop { animation: kit-badge-pop var(--duration-pop) var(--ease-spring); }
-.toasts-head .toasts-clear { margin-left: auto; }
+.toasts-head .toasts-clear { margin-left: auto; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.toasts-head .toasts-clear:hover { color: var(--color-text); }
+.toasts-toggle { flex: none; display: grid; place-items: center; width: var(--btn-height-sm); height: var(--btn-height-sm); padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-text-muted); cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.toasts-toggle:hover { background: var(--color-tile); color: var(--color-text); }
+.toasts-toggle::before { content: ""; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--icon-chevron-down) center / contain no-repeat; mask: var(--icon-chevron-down) center / contain no-repeat; transform: rotate(calc(var(--rotate-full) / 2)); transition: transform var(--duration-chevron) var(--ease-spring); }
+/* Сховано для роботи: лишається тільки рядок «Сповіщення · N нових», стос і «Очистити все» зникають; нові далі рахуються */
+.toasts.is-hidden .toasts-toggle::before { transform: none; }
+.toasts.is-hidden .toasts-head { margin-left: auto; padding-right: var(--space-1); }
+.toasts .toasts-list, .toasts .toasts-empty, .toasts-head .toasts-clear { transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s linear 0s; }
+.toasts.is-hidden .toasts-list, .toasts.is-hidden .toasts-empty, .toasts.is-hidden .toasts-clear { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s linear var(--duration-menu); }
+.toasts.is-hidden .toasts-list, .toasts.is-hidden .toasts-empty { transform: translateY(calc(-1 * var(--space-4))) scale(var(--menu-enter-scale)); transform-origin: top right; }
+.toasts.is-hidden { width: auto; }
 .toasts-empty { display: flex; align-items: center; justify-content: center; gap: var(--space-2); box-sizing: border-box; margin: 0; padding: var(--space-5); border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-card); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--font-size-sm); }
 .toasts-empty[hidden] { display: none; }
 .toasts-empty.is-shown { animation: kit-empty-in var(--duration-slide) var(--ease-spring); }
 .is-stack ~ .toasts-empty:not([hidden]) { margin-top: calc(-1 * var(--space-2)); }
 @keyframes kit-badge-pop { 40% { transform: scale(var(--icon-hover-scale)); } }
 @keyframes kit-empty-in { from { opacity: 0; transform: scale(var(--stack-empty-scale)); } }
-@media (prefers-reduced-motion: reduce) { .toasts-badge.is-pop, .toasts-empty.is-shown { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .toasts-badge.is-pop, .toasts-empty.is-shown { animation: none; } .toasts .toasts-list, .toasts .toasts-empty, .toasts-head .toasts-clear, .toasts-toggle::before { transition: none; } }
 
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:is(:active, .is-active) { transform: none; } .card-status[data-status="sync"]::before, .spinner, .toast, .toast.is-new::before { animation: none; } }
+.toasts.is-hidden .toasts-head .toasts-clear { display: none; }

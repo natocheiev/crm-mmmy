@@ -334,6 +334,7 @@
 | `capture-success.state.title_zadachu_zberezheno` | Швидке додавання · успіх | state | Задачу збережено |  |  | заголовок попапа | наш |  |
 | `capture-success.state.msg_vona_vzhe_na_doshtsi` | Швидке додавання · успіх | state | Вона вже на дошці, у колонці «Задачі». |  |  | повідомлення стану | наш |  |
 | `capture-success.state.btn_zakryty` | Швидке додавання · успіх | state | Закрити |  |  | кнопка і хрестик у куті (title, прихований текст) | наш |  |
+| `capture-offline.state.btn_zakryty` | Швидке додавання · capture-offline | state | Закрити |  |  | кнопка і хрестик у куті (title, прихований текст) | наш |  |
 | `capture.voice.btn_skasuvaty` | Швидке додавання · завантаження, capture-saving | voice | Скасувати |  |  | кнопка | наш |  |
 | `capture.voice.title_ty_skazav` | Швидке додавання · capture-fallback, capture-offline, успіх, базова | voice | Ти сказав |  |  | заголовок | наш |  |
 | `capture.voice.msg_zavtra_do_obidu` | Швидке додавання · capture-fallback, capture-offline, успіх, базова | voice | «Завтра до обіду обкладинку для статті в блог, Genesis» |  |  | повідомлення стану | дані: цитата з Telegram, Trello або похвала, назва групи — задає користувач |  |
@@ -357,7 +358,7 @@
 | `capture-heard-error.state.btn_vpysaty_tekstom` | Швидке додавання · capture-heard-error | state | Ввести текстом | Вписати текстом | Ввести текстом | кнопка | наш | дія: текстом |
 | `capture-offline.state.title_zberezheno_na_prystroi` | Швидке додавання · capture-offline | state | Збережено на пристрої |  |  | заголовок | наш |  |
 | `capture-offline.state.msg_ziednannia_nemaie_zadacha` | Швидке додавання · capture-offline | state | Зʼєднання немає. Задача на дошці з позначкою «очікує відправки» — відправлю сам. |  |  | повідомлення стану | наш |  |
-| `capture-offline.state.btn_na_doshku` | Швидке додавання · capture-offline | state | На дошку |  |  | кнопка | наш | дія: на-дошку |
+| `capture-offline.state.btn_na_doshku` | Швидке додавання · capture-offline | state | На дошку | На дошку | — замінено на «Закрити» (автор 2026-12-07) | кнопка | наш | дія: на-дошку |
 | `capture-parsed.state.title_perevir_zberezhu_cherez` | Швидке додавання · capture-parsed | state | Перевір — збережу через 3 с | Перевір — збережу через 3 с | — прибрано (автор 2026-12-07: голос — рядок без підказок; стани «Перевірка розпізнаного» і «Правка» злито з базовою формою) | заголовок | наш |  |
 | `capture-parsed.state.msg_nazva_zapysatysia_do` | Швидке додавання · capture-parsed | state | Назва: Записатися до стоматолога | Назва: Записатися до стоматолога | — прибрано (автор 2026-12-07: голос — рядок без підказок; стани «Перевірка розпізнаного» і «Правка» злито з базовою формою) | повідомлення стану | змішаний — наш підпис + дані: назва задачі |  |
 | `capture-parsed.state.msg_hrupa_osobyste` | Швидке додавання · capture-parsed | state | Група: Особисте | Група: Особисте | — прибрано (автор 2026-12-07: голос — рядок без підказок; стани «Перевірка розпізнаного» і «Правка» злито з базовою формою) | повідомлення стану | наш |  |

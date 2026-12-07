@@ -1492,7 +1492,10 @@ fieldset:has(input[value="own"]:checked) .xp-own { display: grid; }
 .done-pop > .row { margin-top: var(--space-3); justify-content: center; }
 .done-badge { position: relative; display: grid; place-items: center; width: var(--done-badge-size); height: var(--done-badge-size); animation: kit-badge-in var(--duration-confetti) var(--ease-out) both; }
 .done-badge::before { content: ""; position: absolute; inset: 0; background: var(--color-zone-timer-deep); -webkit-mask: var(--shape-accent) center / contain no-repeat; mask: var(--shape-accent) center / contain no-repeat; transform: rotate(var(--shape-accent-rotate)); }
-.done-badge::after { content: ""; position: relative; width: var(--done-check-size); height: var(--done-check-size); background: var(--color-text); -webkit-mask: var(--icon-check) center / contain no-repeat; mask: var(--icon-check) center / contain no-repeat; }
+.done-badge::after { content: ""; position: relative; width: var(--done-check-size); height: var(--done-check-size); background: var(--color-text); -webkit-mask: var(--done-ico, var(--icon-check)) center / contain no-repeat; mask: var(--done-ico, var(--icon-check)) center / contain no-repeat; }
+/* «Збережено на пристрої»: та сама будова, жовта фігура з хмарою без звʼязку і без конфеті — це не свято, а «все гаразд, чекаю» */
+.done-badge.is-offline { --done-ico: var(--icon-cloud-off); }
+.done-badge.is-offline::before { background: var(--color-zone-today); }
 @keyframes kit-badge-in { 0% { transform: scale(var(--icon-enter-scale)) rotate(var(--icon-enter-rotate)); } 35% { transform: scale(var(--icon-hover-scale)); } 60%, 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .done-badge { animation: none; } }
 .zone-state a.pop-close { position: absolute; top: var(--space-3); right: var(--space-3); display: grid; place-items: center; width: var(--pop-close-size); height: var(--pop-close-size); border-radius: var(--radius-pill); color: var(--color-text); }

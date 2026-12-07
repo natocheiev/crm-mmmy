@@ -390,8 +390,8 @@ flowchart TD
     CAPTURE_FALLBACK -->|зберегти| CAPTURE_SAVING
     CAPTURE_FORM -->|«Зберегти» або сам через 3 с| CAPTURE_SAVING(["Швидке додавання: loading — зберігаю, велике коло по центру"])
     CAPTURE_SAVING --> Q_SAVE{"Задачу збережено?"}
-    Q_SAVE -->|ні| CAPTURE_OFFLINE(["Швидке додавання: попап — збережено на пристрої, відправлю, коли буде зʼєднання"])
-    CAPTURE_OFFLINE --> BOARD_PENDING(["Дошка: задача з позначкою «очікує відправки»"])
+    Q_SAVE -->|ні| CAPTURE_OFFLINE(["Швидке додавання: попап «Збережено на пристрої» — велика іконка, «Закрити»"])
+    CAPTURE_OFFLINE -->|закрити| BOARD_PENDING(["Дошка: задача з позначкою «очікує відправки»"])
     BOARD_PENDING --> Q_NET{"Зʼєднання повернулось?"}
     Q_NET -->|так| CAPTURE_SAVING
     Q_NET -->|ні| OK_LOCAL(("Job закрито: задачу зафіксовано на пристрої"))

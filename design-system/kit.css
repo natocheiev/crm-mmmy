@@ -319,7 +319,7 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 
 /* ========== 21. Прогрес і кроки ==========
    progress.progress — XP до нагороди (олива — «зароблено»); .progress.is-thin — смуга першого запуску;
-   .steps — кроки: пройдений — олива, поточний — чорний (aria-current="step"), наступні — плитка. */
+   .steps — кроки: пройдений — жовтий (автор 2026-12-07), поточний — чорний (aria-current="step"), наступні — плитка. */
 .progress { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: var(--progress-height); border: 0; border-radius: var(--radius-pill); overflow: hidden; background: var(--color-tile); color: var(--color-accent); }
 .progress::-webkit-progress-bar { background: var(--color-tile); }
 .progress::-webkit-progress-value { background: var(--color-accent); border-radius: var(--radius-pill); }
@@ -329,7 +329,7 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 .progress.is-thin::-moz-progress-bar { background: var(--color-primary); border-radius: 0; }
 .steps { display: flex; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-family: var(--font-body); }
 .steps li { flex: 1; padding: var(--space-2); border-radius: var(--radius-pill); background: var(--color-tile); color: var(--color-text-muted); text-align: center; font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
-.steps li.done { background: var(--color-accent); color: var(--color-on-accent); }
+.steps li.done { background: var(--color-zone-today); color: var(--color-text); }
 .steps li[aria-current="step"] { background: var(--color-primary); color: var(--color-on-primary); }
 
 /* ========== 22. Розділювач «або» ========== */
@@ -1288,6 +1288,9 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .auth .switch a, .auth a:not(.btn) { color: var(--color-text); font-weight: var(--font-weight-bold); }
 .pw-row a { font-size: var(--font-size-sm); }
 .pw-row label { font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); } /* як .field > label */
+/* «Забув пароль?» — одразу під полем пароля, ліворуч (Dropbox, Fresha у Mobbin; автор 2026-12-07) */
+.field > .field-link { margin: var(--space-1) 0 0; font-size: var(--font-size-sm); }
+.field > .field-link a { color: var(--color-text); font-weight: var(--font-weight-bold); }
 .address { font-weight: var(--font-weight-bold); color: var(--color-text); }
 .auth .placeholder.ph-mark { margin: 0 auto; font-size: var(--font-size-xs); color: var(--color-text-muted); }
 /* онбординг: текст ліворуч, ілюстрація праворуч */

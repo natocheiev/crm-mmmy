@@ -1,13 +1,13 @@
 <!doctype html>
 <!--
-Вайрфрейм: Підключення джерел (connect.html). Група «Перший запуск». Стан з flows: CONNECT_TG — крок 2. Код привʼязки й права адміністратора — припущення, як найпростіше дати боту бачити весь чат [?] (CLAUDE.md §3: privacy mode вимкнено).
+Вайрфрейм: Підключення джерел (connect.html). Група «Перший запуск». Стан з flows: CONNECT_TG — крок 2 — вхід у власний акаунт Telegram: номер телефону. Без бота і без прав адміністратора (рішення автора 2026-12-07).
 -->
 <html lang="uk" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="flow-node" content="CONNECT_TG">
-  <title>Підключення джерел — бот у Telegram — вайрфрейм</title>
+  <title>Підключення джерел — вхід у Telegram — вайрфрейм</title>
   <link rel="stylesheet" href="_frame.css?v=20261207zi">
   <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
   <link rel="stylesheet" href="../design-system/icons.css?v=20261207zi">
@@ -24,8 +24,8 @@
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Підключення джерел»"><p>Стани екрана «Підключення джерел»:</p><ul><li><a href="connect.html">Базова</a></li><li><a href="connect-error.html">Помилка</a></li><li><a href="connect-loading.html">Завантаження</a></li><li><a href="connect-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="connect-trello.html">Вибрати дошку Trello</a></li><li><a href="connect-telegram.html" aria-current="page">Бот у Telegram</a></li><li><a href="connect-telegram-error.html">Бот не бачить чат</a></li><li><a href="connect-groups.html">Групи</a></li></ul></nav>
-<nav class="flow-next" aria-label="Далі за flow"><p>Розвилка «Бот бачить чат?»: так → <a href="connect-groups.html">крок 3: групи</a> · ні → <a href="connect-telegram-error.html">бот не бачить чат</a> · «Назад» → <a href="connect-trello.html">крок 1</a></p></nav>
+<nav class="state-nav" aria-label="Стани екрана «Підключення джерел»"><p>Стани екрана «Підключення джерел»:</p><ul><li><a href="connect.html">Базова</a></li><li><a href="connect-error.html">Помилка</a></li><li><a href="connect-loading.html">Завантаження</a></li><li><a href="connect-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="connect-trello.html">Вибрати дошку Trello</a></li><li><a href="connect-telegram.html" aria-current="page">Вхід у Telegram</a></li><li><a href="connect-telegram-code.html">Код з Telegram</a></li><li><a href="connect-telegram-error.html">Код не підійшов</a></li><li><a href="connect-telegram-password.html">Хмарний пароль</a></li><li><a href="connect-telegram-chat.html">Вибрати чат</a></li><li><a href="connect-groups.html">Групи</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Номер → <a href="connect-telegram-code.html">код з Telegram</a> · «Назад» → <a href="connect-trello.html">крок 1</a></p></nav>
 <div class="device first-run">
   <progress class="progress is-thin" max="3" value="1" aria-hidden="true">Крок 2 з 3</progress>
   <header class="fr-top">
@@ -35,12 +35,13 @@
   <main class="fr-main">
     <section class="wizard" aria-labelledby="wz-h">
       <ol class="steps" aria-label="Кроки підключення"><li class="done">Trello</li><li aria-current="step">Telegram</li><li>Групи</li></ol>
-      <h2 id="wz-h">Додай бота в робочий чат</h2>
-      <p class="lead">Повідомлення з твоєю відміткою стануть задачами, решта — «Можливими задачами». Так нічого не загубиться в чаті.</p>
-      <ol class="howto"><li><span>Відкрий бота в Telegram. <a class="btn btn-sm" href="https://t.me/" target="_blank" rel="noopener" title="Відкриється Telegram у новій вкладці">Відкрити бота</a></span></li><li><span>Додай його в робочий чат Monolead.</span></li><li><span>Зроби бота адміністратором чату — інакше він бачить лише повідомлення з відміткою.</span></li><li><span>Надішли в чат цей код, щоб привʼязати чат до акаунта:</span></li></ol>
-      <div class="copy-row"><span>/connect 4821</span><button type="button" class="btn btn-sm">Копіювати</button></div>
-      <p class="waiting"><span class="spinner" aria-hidden="true"></span>Чекаю код у чаті…</p>
-      <div class="wizard-actions"><a class="btn btn-block" href="connect-trello.html">Назад</a><a class="btn btn-block primary" href="connect-groups.html">Перевірити</a></div>
+      <h2 id="wz-h">Увійди в Telegram</h2>
+      <p class="lead">CRM читатиме робочий чат з твого акаунта. У чаті нічого не зміниться: ні бота, ні прав адміністратора — учасники цього не бачать.</p>
+      <form>
+        <div class="field"><label for="tg-phone">Номер телефону</label><input id="tg-phone" type="tel" placeholder="+380 __ ___ __ __" autocomplete="tel"><p class="hint">Telegram надішле код у застосунок.</p></div>
+      </form>
+      <p class="muted">CRM лише читає чат і нічого не пише. Вимкнути можна будь-коли: Telegram → Налаштування → Пристрої.</p>
+      <div class="wizard-actions"><a class="btn btn-block" href="connect-trello.html">Назад</a><a class="btn btn-block primary" href="connect-telegram-code.html">Надіслати код</a></div>
     </section>
   </main>
 </div>

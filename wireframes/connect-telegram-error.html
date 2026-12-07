@@ -1,13 +1,13 @@
 <!doctype html>
 <!--
-Вайрфрейм: Підключення джерел (connect.html). Група «Перший запуск». Стан з flows: CONNECT_TG_ERR — бот не в чаті або privacy mode увімкнено.
+Вайрфрейм: Підключення джерел (connect.html). Група «Перший запуск». Стан з flows: CONNECT_TG_ERR — error — код не підійшов.
 -->
 <html lang="uk" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="flow-node" content="CONNECT_TG_ERR">
-  <title>Підключення джерел — бот не бачить чат — вайрфрейм</title>
+  <title>Підключення джерел — код не підійшов — вайрфрейм</title>
   <link rel="stylesheet" href="_frame.css?v=20261207zi">
   <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
   <link rel="stylesheet" href="../design-system/icons.css?v=20261207zi">
@@ -24,8 +24,8 @@
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Підключення джерел»"><p>Стани екрана «Підключення джерел»:</p><ul><li><a href="connect.html">Базова</a></li><li><a href="connect-error.html">Помилка</a></li><li><a href="connect-loading.html">Завантаження</a></li><li><a href="connect-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="connect-trello.html">Вибрати дошку Trello</a></li><li><a href="connect-telegram.html">Бот у Telegram</a></li><li><a href="connect-telegram-error.html" aria-current="page">Бот не бачить чат</a></li><li><a href="connect-groups.html">Групи</a></li></ul></nav>
-<nav class="flow-next" aria-label="Далі за flow"><p>перевірити ще раз → <a href="connect-telegram.html">крок 2</a> · назад → <a href="connect-trello.html">крок 1</a></p></nav>
+<nav class="state-nav" aria-label="Стани екрана «Підключення джерел»"><p>Стани екрана «Підключення джерел»:</p><ul><li><a href="connect.html">Базова</a></li><li><a href="connect-error.html">Помилка</a></li><li><a href="connect-loading.html">Завантаження</a></li><li><a href="connect-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="connect-trello.html">Вибрати дошку Trello</a></li><li><a href="connect-telegram.html">Вхід у Telegram</a></li><li><a href="connect-telegram-code.html">Код з Telegram</a></li><li><a href="connect-telegram-error.html" aria-current="page">Код не підійшов</a></li><li><a href="connect-telegram-password.html">Хмарний пароль</a></li><li><a href="connect-telegram-chat.html">Вибрати чат</a></li><li><a href="connect-groups.html">Групи</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>повторити → <a href="connect-telegram-code.html">код з Telegram</a> · назад → <a href="connect-telegram.html">номер телефону</a></p></nav>
 <div class="device first-run">
   <progress class="progress is-thin" max="3" value="1" aria-hidden="true">Крок 2 з 3</progress>
   <header class="fr-top">
@@ -35,12 +35,13 @@
   <main class="fr-main">
     <section class="wizard" aria-labelledby="wz-h">
       <ol class="steps" aria-label="Кроки підключення"><li class="done">Trello</li><li aria-current="step">Telegram</li><li>Групи</li></ol>
-      <h2 id="wz-h">Додай бота в робочий чат</h2>
-      <p class="lead">Повідомлення з твоєю відміткою стануть задачами, решта — «Можливими задачами». Так нічого не загубиться в чаті.</p>
-      <div class="alert" role="alert"><div><b>Бот не бачить повідомлень</b>Перевір, що бот у чаті Monolead і має права адміністратора, і надішли код ще раз.</div></div>
-      <ol class="howto"><li><span>Відкрий бота в Telegram. <a class="btn btn-sm" href="https://t.me/" target="_blank" rel="noopener" title="Відкриється Telegram у новій вкладці">Відкрити бота</a></span></li><li><span>Додай його в робочий чат Monolead.</span></li><li><span>Зроби бота адміністратором чату — інакше він бачить лише повідомлення з відміткою.</span></li><li><span>Надішли в чат цей код, щоб привʼязати чат до акаунта:</span></li></ol>
-      <div class="copy-row"><span>/connect 4821</span><button type="button" class="btn btn-sm">Копіювати</button></div>
-      <div class="wizard-actions"><a class="btn btn-block" href="connect-trello.html">Назад</a><a class="btn btn-block primary" href="connect-telegram.html">Перевірити ще раз</a></div>
+      <h2 id="wz-h">Введи код з Telegram</h2>
+      <p class="lead">Надіслали в застосунок Telegram на <b>+380 67 123 45 67</b>.</p>
+      <form>
+        <div class="field has-error"><label for="tg-code">Код</label><input id="tg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="5" value="48213" aria-invalid="true" aria-describedby="tg-code-err"><p class="error-text" id="tg-code-err">Код не підійшов. Перевір цифри в Telegram або надішли новий.</p></div>
+      </form>
+      <p class="switch">Код не прийшов? <a href="connect-telegram-code.html">Надіслати ще раз</a> · Не той номер? <a href="connect-telegram.html">Змінити</a></p>
+      <div class="wizard-actions"><a class="btn btn-block" href="connect-telegram.html">Назад</a><a class="btn btn-block primary" href="connect-telegram-chat.html">Далі</a></div>
     </section>
   </main>
 </div>

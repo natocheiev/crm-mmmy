@@ -27,7 +27,7 @@
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Групи і джерела»"><p>Стани екрана «Групи і джерела»:</p><ul><li><a href="sources.html" aria-current="page">Базова</a></li><li><a href="sources-empty.html">Порожній</a></li><li><a href="sources-error.html">Помилка</a></li><li><a href="sources-loading.html">Завантаження</a></li><li><a href="sources-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="sources-bot-error.html">Бот: інструкція</a></li><li><a href="sources-bot-ok.html">Бот працює</a></li></ul></nav>
+<nav class="state-nav" aria-label="Стани екрана «Групи і джерела»"><p>Стани екрана «Групи і джерела»:</p><ul><li><a href="sources.html" aria-current="page">Базова</a></li><li><a href="sources-empty.html">Порожній</a></li><li><a href="sources-error.html">Помилка</a></li><li><a href="sources-loading.html">Завантаження</a></li><li><a href="sources-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="sources-bot-error.html">Telegram: увійти знову</a></li><li><a href="sources-bot-ok.html">Telegram працює</a></li></ul></nav>
 <div class="device">
 
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
@@ -90,16 +90,16 @@
         </form>
       </section>
       <section class="zone tone-olive" aria-labelledby="z2">
-        <p class="zone-label">Зона 2 · Telegram — <b>головна дія: перевірити бота</b></p>
+        <p class="zone-label">Зона 2 · Telegram — <b>головна дія: перевірити звʼязок</b></p>
         <div class="incoming-head">
           <h2 id="z2">Monolead · Telegram</h2>
           <ul class="sync-pairs" aria-label="Стан джерел: назва і час останнього оновлення">
-            <li class="sync-pair" title="бот у робочому чаті, privacy mode вимкнено, останнє повідомлення о 09:40"><span class="sp-name">Telegram</span><span class="sp-time">09:40</span><span class="visually-hidden"> — бот у робочому чаті, privacy mode вимкнено, останнє повідомлення о 09:40</span></li>
+            <li class="sync-pair" title="читаю робочий чат з твого акаунта, останнє повідомлення о 09:40"><span class="sp-name">Telegram</span><span class="sp-time">09:40</span><span class="visually-hidden"> — читаю робочий чат з твого акаунта, останнє повідомлення о 09:40</span></li>
           </ul>
         </div>
         <ul class="list">
-          <li>Бот у робочому чаті: <b>так</b></li>
-          <li>Privacy mode: <b>вимкнено</b> — бот бачить усі повідомлення</li>
+          <li>Вхід: <b>твій акаунт Telegram</b> — учасники чату цього не бачать</li>
+          <li>Чат: <b>Monolead — команда</b> — читаю всі повідомлення</li>
         </ul>
         <form class="form gap-top">
           <div class="field">
@@ -107,7 +107,7 @@
             <input id="tg-user" name="username" value="@designer_me">
             <p class="hint">Повідомлення з відміткою цього імені і відповіді на твої повідомлення стають задачами одразу. Решта — у «Можливі задачі».</p>
           </div>
-          <p class="row"><a class="btn primary" href="sources-loading.html">Перевірити бота</a></p>
+          <p class="row"><a class="btn primary" href="sources-loading.html">Перевірити звʼязок</a></p>
         </form>
       </section>
       </div>

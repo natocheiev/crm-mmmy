@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Вайрфрейм: Дошка (board.html). Стан з flows.md: BOARD_BOT_WARN — «Дошка: попередження — бот не бачить чат, повідомлення можуть губитись».
+  Вайрфрейм: Дошка (board.html). Стан з flows.md: BOARD_BOT_WARN — «Дошка: попередження — Telegram відключився, повідомлення не приходять».
   Окрема сторінка цього стану (рішення автора 2026-11-30: кожен крок flow — своя сторінка; _conventions.md §7).
   Зроблено з board.html: структура, шапка, навігація і зони ті самі; зверху — зона стану.
   Переходи — за flows.md (рядок «Далі за flow» над рамкою).
@@ -10,7 +10,7 @@
   <meta charset="utf-8">
   <meta name="flow-node" content="BOARD_BOT_WARN">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Дошка · бот не бачить чат — вайрфрейм</title>
+  <title>Дошка · Telegram відключився — вайрфрейм</title>
   <link rel="stylesheet" href="_frame.css?v=20261207zi">
   <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
   <link rel="stylesheet" href="../design-system/icons.css?v=20261207zi">
@@ -27,7 +27,7 @@
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Дошка»"><p>Стани екрана «Дошка»:</p><ul><li><a href="board.html">Базова</a></li><li><a href="board-empty.html">Порожній</a></li><li><a href="board-error.html">Помилка</a></li><li><a href="board-loading.html">Завантаження</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="board-source-off.html">Джерело відключено</a></li><li><a href="board-bot-warn.html" aria-current="page">Бот не бачить чат</a></li><li><a href="board-notification.html">Сповіщення</a></li></ul><p class="state-more-label">На базовій Дошці:</p><ul class="state-more"><li><a href="board.html#review">На ревʼю</a></li><li><a href="board.html#waiting">Чекає апрув</a></li><li><a href="board.html#sync">Очікує синхронізації</a></li><li><a href="board.html#pending">Очікує відправки</a></li><li><a href="board.html#drag">Перетягнути картку</a></li><li><a href="board.html#timer">Таймер</a></li></ul></nav>
+<nav class="state-nav" aria-label="Стани екрана «Дошка»"><p>Стани екрана «Дошка»:</p><ul><li><a href="board.html">Базова</a></li><li><a href="board-empty.html">Порожній</a></li><li><a href="board-error.html">Помилка</a></li><li><a href="board-loading.html">Завантаження</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="board-source-off.html">Джерело відключено</a></li><li><a href="board-bot-warn.html" aria-current="page">Telegram відключився</a></li><li><a href="board-notification.html">Сповіщення</a></li></ul><p class="state-more-label">На базовій Дошці:</p><ul class="state-more"><li><a href="board.html#review">На ревʼю</a></li><li><a href="board.html#waiting">Чекає апрув</a></li><li><a href="board.html#sync">Очікує синхронізації</a></li><li><a href="board.html#pending">Очікує відправки</a></li><li><a href="board.html#drag">Перетягнути картку</a></li><li><a href="board.html#timer">Таймер</a></li></ul></nav>
 <nav class="flow-next" aria-label="Далі за flow"><p>Далі за flows.md:</p><p><a href="sources.html">Групи і джерела</a></p></nav>
 <div class="device">
 
@@ -69,7 +69,7 @@
     <main class="app-main">
 
       <!-- Проблема з джерелом — тонкий системний банер під шапкою, як «зʼєднання втрачено» в Slack чи Gmail (2026-12-03), а не панель над Дошкою -->
-      <p class="sys-banner" data-state="error" role="alert"><span><b>Бот не бачить чат Monolead.</b> Нові повідомлення можуть губитись — перевір, що бот у чаті й має права адміністратора.</span><a class="btn primary" href="sources.html">Перевірити бота</a></p>
+      <p class="sys-banner" data-state="error" role="alert"><span><b>Telegram відключився.</b> Нові повідомлення з Monolead не приходять — увійди в Telegram ще раз.</span><a class="btn primary" href="sources.html">Перевірити звʼязок</a></p>
 
 
       <!-- Зони над дошкою (макет Figma 2026-12-03): ряд 1 — «Вхідне» і «Таймер», ряд 2 — «Сьогодні» і «Панель приладів».
@@ -83,7 +83,7 @@
           <h2 id="z2" class="stat"><span class="stat-num">3</span><span class="stat-label">можливі задачі з Telegram ще не розібрані</span></h2>
           <ul class="sync-pairs" aria-label="Стан джерел: назва і час останнього оновлення">
             <li class="sync-pair" title="дошку Genesis синхронізовано о 09:12"><span class="sp-name">Trello</span><span class="sp-time">09:12</span><span class="visually-hidden"> — дошку Genesis синхронізовано о 09:12</span></li>
-            <li class="sync-pair is-off" title="бот не бачить чат з 09:40"><span class="sp-name">Telegram</span><span class="sp-time">вимкнено</span><span class="visually-hidden"> — бот не бачить чат з 09:40</span></li>
+            <li class="sync-pair is-off" title="сеанс Telegram завершено о 09:40"><span class="sp-name">Telegram</span><span class="sp-time">вимкнено</span><span class="visually-hidden"> — сеанс Telegram завершено о 09:40</span></li>
           </ul>
         </div>
         <p class="muted">Повідомлення з робочого чату без відмітки. Найстаріше: «Можеш глянути макет картки товару до вечора?», 2 год тому.</p>

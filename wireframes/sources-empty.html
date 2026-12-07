@@ -4,7 +4,7 @@
   Job (JTBD.md): ГР (задачі «з різних місць», розрізняти групи); J1; J2 (без підключеного чату задачі з Telegram не прийдуть). Персона: primary — автор (personas.md).
   Крок main flow (flows.md, «Main job»): BOARD_EMPTY → «підключити» → SOURCES.
   Текст стану — sitemap.md, «Екрани», колонка «Стани». Зразок розмітки — board.html.
-  Дія, з якої людина почне: «Підключити Trello». Telegram — інструкція з трьох кроків (CLAUDE.md §3: privacy mode вимкнено).
+  Дія, з якої людина почне: «Підключити Trello». Telegram — вхід у власний акаунт з трьох кроків (CLAUDE.md §3).
 -->
 <html lang="uk" data-root="../">
 <head>
@@ -27,7 +27,7 @@
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Групи і джерела»"><p>Стани екрана «Групи і джерела»:</p><ul><li><a href="sources.html">Базова</a></li><li><a href="sources-empty.html" aria-current="page">Порожній</a></li><li><a href="sources-error.html">Помилка</a></li><li><a href="sources-loading.html">Завантаження</a></li><li><a href="sources-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="sources-bot-error.html">Бот: інструкція</a></li><li><a href="sources-bot-ok.html">Бот працює</a></li></ul></nav>
+<nav class="state-nav" aria-label="Стани екрана «Групи і джерела»"><p>Стани екрана «Групи і джерела»:</p><ul><li><a href="sources.html">Базова</a></li><li><a href="sources-empty.html" aria-current="page">Порожній</a></li><li><a href="sources-error.html">Помилка</a></li><li><a href="sources-loading.html">Завантаження</a></li><li><a href="sources-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="sources-bot-error.html">Telegram: увійти знову</a></li><li><a href="sources-bot-ok.html">Telegram працює</a></li></ul></nav>
 <div class="device">
 
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
@@ -77,19 +77,19 @@
         </form>
       </section>
       <section class="zone tone-olive" aria-labelledby="z2">
-        <p class="zone-label">Зона 2 · Telegram — <b>головна дія: перевірити бота</b></p>
+        <p class="zone-label">Зона 2 · Telegram — <b>головна дія: перевірити звʼязок</b></p>
         <div class="incoming-head">
           <h2 id="z2">Monolead · Telegram</h2>
           <ul class="sync-pairs" aria-label="Стан джерел: назва і час останнього оновлення">
-            <li class="sync-pair is-off" title="бота ще не додано в робочий чат"><span class="sp-name">Telegram</span><span class="sp-time">не підключено</span><span class="visually-hidden"> — бота ще не додано в робочий чат</span></li>
+            <li class="sync-pair is-off" title="ще не входив у Telegram"><span class="sp-name">Telegram</span><span class="sp-time">не підключено</span><span class="visually-hidden"> — ще не входив у Telegram</span></li>
           </ul>
         </div>
         <ol class="list gap-top">
-          <li>1. Додай бота CRM у груповий чат Monolead.</li>
-          <li>2. У @BotFather вимкни privacy mode: /setprivacy, потім Disable. Так бот бачитиме всі повідомлення, а не лише команди.</li>
-          <li>3. Натисни «Перевірити бота».</li>
+          <li>1. Натисни «Увійти в Telegram» і введи свій номер.</li>
+          <li>2. Введи код, який Telegram надішле в застосунок.</li>
+          <li>3. Вибери робочий чат Monolead.</li>
         </ol>
-        <p class="row gap-top"><a class="btn primary" href="sources-loading.html">Перевірити бота</a></p>
+        <p class="row gap-top"><a class="btn primary" href="sources-loading.html">Увійти в Telegram</a></p>
       </section>
       </div>
       <section class="zone tone-pink" aria-labelledby="z3">

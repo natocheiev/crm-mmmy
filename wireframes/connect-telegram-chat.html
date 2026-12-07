@@ -1,0 +1,52 @@
+<!doctype html>
+<!--
+Вайрфрейм: Підключення джерел (connect.html). Група «Перший запуск». Стан з flows: CONNECT_TG_CHAT — вибір робочого чату зі списку чатів акаунта.
+-->
+<html lang="uk" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="flow-node" content="CONNECT_TG_CHAT">
+  <title>Підключення джерел — вибрати чат — вайрфрейм</title>
+  <link rel="stylesheet" href="_frame.css?v=20261207zi">
+  <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207zi">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207zi">
+  <link rel="stylesheet" href="../design-system/kit.css?v=20261207zi">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <script src="../design-system/kit.js?v=20261207zi" defer></script>
+  <script src="_frame.js?v=20261207zi" defer></script>
+  <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body>
+<nav class="state-nav" aria-label="Стани екрана «Підключення джерел»"><p>Стани екрана «Підключення джерел»:</p><ul><li><a href="connect.html">Базова</a></li><li><a href="connect-error.html">Помилка</a></li><li><a href="connect-loading.html">Завантаження</a></li><li><a href="connect-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="connect-trello.html">Вибрати дошку Trello</a></li><li><a href="connect-telegram.html">Вхід у Telegram</a></li><li><a href="connect-telegram-code.html">Код з Telegram</a></li><li><a href="connect-telegram-error.html">Код не підійшов</a></li><li><a href="connect-telegram-password.html">Хмарний пароль</a></li><li><a href="connect-telegram-chat.html" aria-current="page">Вибрати чат</a></li><li><a href="connect-groups.html">Групи</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Далі → <a href="connect-groups.html">крок 3: групи</a> · «Назад» → <a href="connect-telegram-code.html">код</a></p></nav>
+<div class="device first-run">
+  <progress class="progress is-thin" max="3" value="1" aria-hidden="true">Крок 2 з 3</progress>
+  <header class="fr-top">
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><img class="logo-mark" src="../design-system/logo.svg" width="36" height="36" alt="">CRM-MMMY</a>
+    <p>Крок 2 з 3</p>
+  </header>
+  <main class="fr-main">
+    <section class="wizard" aria-labelledby="wz-h">
+      <ol class="steps" aria-label="Кроки підключення"><li class="done">Trello</li><li aria-current="step">Telegram</li><li>Групи</li></ol>
+      <h2 id="wz-h">Який чат читати?</h2>
+      <p class="lead">Повідомлення з твоєю відміткою і відповіді тобі стануть задачами, решта — «Можливими задачами».</p>
+      <fieldset class="pick">
+        <legend class="visually-hidden">Робочий чат Telegram</legend>
+        <label><input type="radio" name="chat" checked><span>Monolead — команда</span><span class="muted">12 учасників</span></label>
+        <label><input type="radio" name="chat"><span>Monolead — дизайн</span><span class="muted">5 учасників</span></label>
+        <label><input type="radio" name="chat"><span>Дизайнери Києва</span><span class="muted">340 учасників</span></label>
+      </fieldset>
+      <p class="hint">Чат можна змінити пізніше в «Групи і джерела».</p>
+      <div class="wizard-actions"><a class="btn btn-block" href="connect-telegram-code.html">Назад</a><a class="btn btn-block primary" href="connect-groups.html">Далі</a></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -4,7 +4,7 @@
   Job (JTBD.md): ГР (задачі «з різних місць», розрізняти групи); J1; J2 (без підключеного чату задачі з Telegram не прийдуть). Персона: primary — автор (personas.md).
   Крок main flow (flows.md, «Main job»): SOURCES_LOADING(["Групи і джерела: loading — підключаю"]).
   Текст стану — sitemap.md, «Екрани», колонка «Стани». Зразок розмітки — board.html.
-  Продукт чекає на відповідь Trello з колонками дошки і на перевірку бота в чаті. Інший варіант (sitemap.md): «Перевіряю бота».
+  Продукт чекає на відповідь Trello з колонками дошки і на перевірку звʼязку з Telegram. Інший варіант (sitemap.md): «Перевіряю звʼязок з Telegram».
 -->
 <html lang="uk" data-root="../">
 <head>
@@ -27,7 +27,7 @@
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Групи і джерела»"><p>Стани екрана «Групи і джерела»:</p><ul><li><a href="sources.html">Базова</a></li><li><a href="sources-empty.html">Порожній</a></li><li><a href="sources-error.html">Помилка</a></li><li><a href="sources-loading.html" aria-current="page">Завантаження</a></li><li><a href="sources-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="sources-bot-error.html">Бот: інструкція</a></li><li><a href="sources-bot-ok.html">Бот працює</a></li></ul></nav>
+<nav class="state-nav" aria-label="Стани екрана «Групи і джерела»"><p>Стани екрана «Групи і джерела»:</p><ul><li><a href="sources.html">Базова</a></li><li><a href="sources-empty.html">Порожній</a></li><li><a href="sources-error.html">Помилка</a></li><li><a href="sources-loading.html" aria-current="page">Завантаження</a></li><li><a href="sources-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="sources-bot-error.html">Telegram: увійти знову</a></li><li><a href="sources-bot-ok.html">Telegram працює</a></li></ul></nav>
 <nav class="flow-next" aria-label="Далі за flow"><p>Далі за flow (flows.md):</p><p>підключено → <a href="sources-success.html">успіх</a> · Trello не прийняв ключ → <a href="sources-error.html">помилка</a></p></nav>
 <div class="device">
 
@@ -73,11 +73,11 @@
         <p class="placeholder ph-field" aria-hidden="true"></p>
       </section>
       <section class="zone tone-olive" aria-labelledby="z2">
-        <p class="zone-label">Зона 2 · Telegram — <b>чекаю на дані — дія «перевірити бота» зʼявиться після завантаження</b></p>
+        <p class="zone-label">Зона 2 · Telegram — <b>чекаю на дані — дія «перевірити звʼязок» зʼявиться після завантаження</b></p>
         <div class="incoming-head">
           <h2 id="z2">Monolead · Telegram</h2>
           <ul class="sync-pairs" aria-label="Стан джерел: назва і час останнього оновлення">
-            <li class="sync-pair is-wait" title="перевіряю бота в робочому чаті"><span class="sp-name">Telegram</span><span class="sp-time">чекаю</span><span class="visually-hidden"> — перевіряю бота в робочому чаті</span></li>
+            <li class="sync-pair is-wait" title="перевіряю звʼязок з Telegram"><span class="sp-name">Telegram</span><span class="sp-time">чекаю</span><span class="visually-hidden"> — перевіряю звʼязок з Telegram</span></li>
           </ul>
         </div>
         <p class="placeholder ph-line" aria-hidden="true"></p>

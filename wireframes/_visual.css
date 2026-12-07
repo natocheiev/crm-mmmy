@@ -638,7 +638,7 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
    — збій синхронізації — коло кольору помилки з іконкою-попередженням;
    — дія прямо в сповіщенні: «У задачі» / «Відхилити», «Повторити»; після дії — рядок підтвердження, і сповіщення йде;
    — однакові нові згортаються: «ще N з Monolead»;
-   — «Позначити все прочитаним» прибирає крапки, сповіщення лишаються; перемикач «Усі · Нові». */
+   — «Позначити все прочитаним» прибирає крапки, сповіщення лишаються . */
 .toast[data-group] { --toast-tone: var(--g); }
 .toast.toast[data-kind="sync-error"] { --toast-icon: var(--icon-circle-warning); --toast-tone: var(--color-error); }
 .toast[data-kind="sync-error"] .toast-ico::after { background: var(--color-error-text); }
@@ -653,10 +653,4 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .toast-more.is-pop { animation: kit-badge-pop var(--duration-pop) var(--ease-spring); }
 .toast-more[hidden] { display: none; }
 .toasts .toasts-head { flex-wrap: wrap; row-gap: var(--space-2); }
-.toasts-filter-row { flex: 1 0 100%; display: flex; }
-.toasts-filter { position: relative; gap: var(--space-1); padding: var(--space-1); }
-.toasts-filter .chip { position: relative; z-index: 1; padding: var(--space-1) var(--space-3); border: 0; background: transparent; font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); }
-.toasts-filter .chip:not([aria-pressed="true"]):hover { background: transparent; color: var(--color-text-muted); }
-.toasts.is-hidden .toasts-filter-row { display: none; }
-.is-stack > .toast.is-filtered { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .toast-done, .toast-more.is-pop { animation: none; } }

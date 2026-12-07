@@ -156,20 +156,13 @@
     templates.forEach(function (t) { t.remove(); });
     templates = templates.map(function (t) { return t.cloneNode(true); }); // зразки для петлі — чисті копії, живі вузли змінюються
     stack.classList.add("is-stack");
-    var expanded = false, cursor = 0, timer = null, lastBadge = "", started = false, onlyNew = false;
-    var filterBar = section.querySelector(".toasts-filter");
+    var expanded = false, cursor = 0, timer = null, lastBadge = "", started = false;
 
     function all() { return Array.prototype.filter.call(stack.children, function (t) { return t.classList.contains("toast") && !t.classList.contains("is-leaving"); }); }
-    /* видимі в стосі: з перемикачем «Нові» — лише непрочитані */
-    function items() { return all().filter(function (t) { return !onlyNew || t.classList.contains("is-new"); }); }
+    function items() { return all(); }
     function head() {
       if (!started) return;
       var list = all(), unread = list.filter(function (t) { return t.classList.contains("is-new"); }).length;
-      if (filterBar) {
-        var ca = filterBar.querySelector('[data-count="all"]'), cn = filterBar.querySelector('[data-count="new"]');
-        if (ca) ca.textContent = list.length;
-        if (cn) cn.textContent = unread;
-      }
       if (badge) {
         var text = unread > 0 ? plural(badge, unread) : (badge.getAttribute("data-total") || "{N}").replace("{N}", list.length);
         if (text !== lastBadge) {
@@ -179,15 +172,13 @@
       }
       if (readBtn) readBtn.disabled = unread === 0;
       if (empty) {
-        var shown = items().length, et = empty.querySelector(".toasts-empty-text");
-        if (et) et.textContent = empty.getAttribute(onlyNew && list.length ? "data-new" : "data-all") || et.textContent;
+        var shown = list.length;
         if (shown === 0 && empty.hidden) { empty.hidden = false; empty.classList.remove("is-shown"); void empty.offsetWidth; empty.classList.add("is-shown"); }
         else if (shown > 0) empty.hidden = true;
       }
       if (typeof bellBadge === "function") bellBadge();
     }
     function layout() {
-      all().forEach(function (t) { t.classList.toggle("is-filtered", onlyNew && !t.classList.contains("is-new")); });
       var list = items(), y = 0;
       list.forEach(function (t) { t.style.height = ""; });
       var hs = list.map(function (t) { return t.offsetHeight; }), h0 = hs[0] || 0;
@@ -343,17 +334,6 @@
       all().forEach(function (t, i) { setTimeout(function () { t.classList.remove("is-new"); }, reduce ? 0 : i * stagger); });
       setTimeout(layout, reduce ? 0 : all().length * stagger);
     });
-    /* перемикач «Усі · Нові» */
-    if (filterBar) {
-      chipSlider(filterBar);
-      filterBar.addEventListener("click", function (e) {
-        var c = e.target.closest(".chip[data-filter]");
-        if (!c) return;
-        filterBar.querySelectorAll(".chip[data-filter]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === c)); });
-        onlyNew = c.getAttribute("data-filter") === "new";
-        layout();
-      });
-    }
     stack.addEventListener("click", function (e) {
       var b = e.target.closest(".toast-close");
       if (b) { e.preventDefault(); e.stopPropagation(); dismiss(b.closest(".toast")); return; }

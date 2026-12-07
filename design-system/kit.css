@@ -1455,17 +1455,16 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 /* Тони: контури полів, груп і варіантів — білі, щоб відділялись від кольорової панелі; рожева — із серцем, як «Таймер» */
 .zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) :is(fieldset, .xp-opt) { border-color: var(--color-surface); }
 .zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) .field :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) { border-color: var(--color-surface); }
-.zone.tone-pink { position: relative; isolation: isolate; overflow: hidden; }
-.zone.tone-pink::before { content: ""; position: absolute; z-index: var(--z-decor); pointer-events: none; right: calc(var(--decor-timer-left) * -1); top: var(--decor-timer-top); width: var(--decor-timer-width); height: var(--decor-timer-height); background: var(--color-zone-timer-deep); -webkit-mask: var(--decor-heart) center / contain no-repeat; mask: var(--decor-heart) center / contain no-repeat; transform: rotate(var(--decor-timer-rotate)); }
+.zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue):not([data-state]) { position: relative; isolation: isolate; overflow: hidden; }
+.zone.tone-yellow { --tone-deep: var(--color-zone-today-deep); --tone-shape: var(--decor-plus); }
+.zone.tone-olive { --tone-deep: var(--color-accent-deep); --tone-shape: var(--decor-flower); }
+.zone.tone-pink { --tone-deep: var(--color-zone-timer-deep); --tone-shape: var(--decor-heart); }
+.zone.tone-blue { --tone-deep: var(--color-group-monolead-deep); --tone-shape: var(--decor-flower); }
+.zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue):not([data-state])::before { content: ""; position: absolute; z-index: var(--z-decor); pointer-events: none; right: var(--decor-tone-right); top: var(--decor-tone-top); width: var(--decor-tone-size); height: var(--decor-tone-size); background: var(--tone-deep); -webkit-mask: var(--tone-shape) center / contain no-repeat; mask: var(--tone-shape) center / contain no-repeat; transform: rotate(var(--decor-tone-rotate)); }
 
 /* Своє XP: поле зʼявляється, коли вибрано «своє» */
 .xp-own { display: none; }
 fieldset:has(input[value="own"]:checked) .xp-own { display: grid; }
-
-/* «Зберігаю…» — велике коло по центру попапа */
-.device .zone.zone-state.is-saving { align-items: center; text-align: center; padding-block: var(--space-8); }
-.loader-big { display: block; width: var(--loader-big-size); height: var(--loader-big-size); border-radius: var(--radius-pill); border: var(--loader-big-width) solid var(--color-zone-pink-tile); border-top-color: var(--color-primary); animation: kit-spin var(--duration-loader) linear infinite; }
-@media (prefers-reduced-motion: reduce) { .loader-big { animation: none; } }
 
 /* «Задачу збережено» — попап з конфеті */
 .confetti { position: absolute; inset: 0 0 auto 0; height: var(--confetti-fall); overflow: hidden; pointer-events: none; }
@@ -1486,8 +1485,8 @@ fieldset:has(input[value="own"]:checked) .xp-own { display: grid; }
    один рядок і «Закрити» — деталі людина щойно ввела сама, повторювати їх не треба */
 .device .zone.zone-state.done-pop { width: min(var(--popup-done-width), calc(100% - var(--space-8))); display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; padding: var(--space-8) var(--space-6) var(--space-6); overflow: hidden; }
 .done-pop > .zone-label { align-self: stretch; text-align: left; }
-.zone-state[data-state="celebrate"].done-pop h2 { justify-content: center; margin: 0; }
-.zone-state[data-state="celebrate"].done-pop h2::before { content: none; }
+.zone-state.done-pop h2 { justify-content: center; margin: 0; }
+.zone-state.done-pop h2::before { content: none; }
 .done-pop > p { margin: 0; }
 .done-pop > .row { margin-top: var(--space-3); justify-content: center; }
 .done-badge { position: relative; display: grid; place-items: center; width: var(--done-badge-size); height: var(--done-badge-size); animation: kit-badge-in var(--duration-confetti) var(--ease-out) both; }
@@ -1496,6 +1495,33 @@ fieldset:has(input[value="own"]:checked) .xp-own { display: grid; }
 /* «Збережено на пристрої»: та сама будова, жовта фігура з хмарою без звʼязку і без конфеті — це не свято, а «все гаразд, чекаю» */
 .done-badge.is-offline { --done-ico: var(--icon-cloud-off); }
 .done-badge.is-offline::before { background: var(--color-zone-today); }
+/* Усі попапи-повідомлення — та сама будова (автор 2026-12-07). Колір фігури — сенс: рожева — вдалося, жовта — до відома, теракотова — помилка; коло, що крутиться, — чекаю */
+.done-badge.is-info::before { background: var(--color-zone-today); }
+.done-badge.is-error::before { background: var(--color-error-text); }
+.done-badge.is-error::after { background: var(--color-on-error); }
+.done-badge.is-loading { animation: none; }
+.done-badge.is-loading::before { -webkit-mask: none; mask: none; transform: none; border-radius: var(--radius-pill); border: var(--space-2) solid var(--color-zone-pink-tile); border-top-color: var(--color-primary); animation: kit-spin var(--duration-loader) linear infinite; }
+.done-badge.is-loading::after { content: none; }
+.done-badge.is-loading::before { background: transparent; }
+/* у попапі помилку вже каже фігура — текст під заголовком звичайний, без червоної плашки */
+.done-pop .error-text { display: block; background: none; box-shadow: none; padding: 0; color: var(--color-text-muted); }
+.done-pop .error-text::before { content: none; }
+.done-pop .error-text b { color: var(--color-text); }
+@media (prefers-reduced-motion: reduce) { .done-badge.is-loading::before { animation: none; } }
+.done-badge.ico-warning { --done-ico: var(--icon-triangle-warning); }
+.done-badge.ico-info { --done-ico: var(--icon-circle-warning); }
+.done-badge.ico-cloud { --done-ico: var(--icon-cloud-off); }
+.done-badge.ico-close { --done-ico: var(--icon-close-md); }
+.done-badge.ico-pause { --done-ico: var(--icon-pause); }
+.done-badge.ico-play { --done-ico: var(--icon-play); }
+.done-badge.ico-gift { --done-ico: var(--icon-gift); }
+.done-badge.ico-star { --done-ico: var(--icon-star); }
+.done-badge.ico-chat { --done-ico: var(--icon-chat-circle-dots); }
+.done-badge.ico-mic { --done-ico: var(--icon-microphone); }
+.done-pop > :is(ol, ul) { text-align: left; }
+.done-pop > .row { flex-wrap: wrap; }
+/* Попап-форма: та сама вузька рамка і хрестик, але поля ліворуч — форму по центру читати важче */
+.device .zone.zone-state.pop-form { padding-top: var(--space-6); padding-right: calc(var(--pop-close-size) + var(--space-4)); }
 @keyframes kit-badge-in { 0% { transform: scale(var(--icon-enter-scale)) rotate(var(--icon-enter-rotate)); } 35% { transform: scale(var(--icon-hover-scale)); } 60%, 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .done-badge { animation: none; } }
 .zone-state a.pop-close { position: absolute; top: var(--space-3); right: var(--space-3); display: grid; place-items: center; width: var(--pop-close-size); height: var(--pop-close-size); border-radius: var(--radius-pill); color: var(--color-text); }

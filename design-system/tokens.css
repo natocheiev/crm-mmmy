@@ -306,6 +306,10 @@
   --done-badge-size: 104px;                         /* велика фігура з галочкою над заголовком */
   --done-check-size: 44px;
   --pop-close-size: 40px;                           /* хрестик у куті попапа */
+  --decor-tone-size: 440px;                         /* фігура на кольоровій панелі: більша за видиму частину, але не на все тло */
+  --decor-tone-right: -150px;
+  --decor-tone-top: -110px;
+  --decor-tone-rotate: -12deg;
   --focus-ring-offset: 2px;
   --link-underline-offset: 3px;
 

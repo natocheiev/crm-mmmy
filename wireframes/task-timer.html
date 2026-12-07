@@ -11,15 +11,15 @@
   <meta name="flow-node" content="TASK_TIMER">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Задача · таймер іде — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261207zc">
+  <link rel="stylesheet" href="_frame.css?v=20261207zd">
   <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261207zc">
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207zc">
-  <link rel="stylesheet" href="../design-system/kit.css?v=20261207zc">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207zd">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207zd">
+  <link rel="stylesheet" href="../design-system/kit.css?v=20261207zd">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <script src="../design-system/kit.js?v=20261207zc" defer></script>
+  <script src="../design-system/kit.js?v=20261207zd" defer></script>
   <script src="_frame.js?v=20261202a" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
@@ -58,8 +58,10 @@
 
     <main class="app-main">
 
-      <section class="zone zone-state" aria-labelledby="zs">
+      <section class="zone zone-state done-pop" role="dialog" aria-labelledby="zs">
         <p class="zone-label">Стан · Задача: таймер іде — міні-плашка на всіх екранах і час у вкладці — <b>головна дія: працювати з таймером</b></p>
+        <a class="pop-close" href="task.html" title="Закрити"><span class="visually-hidden">Закрити</span></a>
+        <span class="done-badge is-info ico-play" aria-hidden="true"></span>
         <h2 id="zs">Таймер іде · 0:42</h2>
         <p class="muted">Таймер «▶ 0:42 · Іконки для мобільного меню» видно на всіх екранах і в назві вкладки браузера.</p>
         <p class="row gap-top"><a class="btn" href="task-paused.html">Пауза</a> <a class="btn primary" href="board.html#review">Здати на ревʼю</a></p>

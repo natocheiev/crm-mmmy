@@ -11,15 +11,15 @@
   <meta name="flow-node" content="CAPTURE_FALLBACK">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Швидке додавання · поле для диктовки — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261207zc">
+  <link rel="stylesheet" href="_frame.css?v=20261207zd">
   <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261207zc">
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207zc">
-  <link rel="stylesheet" href="../design-system/kit.css?v=20261207zc">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207zd">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207zd">
+  <link rel="stylesheet" href="../design-system/kit.css?v=20261207zd">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <script src="../design-system/kit.js?v=20261207zc" defer></script>
+  <script src="../design-system/kit.js?v=20261207zd" defer></script>
   <script src="_frame.js?v=20261202a" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
@@ -58,8 +58,9 @@
 
     <main class="app-main">
 
-      <section class="zone zone-state" aria-labelledby="zs">
+      <section class="zone zone-state pop-form" role="dialog" aria-labelledby="zs">
         <p class="zone-label">Стан · Швидке додавання: поле для диктовки клавіатурою — <b>головна дія: надиктувати задачу</b></p>
+        <a class="pop-close" href="capture.html" title="Закрити"><span class="visually-hidden">Закрити</span></a>
         <h2 id="zs">Мікрофон тут не працює — диктуй клавіатурою</h2>
         <div class="field"><label for="cap-text">Задача</label><textarea id="cap-text" rows="3"></textarea><p class="hint">Натисни мікрофон на клавіатурі телефона і скажи задачу.</p></div>
         <p class="row gap-top"><a class="btn primary" href="board.html">Розібрати текст</a></p>

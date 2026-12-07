@@ -150,17 +150,26 @@
     var root = getComputedStyle(document.documentElement);
     var PEEK = 3, MAX = 5, peekY = px("--stack-peek-y", 10), peekScale = parseFloat(root.getPropertyValue("--stack-peek-scale")) || 0.05;
     var gap = px("--space-2", 8), arrive = ms("--stack-arrive-interval", 700), loop = ms("--stack-loop-interval", 3500), stagger = ms("--menu-stagger", 40);
-    var badge = section.querySelector(".toasts-badge"), clearBtn = section.querySelector(".toasts-clear"), empty = section.querySelector(".toasts-empty");
+    var badge = section.querySelector(".toasts-badge"), readBtn = section.querySelector(".toasts-read"), empty = section.querySelector(".toasts-empty");
     var templates = Array.prototype.slice.call(stack.querySelectorAll(":scope > .toast"));
     var queue = templates.slice().reverse(); // найстаріше прилітає першим
     templates.forEach(function (t) { t.remove(); });
+    templates = templates.map(function (t) { return t.cloneNode(true); }); // зразки для петлі — чисті копії, живі вузли змінюються
     stack.classList.add("is-stack");
-    var expanded = false, cursor = 0, timer = null, lastBadge = "", started = false;
+    var expanded = false, cursor = 0, timer = null, lastBadge = "", started = false, onlyNew = false;
+    var filterBar = section.querySelector(".toasts-filter");
 
-    function items() { return Array.prototype.filter.call(stack.children, function (t) { return t.classList.contains("toast") && !t.classList.contains("is-leaving"); }); }
+    function all() { return Array.prototype.filter.call(stack.children, function (t) { return t.classList.contains("toast") && !t.classList.contains("is-leaving"); }); }
+    /* видимі в стосі: з перемикачем «Нові» — лише непрочитані */
+    function items() { return all().filter(function (t) { return !onlyNew || t.classList.contains("is-new"); }); }
     function head() {
       if (!started) return;
-      var list = items(), unread = list.filter(function (t) { return t.classList.contains("is-new"); }).length;
+      var list = all(), unread = list.filter(function (t) { return t.classList.contains("is-new"); }).length;
+      if (filterBar) {
+        var ca = filterBar.querySelector('[data-count="all"]'), cn = filterBar.querySelector('[data-count="new"]');
+        if (ca) ca.textContent = list.length;
+        if (cn) cn.textContent = unread;
+      }
       if (badge) {
         var text = unread > 0 ? plural(badge, unread) : (badge.getAttribute("data-total") || "{N}").replace("{N}", list.length);
         if (text !== lastBadge) {
@@ -168,13 +177,17 @@
           badge.classList.remove("is-pop"); void badge.offsetWidth; badge.classList.add("is-pop");
         }
       }
-      if (clearBtn) clearBtn.disabled = list.length === 0;
+      if (readBtn) readBtn.disabled = unread === 0;
       if (empty) {
-        if (list.length === 0 && empty.hidden) { empty.hidden = false; empty.classList.remove("is-shown"); void empty.offsetWidth; empty.classList.add("is-shown"); }
-        else if (list.length > 0) empty.hidden = true;
+        var shown = items().length, et = empty.querySelector(".toasts-empty-text");
+        if (et) et.textContent = empty.getAttribute(onlyNew && list.length ? "data-new" : "data-all") || et.textContent;
+        if (shown === 0 && empty.hidden) { empty.hidden = false; empty.classList.remove("is-shown"); void empty.offsetWidth; empty.classList.add("is-shown"); }
+        else if (shown > 0) empty.hidden = true;
       }
+      if (typeof bellBadge === "function") bellBadge();
     }
     function layout() {
+      all().forEach(function (t) { t.classList.toggle("is-filtered", onlyNew && !t.classList.contains("is-new")); });
       var list = items(), y = 0;
       list.forEach(function (t) { t.style.height = ""; });
       var hs = list.map(function (t) { return t.offsetHeight; }), h0 = hs[0] || 0;
@@ -196,7 +209,36 @@
       stack.style.height = (list.length ? (expanded ? y - gap : h0 + Math.max(0, peeking - 1) * peekY) : 0) + "px";
       head();
     }
+    /* однакові нові (та сама група й вид) згортаються в одне: «ще N з Monolead» */
+    var COLLAPSE = { task: true };
+    function collapse(t) {
+      var front = all()[0];
+      if (!front || !COLLAPSE[t.getAttribute("data-kind")] || !front.classList.contains("is-new")) return false;
+      if (front.getAttribute("data-kind") !== t.getAttribute("data-kind") || front.getAttribute("data-group") !== t.getAttribute("data-group")) return false;
+      var more = front.querySelector(".toast-more");
+      if (!more) {
+        more = document.createElement("span");
+        more.className = "toast-more";
+        var gname = (t.querySelector(".toast-text > span") || {}).textContent || "";
+        more.setAttribute("data-tpl", "ще {N} з " + (gname.split(" · ").pop() || ""));
+        more.setAttribute("data-more", "0");
+        front.querySelector(".toast-text").appendChild(more);
+      }
+      var n = (parseInt(more.getAttribute("data-more"), 10) || 0) + 1 + (parseInt((t.querySelector(".toast-more") || {}).getAttribute ? t.querySelector(".toast-more").getAttribute("data-more") : 0, 10) || 0);
+      var fs = front.querySelector(".toast-text > span"), ts = t.querySelector(".toast-text > span");
+      if (fs && ts) fs.textContent = ts.textContent; // зверху — найсвіжіше
+      var ft = front.querySelector("time"), tt = t.querySelector("time"); if (ft && tt) ft.textContent = tt.textContent;
+      more.setAttribute("data-more", n);
+      more.textContent = more.getAttribute("data-tpl").replace("{N}", n);
+      more.hidden = false;
+      more.classList.remove("is-pop"); void more.offsetWidth; more.classList.add("is-pop");
+      front.classList.remove("is-arrived"); void front.offsetWidth; front.classList.add("is-arrived");
+      layout();
+      if (typeof bellBadge === "function") bellBadge(true);
+      return true;
+    }
     function add(t) {
+      if (collapse(t)) return;
       started = true;
       t.classList.add("is-entering");
       stack.prepend(t);
@@ -205,8 +247,7 @@
       void t.offsetWidth;
       t.classList.remove("is-entering");
       t.classList.remove("is-arrived"); void t.offsetWidth; t.classList.add("is-arrived");
-      if (expanded) t.classList.remove("is-new");
-      var list = items();
+      var list = all();
       list.slice(MAX).forEach(function (old) { dismiss(old, 0, true); });
       layout();
       if (typeof bellBadge === "function") bellBadge(true);
@@ -224,7 +265,6 @@
       if (expanded === v) return;
       expanded = v;
       stack.classList.toggle("is-expanded", v);
-      if (v) items().forEach(function (t) { t.classList.remove("is-new"); });
       layout();
     }
     /* нове прилітає, поки стос згорнутий — як у референсі */
@@ -233,6 +273,7 @@
       cursor++;
       t.classList.add("is-new");
       t.inert = false; t.removeAttribute("style");
+      var tm = t.querySelector(".toast-more"); if (tm) { tm.remove(); }
       var time = t.querySelector("time"); if (time && stack.getAttribute("data-now")) time.textContent = stack.getAttribute("data-now");
       add(t);
     }
@@ -297,22 +338,56 @@
     section.addEventListener("mouseleave", function () { setExpanded(false); });
     section.addEventListener("focusin", function (e) { if (!hidden && !e.target.closest(".toasts-head")) setExpanded(true); });
     section.addEventListener("focusout", function (e) { if (!section.contains(e.relatedTarget)) setExpanded(false); });
-    if (clearBtn) clearBtn.addEventListener("click", function () {
-      items().forEach(function (t, i) { dismiss(t, 0, true, reduce ? 0 : i * stagger); });
-      layout();
+    /* «Позначити все прочитаним» — крапки зникають, сповіщення лишаються */
+    if (readBtn) readBtn.addEventListener("click", function () {
+      all().forEach(function (t, i) { setTimeout(function () { t.classList.remove("is-new"); }, reduce ? 0 : i * stagger); });
+      setTimeout(layout, reduce ? 0 : all().length * stagger);
     });
+    /* перемикач «Усі · Нові» */
+    if (filterBar) {
+      chipSlider(filterBar);
+      filterBar.addEventListener("click", function (e) {
+        var c = e.target.closest(".chip[data-filter]");
+        if (!c) return;
+        filterBar.querySelectorAll(".chip[data-filter]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === c)); });
+        onlyNew = c.getAttribute("data-filter") === "new";
+        layout();
+      });
+    }
     stack.addEventListener("click", function (e) {
       var b = e.target.closest(".toast-close");
       if (b) { e.preventDefault(); e.stopPropagation(); dismiss(b.closest(".toast")); return; }
+      var act = e.target.closest("[data-act]");
+      if (act) { e.preventDefault(); e.stopPropagation(); doAction(act); return; }
       var t = e.target.closest(".toast");
-      if (t && t._dragged) { e.preventDefault(); t._dragged = false; }
+      if (t && t._dragged) { e.preventDefault(); t._dragged = false; return; }
+      /* відкрив сповіщення — воно прочитане, але лишається в стосі, щоб до нього повернутись */
+      if (t && e.target.closest("a")) { t.classList.remove("is-new"); layout(); }
     }, true);
+
+    /* дія прямо в сповіщенні: «У задачі» / «Відхилити» — одразу; «Повторити» — спершу «Синхронізую…» */
+    function doAction(btn) {
+      var box = btn.closest(".toast-actions"), t = btn.closest(".toast"), kind = btn.getAttribute("data-act");
+      function done(text) {
+        var p = document.createElement("p");
+        p.className = "toast-done"; p.setAttribute("role", "status"); p.textContent = text;
+        box.replaceChildren(p);
+        t.classList.remove("is-new");
+        layout();
+        setTimeout(function () { dismiss(t); }, reduce ? 1200 : ms("--duration-slide", 420) * 4);
+      }
+      if (kind === "retry") {
+        btn.disabled = true; btn.classList.add("is-loading");
+        btn.textContent = box.getAttribute("data-busy") || btn.textContent;
+        setTimeout(function () { done(box.getAttribute("data-done-retry") || ""); }, reduce ? 300 : 1200);
+      } else done(box.getAttribute("data-done-" + kind) || "");
+    }
 
     /* свайп убік прибирає сповіщення */
     var drag = null;
     stack.addEventListener("pointerdown", function (e) {
       var t = e.target.closest(".toast");
-      if (!t || t.inert || e.target.closest(".toast-close") || e.button !== 0) return;
+      if (!t || t.inert || e.target.closest(".toast-close, .toast-actions") || e.button !== 0) return;
       drag = { t: t, x: e.clientX, moved: false };
     });
     window.addEventListener("pointermove", function (e) {

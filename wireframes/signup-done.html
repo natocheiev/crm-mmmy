@@ -8,9 +8,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="flow-node" content="SIGNUP_DONE">
   <title>Реєстрація — акаунт створено — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261207w">
-  <script src="../design-system/kit.js?v=20261207w" defer></script>
-  <script src="_frame.js?v=20261207w" defer></script>
+  <link rel="stylesheet" href="_frame.css?v=20261207x">
+  <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207x">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207x">
+  <link rel="stylesheet" href="../design-system/kit.css?v=20261207x">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <script src="../design-system/kit.js?v=20261207x" defer></script>
+  <script src="_frame.js?v=20261207x" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -21,12 +28,12 @@
 <nav class="flow-next" aria-label="Далі за flow"><p>«Підключити джерела» → <a href="connect.html">Підключення джерел</a></p></nav>
 <div class="device first-run">
   <header class="fr-top">
-    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><img class="logo-mark" src="../design-system/logo.svg" width="36" height="36" alt="">CRM-MMMY</a>
     <p class="muted">Вже є акаунт? <a href="login.html">Увійти</a></p>
   </header>
   <main class="fr-main">
     <section class="auth" aria-labelledby="auth-h">
-      <div class="ph-mark" aria-hidden="true">іконка галочки</div>
+      <div class="placeholder ph-mark" aria-hidden="true">іконка галочки</div>
       <h2 id="auth-h">Акаунт створено</h2>
       <p class="lead">Лишився один крок: підключити Trello і Telegram, щоб задачі збиралися самі.</p>
       <a class="btn btn-block primary" href="connect.html">Підключити джерела</a>

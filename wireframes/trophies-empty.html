@@ -11,8 +11,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ачівки і Стіна пошани · порожній — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261202a">
-  <script src="../design-system/kit.js?v=20261207w" defer></script>
+  <link rel="stylesheet" href="_frame.css?v=20261207x">
+  <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207x">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207x">
+  <link rel="stylesheet" href="../design-system/kit.css?v=20261207x">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <script src="../design-system/kit.js?v=20261207x" defer></script>
   <script src="_frame.js?v=20261202a" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
@@ -26,19 +33,19 @@
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
   <nav class="app-nav" aria-label="Глобальна навігація">
     <div class="nav-top">
-      <a class="nav-logo" href="board.html" title="CRM-MMMY — на дошку"><span class="logo-mark" aria-hidden="true">CM</span><span class="nav-text">CRM-MMMY</span></a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="app-nav-items" title="Розгорнути навігацію"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M14 10l2 2-2 2"/></svg><span class="nav-text">Згорнути</span></button>
+      <a class="nav-logo" href="board.html" title="CRM-MMMY — на дошку"><img class="logo-mark" src="../design-system/logo.svg" width="44" height="44" alt=""><span class="nav-text">CRM-MMMY</span></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="app-nav-items" title="Розгорнути навігацію"><span class="nav-toggle-mark" aria-hidden="true"></span><span class="nav-text">Згорнути</span></button>
     </div>
     <ul class="nav-items" id="app-nav-items">
-      <li><a class="nav-add" href="capture-loading.html" title="Додати задачу — голосом або полем"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="nav-text">Додати</span></a></li>
-      <li><a href="board.html" title="Дошка" data-key="board"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg><span class="nav-text">Дошка</span></a></li>
-      <li><a href="inbox.html" title="Можливі задачі" data-key="inbox"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg><span class="nav-text">Можливі задачі</span><span class="count">3</span></a></li>
-      <li><a href="day.html" title="Підсумок дня" data-key="day"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg><span class="nav-text">Підсумок дня</span></a></li>
-      <li><a href="rewards.html" title="Мотивація" data-key="rewards" aria-current="page"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 21h6M10 17h4"/></svg><span class="nav-text">Мотивація</span><span class="count">240 XP</span></a></li>
+      <li><a class="nav-add" href="capture-loading.html" title="Додати задачу — голосом або полем"><span class="nav-text">Додати</span></a></li>
+      <li><a href="board.html" title="Дошка" data-key="board"><span class="nav-text">Дошка</span></a></li>
+      <li><a href="inbox.html" title="Можливі задачі" data-key="inbox"><span class="nav-text">Можливі задачі</span><span class="count">3</span></a></li>
+      <li><a href="day.html" title="Підсумок дня" data-key="day"><span class="nav-text">Підсумок дня</span></a></li>
+      <li><a href="rewards.html" title="Мотивація" data-key="rewards" aria-current="page"><span class="nav-text">Мотивація</span><span class="count">240 XP</span></a></li>
     </ul>
     <ul class="nav-bottom" aria-label="Налаштування">
-      <li><a href="sources.html" title="Групи і джерела" data-key="sources"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="nav-text">Групи і джерела</span></a></li>
-      <li><a href="theme.html" title="Кольори і теми" data-key="theme"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="nav-text">Кольори і теми</span></a></li>
+      <li><a href="sources.html" title="Групи і джерела" data-key="sources"><span class="nav-text">Групи і джерела</span></a></li>
+      <li><a href="theme.html" title="Кольори і теми" data-key="theme"><span class="nav-text">Кольори і теми</span></a></li>
     </ul>
   </nav>
 
@@ -68,7 +75,7 @@
           <h3>Найближча: «10 задач за тиждень»</h3>
           <p class="note">Умова: закрити 10 задач за один тиждень</p>
           <p>Цього тижня вже <b>7 з 10</b> — лишилось закрити <b>3 задачі</b>. Почни з маленької, наприклад «Записатися до стоматолога» (5 XP, ~15 хв).</p>
-          <progress class="mot-progress" max="10" value="7">7 з 10 задач</progress>
+          <progress class="progress" max="10" value="7">7 з 10 задач</progress>
           <p class="row"><a class="btn primary" href="board.html">На дошку</a></p>
         </article>
         <ul class="list gap-top muted">

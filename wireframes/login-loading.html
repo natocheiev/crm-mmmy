@@ -7,9 +7,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Вхід — завантаження — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261207w">
-  <script src="../design-system/kit.js?v=20261207w" defer></script>
-  <script src="_frame.js?v=20261207w" defer></script>
+  <link rel="stylesheet" href="_frame.css?v=20261207x">
+  <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207x">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207x">
+  <link rel="stylesheet" href="../design-system/kit.css?v=20261207x">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <script src="../design-system/kit.js?v=20261207x" defer></script>
+  <script src="_frame.js?v=20261207x" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -20,7 +27,7 @@
 <nav class="flow-next" aria-label="Далі за flow"><p>Далі за flow: джерела підключено → <a href="board-loading.html">Дошка: синхронізація</a> · джерел немає → <a href="connect.html">Підключення джерел</a> · невірно → <a href="login-error.html">помилка</a></p></nav>
 <div class="device first-run">
   <header class="fr-top">
-    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><span class="logo-mark" aria-hidden="true">CM</span>CRM-MMMY</a>
+    <a class="fr-brand" href="onboarding.html" title="CRM-MMMY"><img class="logo-mark" src="../design-system/logo.svg" width="36" height="36" alt="">CRM-MMMY</a>
     <p class="muted">Немає акаунта? <a href="signup.html">Зареєструватися</a></p>
   </header>
   <main class="fr-main">
@@ -32,7 +39,7 @@
       <form>
         <div class="field"><label for="li-email">Пошта</label><input id="li-email" type="email" placeholder="ти@пошта.com" autocomplete="email" value="designer@example.com" disabled></div>
         <div class="field"><div class="pw-row"><label for="li-pw">Пароль</label><a href="login-success.html">Забув пароль?</a></div><input id="li-pw" type="password" autocomplete="current-password" value="••••••••" disabled></div>
-        <button type="button" class="btn-block primary" disabled><span class="spinner" aria-hidden="true"></span>Входжу…</button>
+        <button type="button" class="btn btn-block primary is-loading" disabled aria-busy="true"><span class="spinner" aria-hidden="true"></span>Входжу…</button>
       </form>
       <p class="switch">Немає акаунта? <a href="signup.html">Зареєструватися</a></p>
     </section>

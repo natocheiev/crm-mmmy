@@ -1266,3 +1266,133 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 
 /* Швидке додавання: хвиля голосу — смужки, поки мікрофон слухає (заглушка) */
 .placeholder.ph-wave { height: var(--space-16); margin-top: var(--space-3); border-radius: var(--radius-card); background: repeating-linear-gradient(90deg, var(--color-zone-timer-deep) 0 var(--wave-bar), transparent var(--wave-bar) var(--wave-step)); font-size: 0; }
+
+/* ---------- Разове A · Перший запуск: Онбординг, Реєстрація, Вхід ---------- */
+/* Перекриває сірі правила «Першого запуску» з wireframes/_frame.css (спільні з Підключенням джерел), лише на екранах з кітом. */
+.first-run .fr-main { padding: var(--space-6) var(--space-8) var(--space-12); }
+.first-run .fr-brand { font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-lg); }
+.first-run > .progress.is-thin { flex: none; box-sizing: border-box; width: auto; margin: var(--space-5) var(--space-8) 0; border-radius: var(--radius-pill); }
+.first-run > .progress.is-thin::-webkit-progress-value { border-radius: var(--radius-pill); }
+.first-run > .progress.is-thin::-moz-progress-bar { border-radius: var(--radius-pill); }
+/* картка входу і реєстрації */
+.auth { max-width: var(--auth-width); gap: var(--space-3); font-family: var(--font-body); }
+.auth h2 { margin: 0; font-size: var(--font-size-2xl); }
+.auth .lead { margin-top: 0; }
+.auth form { gap: var(--space-3); }
+.auth .field :is(input:not([type="checkbox"]):not([type="radio"])) { height: auto; min-height: var(--btn-height-lg); }
+.first-run .btn.btn-block { height: auto; min-height: var(--btn-height-lg); gap: var(--space-2); font-weight: var(--font-weight-bold); }
+.first-run .btn.btn-block.primary:disabled { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.first-run .field.has-error input { border: var(--border-width-strong) solid var(--color-error-text) !important; } /* у _frame.css сірий бордюр з !important */
+.auth .legal { margin: 0; font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.auth .switch { margin: 0; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.auth .switch a, .auth a:not(.btn) { color: var(--color-text); font-weight: var(--font-weight-bold); }
+.pw-row a { font-size: var(--font-size-sm); }
+.pw-row label { font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); } /* як .field > label */
+.address { font-weight: var(--font-weight-bold); color: var(--color-text); }
+.auth .placeholder.ph-mark { margin: 0 auto; font-size: var(--font-size-xs); color: var(--color-text-muted); }
+/* онбординг: текст ліворуч, ілюстрація праворуч */
+.onb { max-width: var(--onb-width); gap: var(--space-12); font-family: var(--font-body); }
+.onb-text { max-width: var(--onb-text-width); gap: var(--space-4); }
+.onb-text .step-count { margin: 0; font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); color: var(--color-text-muted); }
+.onb-text h2 { margin: 0; font-size: var(--font-size-3xl); }
+.onb-text p { margin: 0; font-size: var(--font-size-md); color: var(--color-text-muted); }
+.onb-text ul { margin: 0; padding: 0; list-style: none; gap: var(--space-2); }
+.onb-text ul li::before { width: var(--icon-size-md); height: var(--icon-size-md); border: 0; border-radius: var(--radius-pill); background: var(--check-mark) center / contain no-repeat, var(--color-accent); } /* галочка як у чеклісті кіта */
+.onb-actions { gap: var(--space-3); }
+.dots { margin: 0; padding: 0; list-style: none; gap: var(--space-2); }
+.dots li { width: var(--dot-size); height: var(--dot-size); border-radius: var(--radius-pill); background: var(--color-border); }
+.dots li[aria-current="step"] { width: var(--dot-current-width); background: var(--color-primary); }
+.onb-art.placeholder { display: grid; place-items: center; min-height: var(--onb-art-height); border: 0; border-radius: var(--radius-tile); background: var(--color-tile); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+/* кінець Разове A */
+
+/* ---------- Разове B · Перший запуск: Підключення джерел ---------- */
+/* Підключення джерел: майстер — кроки, заголовок, вміст, дії внизу (перекриває сірий каркас _frame.css) */
+.wizard { width: 100%; max-width: var(--wizard-width); display: grid; gap: var(--space-5); font-family: var(--font-body); color: var(--color-text); }
+.wizard h2 { margin: 0; font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-3xl); line-height: var(--line-height-tight); letter-spacing: normal; }
+.wizard .lead { font-size: var(--font-size-md); color: var(--color-text-muted); }
+.wizard-actions { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.wizard-actions p { margin: 0; font-size: var(--font-size-sm); }
+.wizard-actions .btn-block { width: auto; min-width: var(--wizard-action-min); }
+/* користь до дозволу — білі плитки */
+.benefits { display: grid; gap: var(--space-2); margin: 0; padding: 0; border: 0; list-style: none; }
+.benefits li { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.benefits b { font-weight: var(--font-weight-bold); }
+.benefits .muted { font-size: var(--font-size-sm); }
+/* підключене джерело: знак, назва, стан «Підключено» (олива з галочкою, як пройдений крок) */
+.source-card { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); border: 0; border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.source-card > div { flex: 1; display: grid; gap: var(--space-1); }
+.source-card .placeholder.ph-mark { width: var(--space-12); height: var(--space-12); margin: 0; border-radius: var(--radius-sm); text-align: center; line-height: var(--line-height-tight); }
+.tag.is-ok { background: var(--color-accent); color: var(--color-on-accent); }
+.tag.is-ok::before { content: ""; flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--icon-circle-check) center / contain no-repeat; mask: var(--icon-circle-check) center / contain no-repeat; }
+/* вибір дошки — плитки-перемикачі, вибрана обведена чорним */
+.pick { display: grid; gap: var(--space-2); margin: 0; padding: 0; border: 0; }
+.pick label { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-card); background: var(--color-surface); box-shadow: inset 0 0 0 var(--border-width) var(--color-border); cursor: pointer; }
+.pick label > span:not(.muted) { flex: 1; font-weight: var(--font-weight-bold); }
+.pick label > .muted { flex: none; font-size: var(--font-size-sm); }
+.pick label:has(input:checked) { border: 0; box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-text); }
+.pick input { margin: 0; }
+/* інструкція кроками: номер у чорному колі */
+.howto { counter-reset: howto; display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.howto li { counter-increment: howto; display: flex; align-items: center; gap: var(--space-3); min-height: var(--space-8); }
+.howto li::before { content: counter(howto); flex: none; display: grid; place-items: center; width: var(--space-8); height: var(--space-8); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; }
+.howto li > span { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+/* код привʼязки з кнопкою «Копіювати» */
+.copy-row { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border: 0; border-radius: var(--radius-card); background: var(--color-surface); box-shadow: inset 0 0 0 var(--border-width) var(--color-border); font-family: var(--font-mono); font-size: var(--font-size-md); }
+.copy-row > span { flex: 1; font-weight: var(--font-weight-bold); }
+.copy-row .btn { font-family: var(--font-body); }
+/* очікування дії в іншому застосунку */
+.waiting { display: flex; align-items: center; gap: var(--space-2); margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--color-tile); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+/* рядок групи: назва, колір, іконка */
+.group-row { display: grid; grid-template-columns: 1fr auto auto; gap: var(--space-3); align-items: end; padding: var(--space-4); border: 0; border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.group-row .placeholder { display: grid; place-items: center; width: var(--space-12); height: var(--space-12); border-radius: var(--radius-sm); }
+.group-row input:disabled { background: var(--color-tile); color: var(--color-text-muted); }
+/* що підключено — плитки з оливковою галочкою */
+.done-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.done-list li { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card); font-weight: var(--font-weight-bold); }
+.done-list li::before { content: ""; flex: none; width: var(--icon-size-md); height: var(--icon-size-md); border-radius: 0; background: var(--color-accent-deep); -webkit-mask: var(--icon-circle-check) center / contain no-repeat; mask: var(--icon-circle-check) center / contain no-repeat; }
+/* кінець Разове B */
+
+/* ---------- Разове C · Можливі задачі ---------- */
+/* Можливі задачі: список повідомлень .msg-list (сітка — у _frame.css) — плитки-рядки; вибране — кремова плитка з чорним контуром замість сірої #f0f0f0 каркаса */
+.device .msg { border-color: var(--color-border); background: var(--color-surface); color: var(--color-text); }
+.device .msg:hover { border-color: var(--color-border-strong); }
+.device .msg.on { background: var(--color-tile); border-color: var(--color-text); }
+/* Можливі задачі: рішення «Відхилити | Перетворити на задачу» — сегмент-пігулка на кремовій плитці */
+.device .toggle { background: var(--color-tile); }
+.device .toggle .btn:not(.primary) { background: var(--color-surface); border-color: transparent; }
+/* Можливі задачі: порожній стан «Усе розібрано» — іконка-галочка біля заголовка */
+.zone[data-state="empty-inbox"] h2 { --ico: var(--icon-circle-check); }
+/* кінець Разове C */
+
+/* ---------- Разове D · Мотивація: Нагороди, Ачівки і Стіна пошани ---------- */
+/* Ачівки й відзнаки: плитки сіткою (.mot-grid), заглушка ілюстрації — підпис по центру */
+:is(.mot-grid, .card) > .placeholder.ph-card:not(:empty) { display: grid; place-items: center; padding: var(--space-2); text-align: center; }
+.mot-grid .card :is(h3, h4) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+/* лічильник відзнаки «4 рази» — чорна пігулка після назви, а не число з обтіканням */
+.mot-count { float: none; display: inline-flex; align-items: center; padding: var(--space-1) var(--space-2); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); font-family: var(--font-body); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* календар стріку: день — коло на плитці, закритий день — чорний, сьогодні — обвідка, майбутні — пунктир */
+.cal li { background: var(--color-tile); color: var(--color-text); font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+.cal li.on { background: var(--color-primary); color: var(--color-on-primary); }
+.cal li.today { outline: var(--border-width-strong) solid var(--color-primary); outline-offset: var(--border-width-strong); }
+.cal li.future { background: none; border: var(--border-width-hairline) dashed var(--color-border-strong); color: var(--color-text-muted); }
+.cal li.cal-pad, .cal-head li { background: none; border: 0; }
+.cal-head li { color: var(--color-text-muted); }
+/* прогрес до нагороди на панелі стану: зароблене — оливкове, як у progress.progress */
+.zone-state .seg .dark { background: var(--color-accent); color: var(--color-on-accent); }
+/* кінець Разове D */
+
+/* ---------- Разове E · Мотивація: Мої бажання, Похвали ---------- */
+/* Похвали: кнопка вибору файла скріна — контурна мала кнопка кіта замість системної сірої */
+.field input[type="file"] { font-family: var(--font-body); font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.field input[type="file"]::file-selector-button { min-height: var(--btn-height-sm); margin-right: var(--space-3); padding: 0 var(--btn-padding-x-sm); border: var(--border-width) solid var(--color-text); border-radius: var(--radius-pill); background: transparent; color: var(--color-text); font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-xs); cursor: pointer; }
+.field input[type="file"]::file-selector-button:hover { background: var(--color-tile); }
+/* кінець Разове E */
+
+/* ---------- Разове F · Підсумок дня (стани) і Настрій дня ---------- */
+/* кінець Разове F */
+
+/* ---------- Разове G · Групи і джерела, Вигляд ---------- */
+/* Групи і джерела: заголовок зони з «Станом джерел» — довга назва (стан «Успіх») переносить плашки на новий рядок, а не виштовхує їх за край */
+.zone:not(.zone-incoming) > .incoming-head { flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--space-2) var(--space-4); }
+.zone:not(.zone-incoming) > .incoming-head > .sync-pairs { flex: none; }
+/* кінець Разове G */

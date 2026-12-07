@@ -11,16 +11,16 @@
   <meta name="flow-node" content="BOARD_OFF">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Дошка · джерело відключено — вайрфрейм</title>
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207c">
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261207c">
-  <link rel="stylesheet" href="_frame.css?v=20261207c">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207f">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207f">
+  <link rel="stylesheet" href="_frame.css?v=20261207f">
   <!-- Активний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css, іконки — design-system/icons.css (DESIGN.md, «Напрями і вибір») -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="_visual.css?v=20261207c">
-  <script src="../design-system/kit.js?v=20261207c" defer></script>
-  <script src="_frame.js?v=20261207c" defer></script>
+  <link rel="stylesheet" href="_visual.css?v=20261207f">
+  <script src="../design-system/kit.js?v=20261207f" defer></script>
+  <script src="_frame.js?v=20261207f" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -101,7 +101,9 @@
                 <select id="timer-task" class="tw-select"><option selected>Іконки для мобільного меню</option><option>Допомогти програмісту з експортом SVG</option><option>Банер для email-розсилки</option></select>
                 <p class="tw-sub">Genesis · XP 100 · ~5 год</p>
               </div>
-              <div class="tw-time" aria-live="polite"><b class="tw-clock">0:00:00</b><span class="tw-status">не запущено</span></div>
+            </div>
+            <div class="tw-run">
+              <div class="tw-time" aria-live="polite"><b class="tw-clock">0:42:10</b><span class="tw-status">сьогодні на задачі</span></div>
               <button type="button" class="tw-play" aria-pressed="false" aria-label="Почати таймер" title="Почати таймер"><svg class="i-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
             </div>
             <div class="tw-note">
@@ -131,8 +133,9 @@
             <div><b>1:50</b><span>год у роботі</span></div>
             <div><b>+45<sup class="u">XP</sup></b><span>зароблено</span></div>
           </div>
-          <div class="seg" role="img" aria-label="XP закритих задач: 30 у Genesis і 15 у Monolead; ще 160 XP у плані">
-            <span class="dark s3" data-group="genesis" title="Сторінка 404">30 XP</span><span class="mid s2" data-group="monolead" title="Пост для каналу">15 XP</span><span class="rest s5">у плані ще 160 XP</span>
+          <div class="day-goal">
+            <div class="day-goal-bar" role="progressbar" aria-label="XP за сьогодні: 45 з 205 за планом дня — 30 у Genesis, 15 у Monolead" aria-valuemin="0" aria-valuemax="205" aria-valuenow="45"><span data-group="genesis" style="--w: 14.6%" title="Сторінка 404 · 30 XP"></span><span data-group="monolead" style="--w: 7.3%" title="Пост для каналу · 15 XP"></span></div>
+            <p class="day-goal-label"><b>45 з 205 XP</b> · до плану дня ще 160</p>
           </div>
           <footer class="gap-top">
             <a href="day-loading.html">Підсумок дня</a> · <a href="rewards-loading.html">До нагород</a>
@@ -157,46 +160,47 @@
           <section aria-labelledby="c1">
             <h3 id="c1">Задачі <span class="muted">4</span></h3>
             <article class="card" data-group="genesis">
-              <div class="card-head"><p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~2 год</span></p><span class="xp">XP 40</span></div>
-              <h4><a href="task.html">Банер для email-розсилки</a></h4>
+              <div class="card-title"><h4><a href="task.html">Банер для email-розсилки</a></h4><span class="xp">XP 40</span></div>
+              <p class="meta"><span class="tag tag-prio" title="Високий пріоритет"><span class="visually-hidden">Високий пріоритет</span></span><span class="tag tag-group">Genesis</span><span class="tag">~2 год</span></p>
               <a class="btn" href="task-loading.html" aria-label="В роботу: «Банер для email-розсилки»">В роботу</a>
             </article>
             <article class="card" data-group="genesis">
-              <div class="card-head"><p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~1 год</span></p><span class="xp">XP 20</span></div>
-              <h4><a href="task.html">Обкладинка для статті в блог</a></h4>
+              <div class="card-title"><h4><a href="task.html">Обкладинка для статті в блог</a></h4><span class="xp">XP 20</span></div>
+              <p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~1 год</span></p>
             </article>
             <article class="card" data-group="monolead">
-              <div class="card-head"><p class="meta"><span class="tag tag-group">Monolead</span><span class="tag">~3 год</span></p><span class="xp">XP 60</span></div>
-              <h4><a href="task.html">Макет картки товару</a></h4>
+              <div class="card-title"><h4><a href="task.html">Макет картки товару</a></h4><span class="xp">XP 60</span></div>
+              <p class="meta"><span class="tag tag-group">Monolead</span><span class="tag">~3 год</span></p>
             </article>
             <article class="card" data-group="personal">
-              <div class="card-head"><p class="meta"><span class="tag tag-group">Особисте</span><span class="tag">лікар</span><span class="tag">~15 хв</span></p><span class="xp">XP 5</span></div>
-              <h4><a href="task.html">Записатися до стоматолога</a></h4>
+              <div class="card-title"><h4><a href="task.html">Записатися до стоматолога</a></h4><span class="xp">XP 5</span></div>
+              <p class="meta"><span class="tag tag-group">Особисте</span><span class="tag">лікар</span><span class="tag">~15 хв</span></p>
             </article>
+            <a class="col-add" href="capture-loading.html">Задача</a>
           </section>
 
           <section aria-labelledby="c2">
             <h3 id="c2">В роботі <span class="muted">2</span></h3>
             <article class="card" data-group="genesis">
-              <div class="card-head"><p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~5 год</span></p><span class="xp">XP 100</span></div>
-              <h4><a href="task.html">Іконки для мобільного меню</a></h4>
+              <div class="card-title"><h4><a href="task.html">Іконки для мобільного меню</a></h4><span class="xp">XP 100</span></div>
+              <p class="meta"><span class="tag tag-prio" title="Високий пріоритет"><span class="visually-hidden">Високий пріоритет</span></span><span class="tag tag-group">Genesis</span><span class="tag">~5 год</span></p>
             </article>
             <article class="card" data-group="monolead">
-              <div class="card-head"><p class="meta"><span class="tag tag-group">Monolead</span><span class="tag">Прохання</span><span class="tag">~30 хв</span></p><span class="xp">XP 10</span></div>
-              <h4><a href="task.html">Допомогти програмісту з експортом SVG</a></h4>
+              <div class="card-title"><h4><a href="task.html">Допомогти програмісту з експортом SVG</a></h4><span class="xp">XP 10</span></div>
+              <p class="meta"><span class="tag tag-group">Monolead</span><span class="tag">Прохання</span><span class="tag">~30 хв</span></p>
             </article>
           </section>
 
           <section aria-labelledby="c3">
             <h3 id="c3">На ревʼю <span class="muted">2</span></h3>
             <article class="card" data-group="genesis">
-              <div class="card-head"><p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~6 год</span></p><span class="xp">XP 120</span></div>
-              <h4><a href="task.html">Лендинг акції «Чорна п'ятниця»</a></h4>
+              <div class="card-title"><h4><a href="task.html">Лендинг акції «Чорна п'ятниця»</a></h4><span class="xp">XP 120</span></div>
+              <p class="meta"><span class="tag tag-group">Genesis</span><span class="tag">~6 год</span></p>
               <p class="note">Чекає апрув 2 дні</p>
             </article>
             <article class="card" data-group="monolead">
-              <div class="card-head"><p class="meta"><span class="tag tag-group">Monolead</span><span class="tag">~1 год</span></p><span class="xp">XP 20</span></div>
-              <h4><a href="task.html">Банер для сторіз</a></h4>
+              <div class="card-title"><h4><a href="task.html">Банер для сторіз</a></h4><span class="xp">XP 20</span></div>
+              <p class="meta"><span class="tag tag-group">Monolead</span><span class="tag">~1 год</span></p>
               <p class="note">Чекає апрув 1 день</p>
             </article>
           </section>
@@ -204,15 +208,28 @@
           <section aria-labelledby="c4">
             <h3 id="c4">Апрув <span class="muted">2</span></h3>
             <article class="card" data-group="genesis">
-              <div class="card-head"><p class="meta"><span class="tag tag-group">Genesis</span></p><span class="xp">XP 30</span></div>
-              <h4><a href="task.html">Сторінка 404</a></h4>
+              <div class="card-title"><h4><a href="task.html">Сторінка 404</a></h4><span class="xp">XP 30</span></div>
+              <p class="meta"><span class="tag tag-group">Genesis</span></p>
               <p class="note">Закрито сьогодні</p>
             </article>
             <article class="card" data-group="monolead">
-              <div class="card-head"><p class="meta"><span class="tag tag-group">Monolead</span></p><span class="xp">XP 15</span></div>
-              <h4><a href="task.html">Пост для каналу</a></h4>
+              <div class="card-title"><h4><a href="task.html">Пост для каналу</a></h4><span class="xp">XP 15</span></div>
+              <p class="meta"><span class="tag tag-group">Monolead</span></p>
               <p class="note">Закрито сьогодні</p>
             </article>
+            <details class="col-older">
+              <summary>Раніше · 2</summary>
+              <article class="card" data-group="genesis">
+                <div class="card-title"><h4><a href="task.html">Іконки для лендингу</a></h4><span class="xp">XP 60</span></div>
+                <p class="meta"><span class="tag tag-group">Genesis</span></p>
+                <p class="note">Закрито вчора</p>
+              </article>
+              <article class="card" data-group="monolead">
+                <div class="card-title"><h4><a href="task.html">Обкладинка подкасту</a></h4><span class="xp">XP 20</span></div>
+                <p class="meta"><span class="tag tag-group">Monolead</span></p>
+                <p class="note">Закрито 14 листопада</p>
+              </article>
+            </details>
           </section>
         </div>
       </section>

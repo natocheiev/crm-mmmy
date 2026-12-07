@@ -22,7 +22,7 @@
 | Чип і вкладки | `.chip`, `.tabs`, `.tabs.tabs-sm` | `.chip` (фільтр груп), `.toy-tabs .chip` (графік), `.mot-tabs a.btn` (Мотивація) | чип — 6: board, capture, day, inbox, theme, wishes; вкладки — 3: praise, rewards, trophies | фільтр з іконкою групи; вкладки; малі вкладки на плитці | вибраний: `aria-pressed` / `aria-selected` / `aria-current`; перемикання фільтра — чорне тло пружно переїжджає на вибраний чип (`.has-indicator`, `.chip-indicator`), іконка підстрибує |
 | Тег | `.tag`, `.tag[data-group]`, `.tag-group` | `.tag`, `.tag.tag-group` (картка), `.tag[data-group]` (таблиця) | 8: board, day, mood, praise, rewards, task, theme, wishes | на плитці; залитий кольором групи; на залитій картці (білий) | — |
 | XP | `.xp` | так само | 4: board, day, mood, task | на картці (приглушений) | — |
-| Картка | `.card`, `.card[data-group]`, `.card-head`, `.meta`, `.card-status` | `.card`, `.card-top` (сірий, старий), `.ph-card` | 9: board, day, inbox, mood, praise, rewards, theme, trophies, wishes | світла (нагорода, похвала); картка задачі, залита кольором групи, не ширша за `--card-max-width` | позначки: чекає апрув, синхронізую, очікує відправки, закрито сьогодні |
+| Картка | `.card`, `.card[data-group]`, `.card-title` (назва + XP, з 2026-12-07; `.card-head` — старий), `.meta`, `.tag-prio`, `.card-status` | `.card`, `.card-top` (сірий, старий), `.ph-card` | 9: board, day, inbox, mood, praise, rewards, theme, trophies, wishes | світла (нагорода, похвала); картка задачі, залита кольором групи, не ширша за `--card-max-width` | позначки: чекає апрув, синхронізую, очікує відправки, закрито сьогодні |
 | Зона | `.zone`, `.zone-head`, `.incoming-head`, `.zone-<назва>`, `.zone.zone-state` | `.zone`, `.zone-state`, `.zone-head`, `.incoming-head` (Дошка, Групи і джерела) | 11 (усі екрани з навігацією); панель стану — 8: capture, inbox, praise, rewards, sources, task, theme, wishes | Вхідне, Таймер, Сьогодні, Панель приладів, Зроблено, Час XP і похвали, Сповіщення за сьогодні | порожньо («Сьогодні», джерела), помилка |
 | Ключове число | `.stat`, `.stat-num`, `.stat-label` | так само | 2: board, day | — | — |
 | Плитки чисел | `.stats` | так само (`.stats-2` — дві в ряд) | 3: board, day, rewards | на жовтій і на оливковій зоні | — |
@@ -60,3 +60,5 @@
 - анотації `.zone-label`, `.wf-tbd`.
 
 `.visually-hidden` — службовий клас, він є і в каркасі, і в кіті.
+
+**Додано 2026-12-07 (Дошка):** `.col-add` — «+ Задача» внизу колонки; `.col-older` — згорнуті «Раніше · N» в колонці «Апрув»; `.day-goal` / `.day-goal-bar` — смужка до плану дня в «Сьогодні»; `.tw-run` — великий час і ▶ у таймері; `.tag-prio` — позначка високого пріоритету.

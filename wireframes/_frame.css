@@ -185,7 +185,7 @@ body.repo-nav-hidden { padding-top: 56px; }
   --r-xl: 28px; --r-lg: 22px; --r-md: 16px; --r-sm: 12px; --r-pill: 999px;
 }
 html { background: #dcdcdc; }
-.device { border: 0; border-radius: var(--r-xl); overflow: hidden; background: var(--wf-canvas); }
+.device { border: 0; border-radius: var(--r-xl); overflow: clip; background: var(--wf-canvas); }  /* clip, не hidden: інакше бокове меню не прилипає */
 
 /* навігація — темний якір (C, D) */
 
@@ -287,6 +287,8 @@ sup.u { font-size: .42em; font-weight: 500; vertical-align: super; letter-spacin
 :root { --wf-nav-w: 88px; }
 html.nav-wide { --wf-nav-w: 240px; }
 .app-nav { background: var(--wf-anchor); color: #f2f2f2; border-right: 0; padding: 20px 14px; display: flex; flex-direction: column; align-items: center; gap: 16px; min-height: 100%; }
+/* бокове меню їде разом з прокруткою (рішення автора 2026-12-07): логотип угорі, інструменти посередині, налаштування внизу — усе в одному екрані */
+.app-nav { position: sticky; top: 0; align-self: start; box-sizing: border-box; height: calc(100vh - 32px); max-height: 100%;  /* 32 px — запас під нижнє поле сторінки, щоб логотип не зрізало внизу прокрутки */ min-height: 0; overflow-y: auto; scrollbar-width: none; }
 html.nav-wide .app-nav { align-items: stretch; }
 .app-nav a { color: #f2f2f2; text-decoration: none; }
 .nav-top { display: grid; justify-items: center; gap: 12px; width: 100%; }

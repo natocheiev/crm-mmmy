@@ -67,7 +67,7 @@
     function filter() {
       var q = norm(input.value), n = 0;
       cards.forEach(function (c) { var hit = !q || norm(c.textContent).indexOf(q) !== -1; c.classList.toggle("is-search-miss", !hit); if (hit) n++; });
-      counts.forEach(function (k) { k.m.textContent = q ? String(k.col.querySelectorAll(".card:not(.is-search-miss)").length) : k.was; });
+      counts.forEach(function (k) { k.m.textContent = q ? String(k.col.querySelectorAll(":scope > .card:not(.is-search-miss)").length) : k.was; });
       empty.hidden = !q || n > 0;
       if (status) status.textContent = q ? (n ? MSG.found + n : MSG.none) : "";
     }
@@ -96,7 +96,7 @@
     document.querySelectorAll(".timer-widget").forEach(function (w) {
       var btn = w.querySelector(".tw-play"), clock = w.querySelector(".tw-clock"), status = w.querySelector(".tw-status");
       if (!btn || btn.disabled || !clock) return;
-      var sec = 0, id = null;
+      var sec = (clock.textContent.split(":").reduce(function (a, x) { return a * 60 + (parseInt(x, 10) || 0); }, 0)), id = null; // відлік продовжується з уже відпрацьованого
       btn.addEventListener("click", function () {
         var run = btn.getAttribute("aria-pressed") !== "true";
         btn.setAttribute("aria-pressed", String(run));
@@ -292,7 +292,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     var board = document.querySelector(".kanban"); if (!board) return;
     var cols = board.querySelectorAll(":scope > section"), dragged = null, from = null, next = null, bar = null, timer = null;
-    function count() { cols.forEach(function (c) { var m = c.querySelector("h3 .muted"); if (m) m.textContent = c.querySelectorAll(".card:not(.is-search-miss)").length; }); }
+    function count() { cols.forEach(function (c) { var m = c.querySelector("h3 .muted"); if (m) m.textContent = c.querySelectorAll(":scope > .card:not(.is-search-miss)").length; }); }
     function name(c) { var h = c.querySelector("h3"); return h ? h.firstChild.textContent.trim() : ""; }
     function snack(text, undo) {
       if (bar) bar.remove(); clearTimeout(timer);

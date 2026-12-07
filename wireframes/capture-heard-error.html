@@ -11,15 +11,15 @@
   <meta name="flow-node" content="CAPTURE_HEARD_ERR">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Швидке додавання · не почув — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261207zd">
+  <link rel="stylesheet" href="_frame.css?v=20261207ze">
   <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261207zd">
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207zd">
-  <link rel="stylesheet" href="../design-system/kit.css?v=20261207zd">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207ze">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207ze">
+  <link rel="stylesheet" href="../design-system/kit.css?v=20261207ze">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <script src="../design-system/kit.js?v=20261207zd" defer></script>
+  <script src="../design-system/kit.js?v=20261207ze" defer></script>
   <script src="_frame.js?v=20261202a" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
@@ -27,8 +27,8 @@
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Швидке додавання»"><p>Стани екрана «Швидке додавання»:</p><ul><li><a href="capture.html">Базова</a></li><li><a href="capture-error.html">Помилка</a></li><li><a href="capture-loading.html">Завантаження</a></li><li><a href="capture-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="capture-fallback.html">Поле для диктовки</a></li><li><a href="capture-heard-error.html" aria-current="page">Не почув</a></li><li><a href="capture-saving.html">Зберігаю</a></li><li><a href="capture-offline.html">Збережено на пристрої</a></li></ul></nav>
-<nav class="flow-next" aria-label="Далі за flow"><p>Далі за flows.md:</p><p>ще раз → <a href="capture-loading.html">Швидке додавання: loading — слухаю одразу після кліку</a> · ввести текстом → <a href="capture-fallback.html">Швидке додавання: поле для диктовки клавіатурою</a></p></nav>
+<nav class="state-nav" aria-label="Стани екрана «Швидке додавання»"><p>Стани екрана «Швидке додавання»:</p><ul><li><a href="capture.html">Базова</a></li><li><a href="capture-error.html">Помилка</a></li><li><a href="capture-loading.html">Завантаження</a></li><li><a href="capture-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="capture-heard-error.html" aria-current="page">Не почув</a></li><li><a href="capture-saving.html">Зберігаю</a></li><li><a href="capture-offline.html">Збережено на пристрої</a></li></ul></nav>
+<nav class="flow-next" aria-label="Далі за flow"><p>Далі за flows.md:</p><p>ще раз → <a href="capture-loading.html">Швидке додавання: loading — слухаю одразу після кліку</a> · ввести текстом → <a href="capture.html#t-name">Швидке додавання: поле для диктовки клавіатурою</a></p></nav>
 <div class="device">
 
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
@@ -64,7 +64,7 @@
         <span class="done-badge is-error ico-mic" aria-hidden="true"></span>
         <h2 id="zs">Не почув</h2>
         <p class="error-text" role="alert"><b>Нічого не розпізнано.</b> Скажи ще раз ближче до мікрофона або впиши текстом.</p>
-        <p class="row gap-top"><a class="btn primary" href="capture-loading.html">Спробувати ще</a> <a class="btn" href="capture-fallback.html">Ввести текстом</a> <a class="btn" href="board.html">Назад</a></p>
+        <p class="row gap-top"><a class="btn primary" href="capture-loading.html">Спробувати ще</a> <a class="btn" href="capture.html#t-name">Ввести текстом</a> <a class="btn" href="board.html">Назад</a></p>
       </section>
 
       <div class="capture-wrap">

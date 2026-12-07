@@ -11,15 +11,15 @@
   <meta name="flow-node" content="REWARDS_EDIT">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Нагороди · змінити ціну — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261207zd">
+  <link rel="stylesheet" href="_frame.css?v=20261207ze">
   <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261207zd">
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207zd">
-  <link rel="stylesheet" href="../design-system/kit.css?v=20261207zd">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207ze">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207ze">
+  <link rel="stylesheet" href="../design-system/kit.css?v=20261207ze">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <script src="../design-system/kit.js?v=20261207zd" defer></script>
+  <script src="../design-system/kit.js?v=20261207ze" defer></script>
   <script src="_frame.js?v=20261202a" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
@@ -27,7 +27,7 @@
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Нагороди»"><p>Стани екрана «Нагороди»:</p><ul><li><a href="rewards.html">Базова</a></li><li><a href="rewards-empty.html">Порожній</a></li><li><a href="rewards-error.html">Помилка</a></li><li><a href="rewards-loading.html">Завантаження</a></li><li><a href="rewards-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="rewards-progress.html">Прогрес</a></li><li><a href="rewards-edit.html" aria-current="page">Змінити ціну</a></li><li><a href="rewards-claim-error.html">XP не списано</a></li><li><a href="rewards-catalog.html">Додати з каталогу</a></li></ul></nav>
+<nav class="state-nav" aria-label="Стани екрана «Нагороди»"><p>Стани екрана «Нагороди»:</p><ul><li><a href="rewards.html">Базова</a></li><li><a href="rewards-empty.html">Порожній</a></li><li><a href="rewards-error.html">Помилка</a></li><li><a href="rewards-loading.html">Завантаження</a></li><li><a href="rewards-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="rewards-edit.html" aria-current="page">Змінити ціну</a></li><li><a href="rewards-claim-error.html">XP не списано</a></li></ul></nav>
 <nav class="flow-next" aria-label="Далі за flow"><p>Далі за flows.md:</p><p><a href="rewards.html">Нагороди</a></p></nav>
 <div class="device">
 
@@ -115,7 +115,7 @@
             <progress class="progress" max="1000" value="240">240 з 1000 XP</progress>
             <p>Лишилось <b>760 XP</b> · приблизно <b>19 днів</b></p>
           <p class="note">Далеко? Можна знизити ціну або поставити проміжну нагороду на 500 XP.</p>
-            <p class="row"><button type="button">Змінити ціну</button> <button type="button">Додати проміжну нагороду</button></p>
+            <p class="row"><a class="btn btn-sm" href="rewards-edit.html">Змінити ціну</a> <a class="btn btn-sm" href="rewards-edit.html">Додати проміжну нагороду</a></p>
           </article>
         </div>
       </section>

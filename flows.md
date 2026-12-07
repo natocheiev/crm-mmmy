@@ -185,7 +185,7 @@ flowchart TD
     TASK_LOADING --> Q_MAT{"Матеріали завантажились?"}
     Q_MAT -->|ні| TASK_MAT_ERR(["Задача: error — вкладення недоступне, є посилання на оригінал"])
     TASK_MAT_ERR --> TASK_TIMER
-    Q_MAT -->|так| TASK_TIMER(["Задача: таймер іде — міні-плашка на всіх екранах і час у вкладці"])
+    Q_MAT -->|так| TASK_TIMER(["Задача: таймер іде — базовий вигляд, міні-плашка на всіх екранах і час у вкладці"])
     TASK_TIMER --> Q_IDLE{"Неактивність довше 15 хв?"}
     Q_IDLE -->|так| TIMER_PAUSED(["Задача: таймер на паузі — неактивність"])
     TIMER_PAUSED -->|продовжити| TASK_TIMER
@@ -315,8 +315,7 @@ flowchart TD
     Q_UNDO -->|так| INBOX
     Q_UNDO -->|ні| Q_ANY
     Q_IS_TASK -->|так| Q_TEXT{"Є текст для назви?"}
-    Q_TEXT -->|ні, лише медіа| INBOX_TITLE(["Можливі задачі: введи назву"])
-    INBOX_TITLE --> INBOX_CONVERT
+    Q_TEXT -->|ні, лише медіа — поле «Назва» порожнє| INBOX_CONVERT
     Q_TEXT -->|так| INBOX_CONVERT(["Можливі задачі: перетворити на місці — XP з варіантів CRM"])
     INBOX_CONVERT --> Q_SAVED{"Збережено?"}
     Q_SAVED -->|ні| CONVERT_ERR(["Можливі задачі: error — немає зʼєднання, повідомлення лишилось новим"])
@@ -330,7 +329,7 @@ flowchart TD
     classDef err fill:#FFE3E3,stroke:#D94141,color:#111
     classDef ok fill:#DDF7E3,stroke:#2E9E4F,color:#111
     class BOARD,INBOX,SOURCES screen
-    class START,BOARD_BOT_WARN,SOURCES_LOADING,SOURCES_OK,NOTE_NEW,BOARD_COUNTER,BOARD_NUDGE,INBOX_LOADING,INBOX_EMPTY,INBOX_DUP,INBOX_REJECTED,INBOX_TITLE,INBOX_CONVERT,INBOX_CONVERTED state
+    class START,BOARD_BOT_WARN,SOURCES_LOADING,SOURCES_OK,NOTE_NEW,BOARD_COUNTER,BOARD_NUDGE,INBOX_LOADING,INBOX_EMPTY,INBOX_DUP,INBOX_REJECTED,INBOX_CONVERT,INBOX_CONVERTED state
     class SOURCES_ERR,INBOX_ERR,CONVERT_ERR err
     class OK_AUTO,OK_CLEAN ok
 ```
@@ -375,19 +374,18 @@ flowchart TD
 flowchart TD
     BOARD["Дошка"] -->|кнопка «Додати»| CAPTURE["Швидке додавання"]
     CAPTURE --> Q_SUPPORT{"Браузер підтримує розпізнавання мови?"}
-    Q_SUPPORT -->|ні| CAPTURE_FALLBACK(["Швидке додавання: поле для диктовки клавіатурою"])
+    Q_SUPPORT -->|ні — кнопки мікрофона немає, диктуєш клавіатурою| CAPTURE_FORM
     Q_SUPPORT -->|так| Q_MIC{"Є дозвіл на мікрофон?"}
     Q_MIC -->|ні| CAPTURE_MIC_ERR(["Швидке додавання: error — мікрофон заборонено, як дозволити"])
-    CAPTURE_MIC_ERR --> CAPTURE_FALLBACK
+    CAPTURE_MIC_ERR -->|ввести текстом| CAPTURE_FORM
     Q_MIC -->|так| CAPTURE_LISTEN(["Швидке додавання: loading — слухаю, поля заповнюються наживо"])
     CAPTURE_LISTEN -->|хрестик — вимкнути мікрофон, далі вручну| CAPTURE_FORM
     CAPTURE_LISTEN --> Q_HEARD{"Текст розпізнано?"}
     Q_HEARD -->|ні| CAPTURE_HEARD_ERR(["Швидке додавання: error — не почув"])
     CAPTURE_HEARD_ERR -->|ще раз| CAPTURE_LISTEN
-    CAPTURE_HEARD_ERR -->|ввести текстом| CAPTURE_FALLBACK
+    CAPTURE_HEARD_ERR -->|ввести текстом| CAPTURE_FORM
     Q_HEARD -->|так| CAPTURE_FORM(["Швидке додавання: форма заповнена — можна виправити будь-яке поле"])
-    CAPTURE_FALLBACK -->|скасувати| BOARD
-    CAPTURE_FALLBACK -->|зберегти| CAPTURE_SAVING
+    CAPTURE_FORM -->|скасувати| BOARD
     CAPTURE_FORM -->|«Зберегти» або сам через 3 с| CAPTURE_SAVING(["Швидке додавання: loading — зберігаю, велике коло по центру"])
     CAPTURE_SAVING --> Q_SAVE{"Задачу збережено?"}
     Q_SAVE -->|ні| CAPTURE_OFFLINE(["Швидке додавання: попап «Збережено на пристрої» — велика іконка, «Закрити»"])
@@ -404,26 +402,26 @@ flowchart TD
     classDef err fill:#FFE3E3,stroke:#D94141,color:#111
     classDef ok fill:#DDF7E3,stroke:#2E9E4F,color:#111
     class BOARD,CAPTURE screen
-    class CAPTURE_FALLBACK,CAPTURE_LISTEN,CAPTURE_FORM,CAPTURE_SAVING,CAPTURE_OFFLINE,BOARD_PENDING,CAPTURE_DONE,BOARD_NEW state
+    class CAPTURE_LISTEN,CAPTURE_FORM,CAPTURE_SAVING,CAPTURE_OFFLINE,BOARD_PENDING,CAPTURE_DONE,BOARD_NEW state
     class CAPTURE_MIC_ERR,CAPTURE_HEARD_ERR err
     class OK,OK_LOCAL ok
 ```
 
 **Розвилки:**
-1. **Браузер підтримує розпізнавання мови?** — якщо ні, людина диктує клавіатурою (CLAUDE.md §5, п. 6: «де браузер не підтримує — звичайне поле»).
+1. **Браузер підтримує розпізнавання мови?** — якщо ні, у формі просто немає кнопки мікрофона, і людина диктує клавіатурою телефона в ті самі поля (CLAUDE.md §5, п. 6: «де браузер не підтримує — звичайне поле»). Окремого попапа «Поле для диктовки» немає — прибрано 2026-12-07.
 2. **Є дозвіл на мікрофон?** — без дозволу браузер мовчки не дає звук; без пояснення людина не знає, як це виправити.
 3. **Текст розпізнано?** — Web Speech API з українською часто повертає порожній результат (CLAUDE.md §9): без «Не почув» поля просто лишаться порожніми.
 4. **Задачу збережено?** — ТП-15. Без зʼєднання задача не губиться (біль 1: «задачі губляться»).
 5. **Зʼєднання повернулось?**
 
-Хрестик у «слухаю» лише вимикає мікрофон: уже почуте лишається в полях, решту людина дописує вручну. «Скасувати» з «поля для диктовки» веде на Дошку (ТП-14).
+Хрестик у «слухаю» лише вимикає мікрофон: уже почуте лишається в полях, решту людина дописує вручну. «Скасувати» у формі веде на Дошку (ТП-14).
 
 **Стани:**
 
 | Тип | Стан |
 |---|---|
 | loading | «Швидке додавання: слухаю»; «Швидке додавання: зберігаю» — велике коло по центру (СТ-8) |
-| empty | «Поле для диктовки клавіатурою»: порожнє поле, коли розпізнавання недоступне |
+| empty | — форма без мікрофона, коли розпізнавання недоступне, — це базовий вигляд |
 | error | «Мікрофон заборонено»; «Не почув» |
 | Інші | «Форма заповнена»; попап «Збережено на пристрої»; «Дошка: очікує відправки»; попап «Задачу збережено» з конфеті; «Дошка: нова задача підсвічена» |
 
@@ -473,8 +471,7 @@ flowchart TD
     TROPHIES --> OK_PROUD(("Job закрито: видно, що це добре зроблено"))
 
     REWARDS --> Q_ENOUGH{"XP вистачає або ціль досягнута?"}
-    Q_ENOUGH -->|ні| REWARDS_PROGRESS(["Нагороди: прогрес — лишилось N XP, приблизно M днів"])
-    REWARDS_PROGRESS --> Q_FAR{"Нагорода надто далеко?"}
+    Q_ENOUGH -->|ні — прогрес видно на картці нагороди| Q_FAR{"Нагорода надто далеко?"}
     Q_FAR -->|ні| BOARD
     Q_FAR -->|так| REWARDS_EDIT(["Нагороди: змінити ціну або додати проміжну нагороду"])
     REWARDS_EDIT --> REWARDS
@@ -490,7 +487,7 @@ flowchart TD
     classDef err fill:#FFE3E3,stroke:#D94141,color:#111
     classDef ok fill:#DDF7E3,stroke:#2E9E4F,color:#111
     class BOARD,TROPHIES,REWARDS screen
-    class NOTE_APPROVED,NOTE_XP_PENDING,NOTE_ACH,NOTE_XP,REWARDS_LOADING,REWARDS_EMPTY,TROPHIES_LOADING,TROPHIES_EMPTY,REWARDS_PROGRESS,REWARDS_EDIT,REWARDS_DONE state
+    class NOTE_APPROVED,NOTE_XP_PENDING,NOTE_ACH,NOTE_XP,REWARDS_LOADING,REWARDS_EMPTY,TROPHIES_LOADING,TROPHIES_EMPTY,REWARDS_EDIT,REWARDS_DONE state
     class REWARDS_INPUT_ERR,REWARDS_CLAIM_ERR err
     class OK,OK_PROUD ok
 ```
@@ -513,7 +510,7 @@ flowchart TD
 | loading | «Нагороди: рахую баланс XP»; «Ачівки і Стіна пошани: loading» |
 | empty | «Нагороди: додай першу нагороду»; «Ачівки і Стіна пошани: найближча ачівка» |
 | error | «Потрібні назва і ціна»; «XP не списано» |
-| Інші | «Дошка: Апрув — XP і конфеті»; «XP донарахую пізніше»; «нова ачівка +1»; «баланс XP оновлено»; «прогрес — лишилось N XP»; «змінити ціну»; «нагороду отримано» |
+| Інші | «Дошка: Апрув — XP і конфеті»; «XP донарахую пізніше»; «нова ачівка +1»; «баланс XP оновлено»; «змінити ціну» (прогрес — на картці нагороди); «нагороду отримано» |
 
 **Кінці:**
 - **Успіх 1:** нагороду отримано.
@@ -602,7 +599,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     START(["Перший запуск: після онбордингу"]) --> WISHES["Мої бажання"]
-    REWARDS_IN(["Нагороди: «Додати з каталогу»"]) --> WISHES
+    REWARDS_IN(["Нагороди: кнопка «Відкрити каталог бажань»"]) --> WISHES
     WISHES --> WISHES_FILTER(["Мої бажання: каталог за категоріями — розваги, цікаве, смаколики, речі, відпочинок"])
     WISHES -->|пропустити| SIGNUP["Реєстрація"]
     WISHES_FILTER --> Q_PICK{"Є потрібне в каталозі?"}

@@ -597,3 +597,9 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 .zone-timer:has(.tw-run) { contain: none; }
 .zone-timer:has(.tw-run) .tw-list { flex: none; max-height: calc(var(--space-12) + var(--space-2)); }
 .zone-timer .tw-note.is-empty .tw-list { display: none; }
+
+/* Час на картці (2026-12-07): коли по задачі вже йшов таймер, плашка приблизного часу показує «0:42 з ~5 год» */
+.card > .meta .tag.tag-time { font-variant-numeric: tabular-nums; }
+.kanban .card.is-moved { animation: kit-card-moved var(--duration-slide) var(--ease-spring); }
+@keyframes kit-card-moved { from { transform: translateY(calc(var(--space-4) * -1)) scale(0.96); opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .kanban .card.is-moved { animation: none; } }

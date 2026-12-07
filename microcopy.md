@@ -183,7 +183,7 @@
 | `board.timer.label_dopomohty_prohramistu_z` | Дошка · board-bot-warn, помилка, board-source-off, базова | timer | Допомогти програмісту з експортом SVG | Допомогти програмісту з експортом SVG | дані — не чіпаємо | підпис поля | дані: назва задачі чи пункт чекліста з Trello, Telegram або від користувача |  |
 | `board.timer.label_baner_dlia_email` | Дошка · board-bot-warn, помилка, board-source-off, базова | timer | Банер для email-розсилки | Банер для email-розсилки | дані — не чіпаємо | підпис поля | дані: назва задачі чи пункт чекліста з Trello, Telegram або від користувача |  |
 | `board.timer.label_genesis_xp_100` | Дошка · board-bot-warn, помилка, board-source-off, базова | timer | Genesis · XP 100 · ~5 год | Genesis · XP 100 · ~5 год | без змін | підпис поля | змішаний — наш підпис + дані: назва групи — задає користувач |  |
-| `board.timer.msg_sohodni_na_zadachi` | Дошка · board-bot-warn, помилка, board-source-off, базова | timer | не запущено | сьогодні на задачі | 2026-12-07: таймер показує вже відпрацьований час | повідомлення стану | наш |  |
+| `board.timer.msg_na_zadachi` | Дошка · board-bot-warn, помилка, board-source-off, базова | timer | не запущено | на задачі | 2026-12-07: таймер показує весь відпрацьований на задачі час | повідомлення стану | наш |  |
 | `board.timer.btn_pochaty_taimer` | Дошка · board-bot-warn, помилка, board-source-off, базова | timer | Почати таймер *(aria-label)* | Почати таймер | без змін | кнопка | наш |  |
 | `board.timer.msg_cheklist_zadachi_1` | Дошка · board-bot-warn, помилка, board-source-off, базова | timer | Чекліст задачі · 1 з 8 | Чекліст задачі · 1 з 8 | без змін | повідомлення стану | змішаний — наш підпис + дані: число з даних |  |
 | `board.timer.label_ikonka_koshyk_bazova` | Дошка · board-bot-warn, помилка, board-source-off, базова | timer | Іконка «Кошик» — базова для стилю набору | Іконка «Кошик» — базова для стилю набору | дані — не чіпаємо | підпис поля | дані: назва задачі чи пункт чекліста з Trello, Telegram або від користувача |  |
@@ -1281,4 +1281,8 @@
 | `board.today.label_xp_z_planu` | Дошка · board | today | — |  | {N} з {M} XP · до плану дня ще {K} | підпис поля | наш | новий рядок 2026-12-07: огляд Дошки за Mobbin |
 | `board.timer.msg_chekl_u_zadachi` | Дошка · board | timer | — |  | Чекліст — у задачі | повідомлення стану | наш | новий рядок 2026-12-07: таймер для задачі без чекліста |
 | `board.timer.label_v_roboti_zadachi` | Дошка · board | timer | — |  | В роботі · Задачі (групи списку) | підпис поля | наш | новий рядок 2026-12-07: список задач таймера з Дошки |
+| `board.timer.msg_na_pauzi` | Дошка · board | timer | — |  | на паузі | повідомлення стану | наш | новий рядок 2026-12-07: час тримається за задачею |
+| `board.timer.msg_v_roboti_taimer_ide` | Дошка · board | timer | — |  | «{задача}» — у «В роботі», таймер іде | повідомлення стану | наш | новий рядок 2026-12-07: запуск з колонки «Задачі» |
+| `board.card.label_vidpratsovano_z` | Дошка · board | card | — |  | {год:хв} з ~{приблизно} | підпис поля | наш | новий рядок 2026-12-07: відпрацьований час на картці |
+| `board.card.title_vidpratsovano` | Дошка · board | card | — |  | Відпрацьовано {год:хв} з приблизних {приблизно} | підпис поля | наш | новий рядок 2026-12-07 |
 | `board.today.label_xp_za_sohodni` | Дошка · board | today | — |  | XP за сьогодні: {N} з {M} за планом дня — {розподіл за групами} | підпис поля | наш | новий рядок 2026-12-07: огляд Дошки за Mobbin |

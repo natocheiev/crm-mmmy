@@ -95,7 +95,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".timer-widget").forEach(function (w) {
       var btn = w.querySelector(".tw-play"), clock = w.querySelector(".tw-clock"), status = w.querySelector(".tw-status");
-      if (!btn || btn.disabled || !clock) return;
+      if (!btn || btn.disabled || !clock || w.querySelector("#timer-task")) return; // таймер Дошки веде окремий блок нижче
       var sec = (clock.textContent.split(":").reduce(function (a, x) { return a * 60 + (parseInt(x, 10) || 0); }, 0)), id = null; // відлік продовжується з уже відпрацьованого
       btn.addEventListener("click", function () {
         var run = btn.getAttribute("aria-pressed") !== "true";
@@ -354,40 +354,108 @@
   });
 })();
 
-/* Таймер на Дошці (2026-12-07): у списку — усі задачі з колонок «В роботі» і «Задачі» цієї Дошки (на ревʼю й в апруві час уже не йде).
-   Вибір задачі міняє підпис (група · XP · час), іконку групи; чекліст є лише в першої — для інших «Чекліст — у задачі». */
+/* Таймер на Дошці (рішення автора 2026-12-07): час тримається за задачею.
+   ▶ — іде, ще раз — пауза; час задачі зберігається. Перемкнув задачу — час попередньої збережено, а коли таймер ішов,
+   він іде далі вже на новій. Повернувся — видно вже відпрацьоване. Окремого «закінчити» немає: задача закінчена,
+   коли її перенесено в «На ревʼю».
+   У списку — задачі з «В роботі» і «Задачі»; запуск на задачі з «Задачі» сам переносить картку в «В роботі».
+   На картці замість приблизного часу — відпрацьований: «0:42 з ~5 год». */
 (function () {
+  var NAMES = { genesis: "Genesis", monolead: "Monolead", personal: "Особисте" };
+  var SEED = { "Іконки для мобільного меню": 2530, "Допомогти програмісту з експортом SVG": 1080 }; // уже відпрацьоване у вайрфреймі
+  function fmt(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); }
+  function short(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h + ":" + String(m).padStart(2, "0"); }
   document.addEventListener("DOMContentLoaded", function () {
     var sel = document.getElementById("timer-task"), board = document.querySelector(".kanban");
     if (!sel || !board) return;
     var w = sel.closest(".timer-widget"), sub = w.querySelector(".tw-sub"), ico = w.querySelector(".tw-ico"), clock = w.querySelector(".tw-clock");
-    var note = w.querySelector(".tw-note"), count = note && note.querySelector(".tw-count"), first = sel.value, firstCount = count && count.textContent, firstClock = clock && clock.textContent;
-    var NAMES = { genesis: "Genesis", monolead: "Monolead", personal: "Особисте" };
-    var cols = Array.prototype.slice.call(board.querySelectorAll(":scope > section"));
-    var order = [cols[1], cols[0]].filter(Boolean); // спершу «В роботі», далі «Задачі»
-    var data = {};
-    sel.innerHTML = "";
-    order.forEach(function (col) {
-      var cards = col.querySelectorAll(":scope > .card"); if (!cards.length) return;
-      var og = document.createElement("optgroup"); og.label = col.querySelector("h3").firstChild.textContent.trim();
-      cards.forEach(function (c) {
-        var t = c.querySelector("h3, h4"); if (!t) return;
-        var name = t.textContent.trim(), g = c.getAttribute("data-group");
-        var time = Array.prototype.map.call(c.querySelectorAll(".meta .tag:not(.tag-group):not(.tag-prio)"), function (x) { return x.textContent.trim(); }).filter(function (x) { return x.charAt(0) === "~"; })[0];
-        var xp = (c.querySelector(".xp") || {}).textContent || "";
-        data[name] = { g: g, sub: [NAMES[g] || "", xp.trim(), time].filter(Boolean).join(" · ") };
-        var o = document.createElement("option"); o.textContent = name; if (name === first) o.selected = true;
-        og.appendChild(o);
+    var btn = w.querySelector(".tw-play"), status = w.querySelector(".tw-status"), idle = status ? status.textContent : "";
+    var note = w.querySelector(".tw-note"), count = note && note.querySelector(".tw-count"), firstName = sel.value, firstCount = count && count.textContent;
+    var cols = Array.prototype.slice.call(board.querySelectorAll(":scope > section")), todo = cols[0], doing = cols[1];
+    var tasks = {}, current = null, running = false, id = null, bar = null, barT = null;
+
+    function title(c) { var t = c.querySelector("h3, h4"); return t ? t.textContent.trim() : ""; }
+    function estTag(c) { return Array.prototype.filter.call(c.querySelectorAll(".meta .tag"), function (x) { return /^~/.test(x.textContent.trim()) || x.hasAttribute("data-est"); })[0]; }
+    function paintCard(t) {
+      var tag = estTag(t.card); if (!tag) return;
+      if (!tag.hasAttribute("data-est")) tag.setAttribute("data-est", tag.textContent.trim());
+      var est = tag.getAttribute("data-est");
+      var has = t.sec >= 60; // на картці — з першої хвилини
+      tag.textContent = has ? short(t.sec) + " з " + est : est;
+      tag.classList.toggle("tag-time", has);
+      tag.title = has ? "Відпрацьовано " + short(t.sec) + " з приблизних " + est.replace("~", "") : "";
+    }
+    function counts() { cols.forEach(function (c) { var m = c.querySelector("h3 .muted"); if (m) m.textContent = c.querySelectorAll(":scope > .card:not(.is-search-miss)").length; }); }
+    function snack(text) {
+      if (bar) bar.remove(); clearTimeout(barT);
+      bar = document.createElement("div"); bar.className = "snackbar"; bar.setAttribute("role", "status"); bar.textContent = text;
+      document.body.appendChild(bar);
+      barT = setTimeout(function () { if (bar) { bar.remove(); bar = null; } }, 4000);
+    }
+    function build() {
+      var keep = sel.value || firstName;
+      sel.innerHTML = "";
+      [doing, todo].forEach(function (col) {
+        if (!col) return;
+        var cards = col.querySelectorAll(":scope > .card"); if (!cards.length) return;
+        var og = document.createElement("optgroup"); og.label = col.querySelector("h3").firstChild.textContent.trim();
+        cards.forEach(function (c) {
+          var name = title(c); if (!name) return;
+          if (!tasks[name]) {
+            var tag = estTag(c), xp = (c.querySelector(".xp") || {}).textContent || "";
+            tasks[name] = { card: c, g: c.getAttribute("data-group"), sec: SEED[name] || 0, sub: [NAMES[c.getAttribute("data-group")] || "", xp.trim(), tag ? tag.textContent.trim() : ""].filter(Boolean).join(" · ") };
+            paintCard(tasks[name]);
+          }
+          var o = document.createElement("option"); o.textContent = name; if (name === keep) o.selected = true;
+          og.appendChild(o);
+        });
+        sel.appendChild(og);
       });
-      sel.appendChild(og);
+    }
+    function show() {
+      var t = tasks[sel.value]; if (!t) return;
+      current = t;
+      if (sub) sub.textContent = t.sub;
+      if (ico) ico.setAttribute("data-group", t.g);
+      clock.textContent = fmt(t.sec);
+      var own = sel.value === firstName;
+      if (note) { note.classList.toggle("is-empty", !own); if (count) count.textContent = own ? firstCount : "Чекліст — у задачі"; }
+    }
+    /* задача з «Задачі» → в «В роботі»: картка переїжджає нагору колонки, кнопка «В роботу» зникає */
+    function toDoing(t) {
+      if (!doing || t.card.parentNode !== todo) return;
+      var go = t.card.querySelector('a.btn[aria-label^="В роботу"]'); if (go) go.remove();
+      var first = doing.querySelector(":scope > .card");
+      doing.insertBefore(t.card, first || null);
+      t.card.classList.remove("is-moved"); void t.card.offsetWidth; t.card.classList.add("is-moved");
+      counts(); build();
+      snack("«" + title(t.card) + "» — у «В роботі», таймер іде");
+    }
+    function setRun(v) {
+      running = v;
+      btn.setAttribute("aria-pressed", String(v));
+      btn.setAttribute("aria-label", v ? "Пауза" : "Продовжити таймер");
+      btn.title = btn.getAttribute("aria-label");
+      w.classList.toggle("is-running", v);
+      if (status) status.textContent = v ? "іде" : (current && current.sec ? "на паузі" : idle);
+      clearInterval(id); id = null;
+      if (v) id = setInterval(function () { current.sec++; clock.textContent = fmt(current.sec); if (current.sec % 60 === 0) paintCard(current); }, 1000);
+      if (current) paintCard(current);
+    }
+    build(); show();
+    if (status && current) status.textContent = idle;
+    btn.addEventListener("click", function () {
+      if (!current) return;
+      var v = !running;
+      setRun(v);
+      if (v) toDoing(current);
     });
     sel.addEventListener("change", function () {
-      var d = data[sel.value]; if (!d) return;
-      if (sub) sub.textContent = d.sub;
-      if (ico) ico.setAttribute("data-group", d.g);
-      var own = sel.value === first;
-      if (clock && !w.classList.contains("is-running")) clock.textContent = own ? firstClock : "0:00:00";
-      if (note) { note.classList.toggle("is-empty", !own); if (count) count.textContent = own ? firstCount : "Чекліст — у задачі"; }
+      if (current) paintCard(current);            // час попередньої задачі збережено
+      var wasRunning = running;
+      show();
+      if (wasRunning) { setRun(true); toDoing(current); }
+      else if (status) status.textContent = current.sec ? "на паузі" : idle;
     });
   });
 })();

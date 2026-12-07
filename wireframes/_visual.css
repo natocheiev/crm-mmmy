@@ -717,3 +717,7 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .dropdown-group:not(:first-child) { margin-top: var(--space-1); border-top: var(--border-width-hairline) solid var(--color-border); }
 /* плитка з відкритим меню — над сусідніми: інакше сусідня плитка лягає поверх меню */
 :is(.zone, .card, .tile):has(.dropdown.is-open, .dropdown.is-closing) { z-index: var(--z-menu); }
+
+/* На оливковому тлі (2026-12-07, автор): частки смуги XP і плашки джерел — світло-оливкові з тонкою межею, як плитки чисел і похвала в «Час, XP і похвали», а не жовті й не кремові */
+:is(.zone-time, .zone-incoming) .seg > span:not(.rest) { background: var(--color-tile-on-olive); color: var(--color-text); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-row-line); }
+.zone-incoming .sync-pair:not(.is-error, .is-off) > span:not(.visually-hidden) { background: var(--color-tile-on-olive); color: var(--color-text); }

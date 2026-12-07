@@ -604,3 +604,10 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 .kanban .card.is-moved { animation: kit-card-moved var(--duration-slide) var(--ease-spring); }
 @keyframes kit-card-moved { from { transform: translateY(calc(var(--space-4) * -1)) scale(0.96); opacity: 0.4; } }
 @media (prefers-reduced-motion: reduce) { .kanban .card.is-moved { animation: none; } }
+
+/* Список-меню (2026-12-07): поверх усього, гортається, з підписами груп */
+.dropdown-menu { max-height: var(--dropdown-max-height, 60vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.dropdown-group { padding: var(--space-2) var(--space-3) var(--space-1); color: var(--color-text-muted); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); text-transform: none; cursor: default; }
+.dropdown-group:not(:first-child) { margin-top: var(--space-1); border-top: var(--border-width-hairline) solid var(--color-border); }
+/* плитка з відкритим меню — над сусідніми: інакше сусідня плитка лягає поверх меню */
+:is(.zone, .card, .tile):has(.dropdown.is-open, .dropdown.is-closing) { z-index: var(--z-menu); }

@@ -65,11 +65,20 @@
     sel.setAttribute("aria-haspopup", "listbox");
     sel.setAttribute("aria-expanded", "false");
     sel.setAttribute("aria-controls", menu.id);
-    var active = -1;
+    var active = -1, items = [];
 
+    /* пункти — за опціями; optgroup дає підпис групи («В роботі», «Задачі»), який не вибирається */
     function build() {
-      menu.innerHTML = "";
+      menu.innerHTML = ""; items = [];
+      var group = null;
       Array.prototype.forEach.call(sel.options, function (o, i) {
+        var g = o.parentNode.tagName === "OPTGROUP" ? o.parentNode : null;
+        if (g && g !== group) {
+          var h = document.createElement("li");
+          h.className = "dropdown-group"; h.setAttribute("role", "presentation"); h.textContent = g.label;
+          menu.appendChild(h);
+        }
+        group = g;
         var li = document.createElement("li");
         li.className = "dropdown-item";
         li.setAttribute("role", "option");
@@ -79,19 +88,20 @@
         li.style.setProperty("--i", i);
         li.addEventListener("click", function () { choose(i); });
         li.addEventListener("pointermove", function () { mark(i); });
-        menu.appendChild(li);
+        menu.appendChild(li); items.push(li);
       });
     }
     function mark(i) {
       active = i;
-      Array.prototype.forEach.call(menu.children, function (li, k) { li.classList.toggle("is-active", k === i); });
-      if (menu.children[i]) sel.setAttribute("aria-activedescendant", menu.children[i].id);
+      items.forEach(function (li, k) { li.classList.toggle("is-active", k === i); });
+      if (items[i]) { sel.setAttribute("aria-activedescendant", items[i].id); items[i].scrollIntoView({ block: "nearest" }); }
     }
     function open() {
       if (sel.disabled) return;
       if (openDrop && openDrop !== api) openDrop.close();
       build();
       menu.hidden = false;
+      place();
       wrap.classList.remove("is-closing");
       void menu.offsetWidth;
       wrap.classList.add("is-open");
@@ -112,6 +122,21 @@
       if (sel.selectedIndex !== i) { sel.selectedIndex = i; sel.dispatchEvent(new Event("change", { bubbles: true })); }
       close(); sel.focus();
     }
+    /* меню — поверх усього (fixed), щоб плитка з overflow: hidden його не обрізала; висота — до низу екрана, далі гортається */
+    function place() {
+      var r = sel.getBoundingClientRect(), gap = px("--space-1", 4), edge = px("--space-4", 16);
+      var below = window.innerHeight - r.bottom - gap - edge, above = r.top - gap - edge;
+      var up = below < px("--dropdown-min-height", 160) && above > below;
+      menu.style.position = "fixed";
+      menu.style.left = r.left + "px";
+      menu.style.minWidth = r.width + "px";
+      menu.style.top = up ? "auto" : (r.bottom + gap) + "px";
+      menu.style.bottom = up ? (window.innerHeight - r.top + gap) + "px" : "auto";
+      menu.style.maxHeight = Math.max(below, up ? above : 0, px("--dropdown-min-height", 160)) + "px";
+      wrap.classList.toggle("is-up", up);
+    }
+    window.addEventListener("resize", function () { if (wrap.classList.contains("is-open")) place(); });
+    document.addEventListener("scroll", function (e) { if (wrap.classList.contains("is-open") && !menu.contains(e.target)) close(); }, true);
     var api = { close: close };
     sel.addEventListener("mousedown", function (e) { e.preventDefault(); sel.focus(); wrap.classList.contains("is-open") ? close() : open(); });
     sel.addEventListener("keydown", function (e) {

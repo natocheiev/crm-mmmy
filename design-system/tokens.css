@@ -291,7 +291,6 @@
   --popup-width: 560px;
   --popup-top: 96px;                                /* відступ попапа від верху рамки */
   --capture-width: 760px;                           /* панель «Задача» на Швидкому додаванні — по центру */
-  --timer-zone-height: 232px;                       /* висота зони «Таймер» як на Дошці — не тягнеться за сусідньою */
   --voice-ico-size: 44px;                           /* коло з іконкою голосу */
   --focus-ring-offset: 2px;
   --link-underline-offset: 3px;
@@ -320,7 +319,6 @@
   --space-12: 48px;
   --space-16: 64px;
   --zone-strip-height: 8px;         /* зона, згорнута в смугу над дошкою */
-  --zone-row-1-height: 192px;       /* ряд «Вхідне» + «Таймер» */
   --zone-row-2-height: 240px;       /* ряд «Сьогодні» + «Панель приладів» */
   --nav-toggle-mark-width: 22px;    /* рукописна загогулина на кнопці розгортання навігації */
   --nav-toggle-mark-height: 4px;

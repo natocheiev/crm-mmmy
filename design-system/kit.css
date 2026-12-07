@@ -602,7 +602,7 @@ a.btn:active, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .toda
 .kanban-wrap .kanban { flex: 1 1 auto; }
 .board-zones { display: grid; gap: var(--space-4); }
 .board-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: stretch; }
-.board-row-1 > .zone { min-height: var(--zone-row-1-height); }
+.board-row-1 > .zone { min-height: 0; }  /* ряд «Вхідне» + «Таймер» — за вмістом, без порожніх смуг (автор 2026-12-07) */
 .board-row-2 > .zone { min-height: var(--zone-row-2-height); }
 .zone { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5); background: var(--color-surface); border: 0; border-radius: var(--radius-tile); box-shadow: var(--shadow-card); }
 .zone > * { margin-top: 0; margin-bottom: 0; }
@@ -1419,7 +1419,7 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .sys-banner[data-state="off"] b { color: var(--status-source-error-text); }
 
 /* «Таймер» на Дошці не тягнеться за висотою «Вхідного» — лишається як на головній */
-.board-row-1 > .zone-timer { align-self: start; min-height: var(--timer-zone-height); }
+.board-row-1 > .zone-timer { align-self: start; }
 
 /* Панель стану (.zone-state) — попап над усім екраном, тло позаду притемнене */
 .device:has(.zone-state)::after { content: ""; position: absolute; inset: 0; z-index: calc(var(--z-popup) - 1); border-radius: inherit; background: var(--color-scrim); pointer-events: none; }
@@ -1445,4 +1445,5 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 
 /* У станах «Вхідного» (помилка, порожньо) заголовок і плашки в одному рядку: менший заголовок і щільніші плашки */
 .zone-incoming[data-state] .incoming-head > h2 { font-size: var(--font-size-lead); }
-.zone-incoming[data-state] .incoming-head > .sync-pairs { gap: var(--space-2); }
+.zone-incoming[data-state] .incoming-head > h2 { flex: 1 1 55%; }
+.zone-incoming[data-state] .incoming-head > .sync-pairs { flex: 0 1 auto; flex-direction: column; align-items: flex-end; gap: var(--space-1); }

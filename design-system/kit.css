@@ -615,3 +615,71 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 /* На оливковому тлі (2026-12-07, автор): частки смуги XP і плашки джерел — світло-оливкові з тонкою межею, як плитки чисел і похвала в «Час, XP і похвали», а не жовті й не кремові */
 :is(.zone-time, .zone-incoming) .seg > span:not(.rest) { background: var(--color-tile-on-olive); color: var(--color-text); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-row-line); }
 .zone-incoming .sync-pair:not(.is-error, .is-off) > span:not(.visually-hidden) { background: var(--color-tile-on-olive); color: var(--color-text); }
+
+/* ===== Перевірка кіту за Mobbin (2026-12-07): стани, розміри, контраст ===== */
+/* Чекліст і перемикачі — власні кола 20 px (Trello, Bonsai, ClickUp), а не браузерні 13 px */
+.checklist label { align-items: center; min-height: var(--space-8); cursor: pointer; }
+.checklist label:has(input:checked) { color: var(--color-text-muted); }
+:is(.checklist, .field) :is(input[type="checkbox"], input[type="radio"]) { appearance: none; -webkit-appearance: none; flex: none; box-sizing: border-box; width: var(--check-size); height: var(--check-size); margin: 0; border: var(--border-width-strong) solid var(--color-text); border-radius: var(--radius-pill); background: transparent; vertical-align: middle; cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out); }
+:is(.checklist, .field) input[type="checkbox"]:checked { background: var(--color-primary) var(--check-mark) center / 100% no-repeat; border-color: var(--color-primary); }
+:is(.checklist, .field) input[type="radio"]:checked { background: radial-gradient(circle, var(--color-primary) 0 38%, transparent 42%); }
+:is(.checklist, .field) :is(input[type="checkbox"], input[type="radio"]):active { transform: scale(0.9); }
+:is(.checklist, .field) :is(input[type="checkbox"], input[type="radio"]):focus-visible { outline: var(--focus-ring-width) solid var(--color-text); outline-offset: var(--focus-ring-offset); }
+.field label:has(> input[type="radio"]) { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--space-8); cursor: pointer; }
+.checklist-head { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-2); font-family: var(--font-body); }
+.checklist-head b { font-family: var(--font-display); font-weight: var(--font-weight-medium); }
+.checklist-head .muted { font-variant-numeric: tabular-nums; }
+.checklist-head progress { flex: 1; }
+.checklist-add { margin-top: var(--space-2); }
+
+/* Кроки: пройдений — з галочкою, а не лише заливкою (Melio, Hootsuite) */
+.steps li.done::before { content: ""; display: inline-block; width: var(--icon-size-sm); height: var(--icon-size-sm); margin-right: var(--space-1); vertical-align: -0.2em; background: currentColor; -webkit-mask: var(--icon-circle-check) center / contain no-repeat; mask: var(--icon-circle-check) center / contain no-repeat; }
+
+/* Контраст: другорядний текст на кольорових зонах і плашках — тон від чорного (сірий на оливковому давав 2,9:1) */
+:is(.zone-incoming, .zone-today, .zone-time, .zone-timer, .zone-done) .muted, .toast[data-group] .toast-text span { color: var(--color-text-on-zone-muted); }
+.col-older .card { opacity: var(--opacity-card-older); }
+
+/* Зони натискання: дрібні текстові кнопки отримують невидиме поле, пошук — 32 px, малі вкладки — 28 px */
+.toasts-clear, .toast-close { position: relative; }
+.toasts-clear::after, .toast-close::after { content: ""; position: absolute; inset: calc(var(--hit-extend) * -1); }
+.search-btn { min-width: var(--space-8); min-height: var(--space-8); box-sizing: border-box; }
+.tabs.tabs-sm .chip { min-height: var(--btn-height-sm); }
+
+/* Сповіщення: текст до двох рядків, а не обрізаний в один (Xero, Emergent) */
+.toast-text span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* Лічильник у чипі — окрема маленька пігулка (Relevance AI); на чорному вибраному — кремова */
+.chip-count { display: inline-grid; place-items: center; min-width: 1.75em; margin-left: var(--space-1); padding: 0 var(--space-1); box-sizing: border-box; border-radius: var(--radius-pill); background: var(--color-tile); color: var(--color-text); font-family: var(--font-num-table-family); font-weight: var(--font-num-table-weight); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; line-height: 1.6; }
+.chip:is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) .chip-count { background: var(--color-surface); color: var(--color-text); }
+
+/* Картка задачі: наведення, фокус з клавіатури, перетягування (Microsoft Loop, incident.io) */
+.card { transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out); }
+.card:is(:hover, .is-hover) { transform: translateY(-2px); box-shadow: var(--shadow-raised); }
+.card:is(:has(:focus-visible), .is-focus) { outline: var(--focus-ring-width) solid var(--color-text); outline-offset: var(--focus-ring-offset); }
+.card h4 a:focus-visible { outline: none; }
+.card[draggable="true"] { cursor: grab; }
+.card.is-dragging, .kanban .card.is-dragging { transform: rotate(2deg); box-shadow: var(--shadow-raised); opacity: 0.92; cursor: grabbing; }
+.col-older .card:hover { opacity: 1; }
+
+/* Поле пароля: «Показати / Сховати» у полі (OpenAI Platform). Кнопку додає Kit (design-system/kit.js) */
+.field-pw { position: relative; display: block; }
+.field-pw input { width: 100%; box-sizing: border-box; padding-right: calc(var(--space-16) + var(--space-6)); }
+.field-reveal { position: absolute; top: 50%; right: var(--space-2); transform: translateY(-50%); min-height: var(--btn-height-sm); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-text); font: inherit; font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); cursor: pointer; }
+.field-reveal:hover { background: var(--color-tile); }
+.field-reveal:focus-visible { outline: var(--focus-ring-width) solid var(--color-text); outline-offset: 0; }
+
+/* Логотип Google у кнопці входу — справжній, а не сіре коло (Going) */
+.logo-google { flex: none; display: inline-block; width: var(--icon-size-md); height: var(--icon-size-md); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23EA4335' d='M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z'/%3E%3Cpath fill='%234285F4' d='M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z'/%3E%3Cpath fill='%23FBBC05' d='M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z'/%3E%3Cpath fill='%2334A853' d='M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Телефон: фільтри в шапці переносяться, а не виходять за екран */
+@media (max-width: 640px) { .app-header-filters { flex-wrap: wrap; } .app-header-filters [role="group"] { max-width: 100%; overflow-x: auto; scrollbar-width: none; } }
+@media (prefers-reduced-motion: reduce) { .card, :is(.checklist, .field) :is(input[type="checkbox"], input[type="radio"]) { transition: none; } .card:is(:hover, .is-hover), .card.is-dragging { transform: none; } }
+
+/* Снекбар з «Скасувати» — спільний для кіту (раніше був лише у вайрфреймах) */
+.snackbar { position: fixed; left: 50%; bottom: var(--space-6); transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-5); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); font-family: var(--font-body); font-size: var(--font-size-sm); box-shadow: var(--shadow-raised); }
+.snackbar button { border: 0; background: transparent; color: var(--color-on-primary); font: inherit; font-weight: var(--font-weight-bold); text-decoration: underline; cursor: pointer; }
+/* Довгі слова стану (помилка, не підключено) не стискають заголовок: якщо поруч не влазить — плашки переходять рядком під заголовок, праворуч (2026-12-07) */
+.zone-incoming .incoming-head:has(.sync-pair:is(.is-error, .is-off, .is-wait)) { flex-wrap: wrap; row-gap: var(--space-3); }
+.zone-incoming .incoming-head:has(.sync-pair:is(.is-error, .is-off, .is-wait)) > .stat { flex: 1 1 var(--incoming-head-min); }
+:is(.field, .search) :is(input, textarea)::placeholder { color: var(--color-text-muted); opacity: 1; }  /* браузерний #757575 давав 4,49:1 */
+.zone-timer .tw-all { color: var(--color-text-on-zone-muted); }  /* «Усі задачі» на рожевому — було 3,3:1 */

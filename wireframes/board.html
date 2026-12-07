@@ -44,16 +44,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="flow-anchor" content="BOARD_REVIEW#review BOARD_WAITING#waiting SYNC_PENDING#sync BOARD_PENDING#pending BOARD_DRAG#drag BOARD_TIMER#timer">
   <title>Дошка — вайрфрейм</title>
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207q">
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261207q">
-  <link rel="stylesheet" href="_frame.css?v=20261207q">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207v">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207v">
+  <link rel="stylesheet" href="_frame.css?v=20261207v">
   <!-- Активний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css, іконки — design-system/icons.css (DESIGN.md, «Напрями і вибір») -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="_visual.css?v=20261207q">
-  <script src="../design-system/kit.js?v=20261207q" defer></script>
-  <script src="_frame.js?v=20261207q" defer></script>
+  <link rel="stylesheet" href="_visual.css?v=20261207v">
+  <script src="../design-system/kit.js?v=20261207v" defer></script>
+  <script src="_frame.js?v=20261207v" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -87,10 +87,10 @@
       <h1 class="visually-hidden">Дошка</h1>
       <!-- Фільтр груп у шапці замість видимої назви екрана (рішення автора 2026-11-19); раніше — зона 1 -->
       <div class="row" role="group" aria-label="Фільтр за групою">
-      <button type="button" class="chip" aria-pressed="true">Усі · 11</button>
-      <button type="button" class="chip" data-group="genesis" aria-pressed="false">Genesis · 5</button>
-      <button type="button" class="chip" data-group="monolead" aria-pressed="false">Monolead · 4</button>
-      <button type="button" class="chip" data-group="personal" aria-pressed="false">Особисте · 2</button>
+      <button type="button" class="chip" aria-pressed="true">Усі<span class="chip-count">11</span></button>
+      <button type="button" class="chip" data-group="genesis" aria-pressed="false">Genesis<span class="chip-count">5</span></button>
+      <button type="button" class="chip" data-group="monolead" aria-pressed="false">Monolead<span class="chip-count">4</span></button>
+      <button type="button" class="chip" data-group="personal" aria-pressed="false">Особисте<span class="chip-count">2</span></button>
       </div>
       <div class="search" role="search"><button type="button" class="search-btn" aria-label="Пошук" title="Пошук" aria-expanded="false" aria-controls="board-search"></button><input class="search-input" id="board-search" type="search" aria-label="Знайти картку на дошці" autocomplete="off" hidden></div>
       <p class="visually-hidden" role="status" id="board-search-status"></p>

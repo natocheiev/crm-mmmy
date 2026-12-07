@@ -355,9 +355,15 @@
     section.addEventListener("focusin", function (e) { if (!hidden && !e.target.closest(".toasts-head")) setExpanded(true); });
     section.addEventListener("focusout", function (e) { if (!section.contains(e.relatedTarget)) setExpanded(false); });
     /* «Очистити все» — усі сповіщення йдуть по черзі */
+    /* «Очистити все» можна скасувати 5 с (снекбар), як у реальних продуктах */
     if (clearBtn) clearBtn.addEventListener("click", function () {
-      all().forEach(function (t, i) { dismiss(t, 0, true, reduce ? 0 : i * stagger); });
+      var gone = all(), saved = gone.map(function (t) { var c = t.cloneNode(true); c.removeAttribute("style"); c.classList.remove("is-leaving", "is-entering"); delete c.dataset.shine; return c; });
+      gone.forEach(function (t, i) { dismiss(t, 0, true, reduce ? 0 : i * stagger); });
       layout();
+      if (saved.length) snack("Сповіщення очищено", function () {
+        saved.slice().reverse().forEach(function (c) { add(c); });
+        snack("Сповіщення повернуто");
+      });
     });
     stack.addEventListener("click", function (e) {
       var b = e.target.closest(".toast-close");
@@ -552,9 +558,38 @@
     if (window.ResizeObserver) new ResizeObserver(draw).observe(el);
   }
 
-  window.Kit = { chipSlider: chipSlider, dropdown: dropdown, toastStack: toastStack, glass: glass };
+  /* Снекбар: повідомлення внизу на 5 с, з «Скасувати», якщо дію можна відкотити */
+  var snackBar = null, snackTimer = 0;
+  function snack(text, undo) {
+    if (snackBar) snackBar.remove(); clearTimeout(snackTimer);
+    snackBar = document.createElement("div"); snackBar.className = "snackbar"; snackBar.setAttribute("role", "status");
+    var t = document.createElement("span"); t.textContent = text; snackBar.appendChild(t);
+    if (undo) { var b = document.createElement("button"); b.type = "button"; b.textContent = "Скасувати"; b.onclick = function () { undo(); }; snackBar.appendChild(b); }
+    document.body.appendChild(snackBar);
+    snackTimer = setTimeout(function () { if (snackBar) { snackBar.remove(); snackBar = null; } }, 5000);
+  }
+
+  /* Поле пароля: кнопка «Показати / Сховати» всередині поля */
+  function reveal(inp) {
+    if (inp.parentNode.classList.contains("field-pw")) return;
+    var w = document.createElement("span"); w.className = "field-pw";
+    inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+    var b = document.createElement("button"); b.type = "button"; b.className = "field-reveal";
+    b.textContent = "Показати"; b.setAttribute("aria-label", "Показати пароль"); b.setAttribute("aria-pressed", "false");
+    if (inp.id) b.setAttribute("aria-controls", inp.id);
+    b.addEventListener("click", function () {
+      var show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      b.textContent = show ? "Сховати" : "Показати";
+      b.setAttribute("aria-pressed", String(show));
+    });
+    w.appendChild(b);
+  }
+
+  window.Kit = { chipSlider: chipSlider, dropdown: dropdown, toastStack: toastStack, glass: glass, snack: snack, reveal: reveal };
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("select").forEach(dropdown);
+    document.querySelectorAll('.field input[type="password"]').forEach(reveal);
     document.querySelectorAll(".toasts").forEach(toastStack);
     document.querySelectorAll(".toasts-pill, .toasts .toast, .liquid").forEach(glass);
   });

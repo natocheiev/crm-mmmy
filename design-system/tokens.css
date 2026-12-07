@@ -251,6 +251,11 @@
   --check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' stroke='%23FFFCF6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --color-text-on-zone-muted: color-mix(in srgb, var(--color-text) 80%, transparent); /* другорядний текст на кольорових зонах і плашках — тон від чорного, не сірий */
   --incoming-head-min: 11em;        /* заголовок «Вхідне» не вужчий за це; інакше плашки джерел ідуть під нього */
+  --nav-bottom-gap: 10px;           /* між пунктами нижньої групи навігації (як на Дошці) */
+  --ring-size: 168px;               /* кільце таймера на екрані «Задача» */
+  --ring-width: 16px;
+  --wave-bar: 3px;                   /* хвиля голосу на «Швидкому додаванні» */
+  --wave-step: 9px;
   --hit-extend: 8px;                 /* невидиме розширення зони натискання дрібних текстових кнопок */
   --focus-ring-offset: 2px;
   --link-underline-offset: 3px;
@@ -352,6 +357,7 @@
   --skeleton-preview-height: 120px; /* заглушка прев'ю (скрін похвали) */
   --skeleton-field-height: 36px;    /* заглушка поля */
   --skeleton-button-width: 120px;
+  --skeleton-button-height: 34px;   /* заглушка кнопки — як на Дошці під час завантаження */
   --skeleton-chip-width: 140px;
   --progress-height: 8px;           /* смуга прогресу нагороди */
   --progress-thin-height: 4px;      /* смуга кроків першого запуску */

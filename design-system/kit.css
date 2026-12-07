@@ -1404,7 +1404,7 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .zone.tone-olive { background: var(--color-accent); color: var(--color-on-accent); --color-tile: var(--color-tile-on-olive); --color-text-muted: var(--color-text-on-zone-muted); --sync-ring: var(--color-accent); }
 .zone.tone-pink { background: var(--color-zone-timer); color: var(--color-text); --color-tile: var(--color-zone-pink-tile); --color-text-muted: var(--color-text-on-zone-muted); --sync-ring: var(--color-zone-timer); }
 .zone.tone-blue { background: var(--color-zone-blue); color: var(--color-text); --color-tile: var(--color-zone-blue-tile); --color-text-muted: var(--color-text-on-zone-muted); --sync-ring: var(--color-zone-blue); }
-.zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) :is(fieldset, .card, .msg) { border-color: var(--color-row-line); }
+.zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) :is(.card, .msg) { border-color: var(--color-row-line); }
 .zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) .card { background: var(--color-tile); box-shadow: var(--shadow-none); }
 
 /* Зона в стані помилки — теракотова, текст світлий (як напис «Trello не відповідає») */
@@ -1429,15 +1429,58 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 /* Швидке додавання: панель «Задача» по центру, рожева; голос — допоміжний блок усередині (за Todoist, Asana) */
 .capture-wrap { display: grid; justify-items: center; }
 .capture-wrap > .zone { width: 100%; max-width: var(--capture-width); }
-.voice-bar { display: grid; grid-template-columns: var(--voice-ico-size) 1fr; column-gap: var(--space-3); row-gap: var(--space-2); align-items: start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--color-tile); }
-.voice-bar { position: relative; }
-.voice-bar::before { content: ""; grid-row: 1 / span 2; width: var(--voice-ico-size); height: var(--voice-ico-size); border-radius: var(--radius-pill); background: var(--color-primary); }
-.voice-bar::after { content: ""; position: absolute; top: calc(var(--space-3) + (var(--voice-ico-size) - var(--icon-size-md)) / 2); left: calc(var(--space-4) + (var(--voice-ico-size) - var(--icon-size-md)) / 2); width: var(--icon-size-md); height: var(--icon-size-md); background: var(--color-on-primary); -webkit-mask: var(--icon-user-voice) center / contain no-repeat; mask: var(--icon-user-voice) center / contain no-repeat; }
-.voice-bar > * { grid-column: 2; margin: 0; }
-.voice-bar h3 { font-size: var(--font-size-md); }
-.voice-bar .quote { background: var(--color-surface); }
-.voice-bar .placeholder.ph-wave { margin-top: 0; height: var(--space-10); background-color: var(--color-surface); }
-.voice-bar .row { gap: var(--space-2); }
+/* Голос — рядок усередині панелі без власного тла (автор 2026-12-07; за Todoist):
+   мікрофон ліворуч вмикає диктовку; поки слухаю — біла хвиля і праворуч «Скасувати» (контур, хрестик) і «Готово» (чорна, галочка) */
+.voice-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.voice-bar > .zone-label { flex-basis: 100%; }
+.voice-bar h3 { flex: none; margin: 0; font-size: var(--font-size-md); }
+.voice-bar > .quote { flex: 1 1 0; min-width: 0; margin: 0; background: var(--color-surface); }
+.voice-bar > :is(p, ol) { flex-basis: 100%; margin: 0; padding-left: calc(var(--voice-ico-size) + var(--space-3)); }
+.voice-bar > .row { flex-basis: 100%; justify-content: flex-end; margin: 0; }
+.voice-bar .voice-mic { position: relative; flex: none; display: grid; place-items: center; width: var(--voice-ico-size); height: var(--voice-ico-size); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); }
+.voice-bar .voice-mic::before { content: ""; width: var(--icon-size-md); height: var(--icon-size-md); background: var(--color-on-primary); -webkit-mask: var(--icon-microphone) center / contain no-repeat; mask: var(--icon-microphone) center / contain no-repeat; }
+.voice-bar .voice-mic:hover { background: var(--color-text); }
+.voice-bar.is-blocked .voice-mic { background: var(--color-error-text); }   /* мікрофон заборонено */
+.voice-mic[aria-pressed="true"] { box-shadow: 0 0 0 var(--space-1) var(--color-surface); }
+.voice-wave { flex: 1 1 0; min-width: var(--space-16); height: var(--voice-wave-height); background: var(--color-surface); -webkit-mask: var(--voice-wave-shape) 0 50% / var(--voice-wave-step) 100% repeat-x; mask: var(--voice-wave-shape) 0 50% / var(--voice-wave-step) 100% repeat-x; animation: kit-wave var(--duration-wave) linear infinite; }
+@keyframes kit-wave { to { -webkit-mask-position: var(--voice-wave-step) 50%; mask-position: var(--voice-wave-step) 50%; } }
+.voice-bar .voice-btn { flex: none; display: grid; place-items: center; width: var(--voice-ico-size); height: var(--voice-ico-size); border-radius: var(--radius-pill); border: var(--border-width) solid var(--color-text); color: var(--color-text); background: transparent; }
+.voice-btn::before { content: ""; width: var(--icon-size-md); height: var(--icon-size-md); background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.voice-btn.is-cancel { --ico: var(--icon-close-md); }
+.voice-bar .voice-btn.is-done { --ico: var(--icon-check); background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.voice-btn:hover { transform: scale(var(--icon-hover-scale)); }
+.voice-wave + .voice-btn, .voice-bar > .quote + .voice-btn { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) { .voice-wave { animation: none; } }
+
+/* Тони: контури полів, груп і варіантів — білі, щоб відділялись від кольорової панелі; рожева — із серцем, як «Таймер» */
+.zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) :is(fieldset, .xp-opt) { border-color: var(--color-surface); }
+.zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) .field :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) { border-color: var(--color-surface); }
+.zone.tone-pink { position: relative; isolation: isolate; overflow: hidden; }
+.zone.tone-pink::before { content: ""; position: absolute; z-index: var(--z-decor); pointer-events: none; right: calc(var(--decor-timer-left) * -1); top: var(--decor-timer-top); width: var(--decor-timer-width); height: var(--decor-timer-height); background: var(--color-zone-timer-deep); -webkit-mask: var(--decor-heart) center / contain no-repeat; mask: var(--decor-heart) center / contain no-repeat; transform: rotate(var(--decor-timer-rotate)); }
+
+/* Своє XP: поле зʼявляється, коли вибрано «своє» */
+.xp-own { display: none; }
+fieldset:has(input[value="own"]:checked) .xp-own { display: grid; }
+
+/* «Зберігаю…» — велике коло по центру попапа */
+.device .zone.zone-state.is-saving { align-items: center; text-align: center; padding-block: var(--space-8); }
+.loader-big { display: block; width: var(--loader-big-size); height: var(--loader-big-size); border-radius: var(--radius-pill); border: var(--loader-big-width) solid var(--color-zone-pink-tile); border-top-color: var(--color-primary); animation: kit-spin var(--duration-loader) linear infinite; }
+@media (prefers-reduced-motion: reduce) { .loader-big { animation: none; } }
+
+/* «Задачу збережено» — попап з конфеті */
+.confetti { position: absolute; inset: 0 0 auto 0; height: var(--confetti-fall); overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: calc(var(--confetti-size) * -2); width: var(--confetti-size); height: calc(var(--confetti-size) * 1.6); border-radius: var(--radius-sm); background: var(--color-zone-timer-deep); animation: kit-confetti var(--duration-confetti) var(--ease-out) both; }
+.confetti i:nth-child(4n+1) { background: var(--color-zone-today); }
+.confetti i:nth-child(4n+2) { background: var(--color-accent); }
+.confetti i:nth-child(4n+3) { background: var(--color-zone-blue); }
+.confetti i:nth-child(1) { left: 6%; animation-delay: 0s; } .confetti i:nth-child(2) { left: 14%; animation-delay: .15s; }
+.confetti i:nth-child(3) { left: 22%; animation-delay: .05s; } .confetti i:nth-child(4) { left: 31%; animation-delay: .25s; }
+.confetti i:nth-child(5) { left: 39%; animation-delay: .1s; } .confetti i:nth-child(6) { left: 47%; animation-delay: .3s; }
+.confetti i:nth-child(7) { left: 55%; animation-delay: 0s; } .confetti i:nth-child(8) { left: 63%; animation-delay: .2s; }
+.confetti i:nth-child(9) { left: 71%; animation-delay: .05s; } .confetti i:nth-child(10) { left: 79%; animation-delay: .35s; }
+.confetti i:nth-child(11) { left: 87%; animation-delay: .1s; } .confetti i:nth-child(12) { left: 94%; animation-delay: .25s; }
+@keyframes kit-confetti { from { transform: translateY(0) rotate(0); opacity: 1; } to { transform: translateY(var(--confetti-fall)) rotate(var(--rotate-full)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
 
 /* Можливі задачі: ліворуч жовта панель з лічильником і списком, праворуч оливкова — вибране повідомлення */
 .inbox-split { align-items: stretch; }

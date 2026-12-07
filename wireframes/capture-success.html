@@ -11,15 +11,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Швидке додавання · успіх — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261207z">
+  <link rel="stylesheet" href="_frame.css?v=20261207za">
   <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261207z">
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207z">
-  <link rel="stylesheet" href="../design-system/kit.css?v=20261207z">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207za">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207za">
+  <link rel="stylesheet" href="../design-system/kit.css?v=20261207za">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <script src="../design-system/kit.js?v=20261207z" defer></script>
+  <script src="../design-system/kit.js?v=20261207za" defer></script>
   <script src="_frame.js?v=20261202a" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
@@ -27,7 +27,7 @@
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Швидке додавання»"><p>Стани екрана «Швидке додавання»:</p><ul><li><a href="capture.html">Базова</a></li><li><a href="capture-error.html">Помилка</a></li><li><a href="capture-loading.html">Завантаження</a></li><li><a href="capture-success.html" aria-current="page">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="capture-fallback.html">Поле для диктовки</a></li><li><a href="capture-heard-error.html">Не почув</a></li><li><a href="capture-parsed.html">Перевірка розпізнаного</a></li><li><a href="capture-edit.html">Правка</a></li><li><a href="capture-saving.html">Зберігаю</a></li><li><a href="capture-offline.html">Збережено на пристрої</a></li></ul></nav>
+<nav class="state-nav" aria-label="Стани екрана «Швидке додавання»"><p>Стани екрана «Швидке додавання»:</p><ul><li><a href="capture.html">Базова</a></li><li><a href="capture-error.html">Помилка</a></li><li><a href="capture-loading.html">Завантаження</a></li><li><a href="capture-success.html" aria-current="page">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="capture-fallback.html">Поле для диктовки</a></li><li><a href="capture-heard-error.html">Не почув</a></li><li><a href="capture-saving.html">Зберігаю</a></li><li><a href="capture-offline.html">Збережено на пристрої</a></li></ul></nav>
 <div class="device">
 
   <!-- Глобальна навігація: однакова розмітка на кожному екрані (_conventions.md §3). Рейка з іконками; кнопка перемикає вузький і широкий вигляд -->
@@ -57,15 +57,10 @@
 
     <main class="app-main">
 
-      <div class="capture-wrap">
-      <section class="zone tone-pink" aria-labelledby="z2">
-        <p class="zone-label">Зона 2 · Поля задачі — <b>головна дія: зберегти задачу</b></p>
-        <h2 id="z2">Задачу збережено</h2>
-        <div class="voice-bar" role="group" aria-labelledby="z1">
-        <p class="zone-label">Зона 1 · Голос — <b>головна дія: надиктувати задачу</b></p>
-        <h3 id="z1">Ти сказав</h3>
-        <blockquote class="quote">«Завтра до обіду обкладинку для статті в блог, Genesis»</blockquote>
-        <p class="row gap-top"><a class="btn btn-sm" href="capture-loading.html">Спробувати ще</a></p></div>
+      <section class="zone zone-state" data-state="celebrate" aria-labelledby="zs">
+        <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="zone-label">Стан · Швидке додавання: успіх — задачу збережено — <b>головна дія: повернутись на дошку</b></p>
+        <h2 id="zs">Задачу збережено</h2>
         <p><b>«Обкладинка для статті в блог»</b> — у колонці «Задачі» на дошці.</p>
         <ul class="list gap-top">
           <li>Група: Genesis</li>
@@ -74,6 +69,56 @@
           <li>XP: 20 · ~1 год</li>
         </ul>
         <p class="row gap-top"><a class="btn primary" href="board.html">На дошку</a> <a class="btn" href="board.html">Скасувати</a> <a class="btn" href="capture-loading.html">Додати ще одну</a></p>
+      </section>
+
+      <div class="capture-wrap">
+      <section class="zone tone-pink" aria-labelledby="z2">
+        <p class="zone-label">Зона 2 · Поля задачі — <b>головна дія: зберегти задачу</b></p>
+        <h2 id="z2">Перевір, перш ніж зберегти</h2>
+        <div class="voice-bar" role="group" aria-labelledby="z1">
+        <p class="zone-label">Зона 1 · Голос — <b>головна дія: надиктувати задачу</b></p>
+        <a class="voice-mic" href="capture-loading.html" title="Спробувати ще"><span class="visually-hidden">Спробувати ще</span></a>
+        <h3 id="z1">Ти сказав</h3>
+        <blockquote class="quote">«Завтра до обіду обкладинку для статті в блог, Genesis»</blockquote>
+        </div>
+        <form class="form" action="capture-success.html">
+          <div class="field">
+            <label for="t-name">Назва</label>
+            <input id="t-name" name="name" value="Обкладинка для статті в блог">
+            <p class="hint">Розпізнано з «обкладинку для статті в блог»</p>
+          </div>
+          <div class="field">
+            <label for="t-group">Група</label>
+            <select id="t-group" name="group">
+              <option selected>Genesis</option>
+              <option>Monolead</option>
+              <option>Особисте</option>
+            </select>
+            <p class="hint">Розпізнано з «Genesis»</p>
+          </div>
+          <div class="field">
+            <label for="t-deadline">Дедлайн</label>
+            <input id="t-deadline" name="deadline" value="Середа, 18 листопада, 13:00">
+            <p class="hint">Розпізнано з «завтра до обіду»</p>
+          </div>
+          <div class="field">
+            <label for="t-time">Приблизний час</label>
+            <input id="t-time" name="time" value="~1 год" placeholder="Наприклад, ~1 год">
+          </div>
+          <fieldset class="field">
+            <legend>XP за задачу</legend>
+            <div class="row" role="radiogroup" aria-label="Варіанти XP"><label class="xp-opt"><input type="radio" name="xp"> 10 XP</label><label class="xp-opt"><input type="radio" name="xp" checked> 20 XP</label><label class="xp-opt"><input type="radio" name="xp"> 30 XP</label><label class="xp-opt"><input type="radio" name="xp" value="own"> своє</label></div>
+            <div class="field xp-own"><label for="t-xp-own">Своє XP</label><input id="t-xp-own" name="xp-own" type="number" min="1" step="5" inputmode="numeric" placeholder="Наприклад, 50"></div>
+            <p class="hint">CRM пропонує за схожими задачами (обкладинки минулого тижня — по 20 XP) і часом ~1 год</p>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Тип</legend>
+            <label><input type="radio" name="type" checked> Задача</label>
+            <label><input type="radio" name="type"> Прохання — незаплановане, з таймером</label>
+          </fieldset>
+          <p class="row"><a class="btn primary" href="capture-success.html">Зберегти</a> <a class="btn" href="board.html">Скасувати</a></p>
+          <p class="muted">Збережу сам через 3 с<sup class="wf-tbd" title="Припущення — не перевірено" aria-hidden="true">?</sup>, якщо нічого не змінювати. Без розпізнаної групи ставлю «Особисте».</p>
+        </form>
       </section>
       </div>
 

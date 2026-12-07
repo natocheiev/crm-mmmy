@@ -147,8 +147,6 @@ window.NAV_TREE = [
               { title: "Успіх", href: "wireframes/capture-success.html" },
               { title: "Поле для диктовки", href: "wireframes/capture-fallback.html" },
               { title: "Не почув", href: "wireframes/capture-heard-error.html" },
-              { title: "Перевірка розпізнаного", href: "wireframes/capture-parsed.html" },
-              { title: "Правка", href: "wireframes/capture-edit.html" },
               { title: "Зберігаю", href: "wireframes/capture-saving.html" },
               { title: "Збережено на пристрої", href: "wireframes/capture-offline.html" },
             ],

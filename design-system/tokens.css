@@ -292,6 +292,16 @@
   --popup-top: 96px;                                /* відступ попапа від верху рамки */
   --capture-width: 760px;                           /* панель «Задача» на Швидкому додаванні — по центру */
   --voice-ico-size: 44px;                           /* коло з іконкою голосу */
+  --voice-wave-height: 40px;                        /* звукова хвиля «Слухаю…» */
+  --voice-wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='40' viewBox='0 0 96 40'%3E%3Cg fill='%23000'%3E%3Crect x='1' y='16' width='4' height='8' rx='2'/%3E%3Crect x='9' y='10' width='4' height='20' rx='2'/%3E%3Crect x='17' y='4' width='4' height='32' rx='2'/%3E%3Crect x='25' y='12' width='4' height='16' rx='2'/%3E%3Crect x='33' y='7' width='4' height='26' rx='2'/%3E%3Crect x='41' y='14' width='4' height='12' rx='2'/%3E%3Crect x='49' y='2' width='4' height='36' rx='2'/%3E%3Crect x='57' y='11' width='4' height='18' rx='2'/%3E%3Crect x='65' y='6' width='4' height='28' rx='2'/%3E%3Crect x='73' y='15' width='4' height='10' rx='2'/%3E%3Crect x='81' y='9' width='4' height='22' rx='2'/%3E%3Crect x='89' y='13' width='4' height='14' rx='2'/%3E%3C/g%3E%3C/svg%3E");  /* смужки різної висоти, повторюються; колір — фоном під маскою */
+  --voice-wave-step: 96px;                          /* ширина одного повтору смужок — на стільки зсувається хвиля за цикл */
+  --duration-wave: 1.6s;                            /* хвиля біжить, поки слухаю */
+  --loader-big-size: 96px;                          /* велике коло «Зберігаю…» по центру попапа */
+  --loader-big-width: 8px;
+  --duration-loader: 0.9s;
+  --confetti-size: 10px;                            /* конфеті в попапі «Задачу збережено» */
+  --confetti-fall: 140px;                           /* на скільки падають */
+  --duration-confetti: 1.8s;
   --focus-ring-offset: 2px;
   --link-underline-offset: 3px;
 

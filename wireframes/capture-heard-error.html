@@ -11,15 +11,15 @@
   <meta name="flow-node" content="CAPTURE_HEARD_ERR">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Швидке додавання · не почув — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261207z">
+  <link rel="stylesheet" href="_frame.css?v=20261207za">
   <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261207z">
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207z">
-  <link rel="stylesheet" href="../design-system/kit.css?v=20261207z">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207za">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207za">
+  <link rel="stylesheet" href="../design-system/kit.css?v=20261207za">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <script src="../design-system/kit.js?v=20261207z" defer></script>
+  <script src="../design-system/kit.js?v=20261207za" defer></script>
   <script src="_frame.js?v=20261202a" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
@@ -27,7 +27,7 @@
   <script src="../_nav/nav.js" defer></script>
 </head>
 <body>
-<nav class="state-nav" aria-label="Стани екрана «Швидке додавання»"><p>Стани екрана «Швидке додавання»:</p><ul><li><a href="capture.html">Базова</a></li><li><a href="capture-error.html">Помилка</a></li><li><a href="capture-loading.html">Завантаження</a></li><li><a href="capture-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="capture-fallback.html">Поле для диктовки</a></li><li><a href="capture-heard-error.html" aria-current="page">Не почув</a></li><li><a href="capture-parsed.html">Перевірка розпізнаного</a></li><li><a href="capture-edit.html">Правка</a></li><li><a href="capture-saving.html">Зберігаю</a></li><li><a href="capture-offline.html">Збережено на пристрої</a></li></ul></nav>
+<nav class="state-nav" aria-label="Стани екрана «Швидке додавання»"><p>Стани екрана «Швидке додавання»:</p><ul><li><a href="capture.html">Базова</a></li><li><a href="capture-error.html">Помилка</a></li><li><a href="capture-loading.html">Завантаження</a></li><li><a href="capture-success.html">Успіх</a></li></ul><p class="state-more-label">Стани з flows:</p><ul class="state-more"><li><a href="capture-fallback.html">Поле для диктовки</a></li><li><a href="capture-heard-error.html" aria-current="page">Не почув</a></li><li><a href="capture-saving.html">Зберігаю</a></li><li><a href="capture-offline.html">Збережено на пристрої</a></li></ul></nav>
 <nav class="flow-next" aria-label="Далі за flow"><p>Далі за flows.md:</p><p>ще раз → <a href="capture-loading.html">Швидке додавання: loading — слухаю одразу після кліку</a> · ввести текстом → <a href="capture-fallback.html">Швидке додавання: поле для диктовки клавіатурою</a></p></nav>
 <div class="device">
 
@@ -69,8 +69,9 @@
       <section class="zone tone-pink" aria-labelledby="z2">
         <p class="zone-label">Зона 2 · Поля задачі — <b>головна дія: зберегти задачу</b></p>
         <h2 id="z2">Перевір, перш ніж зберегти</h2>
-        <div class="voice-bar" role="group" aria-labelledby="z1">
+        <div class="voice-bar is-blocked" role="group" aria-labelledby="z1">
         <p class="zone-label">Зона 1 · Голос — <b>головна дія: надиктувати задачу</b></p>
+        <span class="voice-mic" aria-hidden="true"></span>
         <h3 id="z1">Мікрофон заборонено</h3>
         <p>Браузер не дає CRM доступу до мікрофона, тому я не можу тебе почути.</p>
         <ol class="list gap-top">
@@ -78,7 +79,8 @@
           <li>2. Біля «Мікрофон» вибери «Дозволити».</li>
           <li>3. Повернись сюди й натисни «Спробувати ще».</li>
         </ol>
-        <p class="row gap-top"><a class="btn btn-sm primary" href="capture-loading.html">Спробувати ще</a> <a class="btn btn-sm" href="#t-name">Ввести текстом</a></p></div>
+        <p class="row gap-top"><a class="btn btn-sm primary" href="capture-loading.html">Спробувати ще</a> <a class="btn btn-sm" href="#t-name">Ввести текстом</a></p>
+        </div>
         <form class="form" action="capture-success.html">
           <div class="field">
             <label for="t-name">Назва</label>
@@ -105,7 +107,8 @@
           </div>
           <fieldset class="field">
             <legend>XP за задачу</legend>
-            <div class="row" role="radiogroup" aria-label="Варіанти XP"><label class="xp-opt"><input type="radio" name="xp"> 10 XP</label><label class="xp-opt"><input type="radio" name="xp"> 20 XP</label><label class="xp-opt"><input type="radio" name="xp"> 30 XP</label><label class="xp-opt"><input type="radio" name="xp"> своє</label></div>
+            <div class="row" role="radiogroup" aria-label="Варіанти XP"><label class="xp-opt"><input type="radio" name="xp"> 10 XP</label><label class="xp-opt"><input type="radio" name="xp"> 20 XP</label><label class="xp-opt"><input type="radio" name="xp"> 30 XP</label><label class="xp-opt"><input type="radio" name="xp" value="own"> своє</label></div>
+            <div class="field xp-own"><label for="t-xp-own">Своє XP</label><input id="t-xp-own" name="xp-own" type="number" min="1" step="5" inputmode="numeric" placeholder="Наприклад, 50"></div>
             <p class="hint">Варіанти XP зʼявляться, щойно введеш назву і час</p>
           </fieldset>
           <fieldset class="field">

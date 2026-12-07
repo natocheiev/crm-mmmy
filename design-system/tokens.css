@@ -310,6 +310,7 @@
   --decor-tone-right: -150px;
   --decor-tone-top: -110px;
   --decor-tone-rotate: -12deg;
+  --auth-aside-width: 520px;                        /* кольорова панель праворуч від реєстрації (TheyDo, Navan) */
   --focus-ring-offset: 2px;
   --link-underline-offset: 3px;
 

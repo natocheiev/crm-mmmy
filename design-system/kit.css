@@ -1474,6 +1474,20 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .zone.timer-fill .ring span { font-size: var(--font-size-sm); }
 .zone.timer-fill > .row, .zone.timer-fill > p { margin: 0; }
 
+/* Реєстрація (автор 2026-12-07; за TheyDo, Navan, Rows у Mobbin): форма ліворуч, праворуч кольорова панель з бажаннями,
+   які людина щойно вибрала, — видно, заради чого акаунт. Іконки станів — ті самі фігури, що в попапах */
+.fr-main.auth-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--auth-aside-width)); gap: var(--space-8); align-items: stretch; padding-bottom: var(--space-6); }
+.auth-split > .auth { align-self: center; justify-self: center; width: 100%; }
+.auth > .done-badge { align-self: center; margin: 0 auto var(--space-2); }
+.auth-aside { justify-content: flex-end; gap: var(--space-3); padding: var(--space-8); }
+.auth-aside h2 { margin: 0; font-size: var(--font-size-2xl); }
+.auth-aside > p { margin: 0; }
+.aside-wishes { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.aside-wishes li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--color-surface); font-weight: var(--font-weight-bold); }
+.aside-wishes li b { flex: none; font-family: var(--font-num-key-family); font-variant-numeric: var(--font-num-key-variant); }
+.done-badge.ico-mail { --done-ico: var(--icon-mail); }
+@media (max-width: 1024px) { .fr-main.auth-split { grid-template-columns: minmax(0, 1fr); } .auth-aside { display: none; } }
+
 /* Своє XP: поле зʼявляється, коли вибрано «своє» */
 .xp-own { display: none; }
 fieldset:has(input[value="own"]:checked) .xp-own { display: grid; }

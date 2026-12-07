@@ -150,7 +150,7 @@
     var root = getComputedStyle(document.documentElement);
     var PEEK = 3, MAX = 5, peekY = px("--stack-peek-y", 10), peekScale = parseFloat(root.getPropertyValue("--stack-peek-scale")) || 0.05;
     var gap = px("--space-2", 8), arrive = ms("--stack-arrive-interval", 700), loop = ms("--stack-loop-interval", 3500), stagger = ms("--menu-stagger", 40);
-    var badge = section.querySelector(".toasts-badge"), readBtn = section.querySelector(".toasts-read"), empty = section.querySelector(".toasts-empty");
+    var badge = section.querySelector(".toasts-badge"), clearBtn = section.querySelector(".toasts-clear"), empty = section.querySelector(".toasts-empty");
     var templates = Array.prototype.slice.call(stack.querySelectorAll(":scope > .toast"));
     var queue = templates.slice().reverse(); // найстаріше прилітає першим
     templates.forEach(function (t) { t.remove(); });
@@ -170,7 +170,7 @@
           badge.classList.remove("is-pop"); void badge.offsetWidth; badge.classList.add("is-pop");
         }
       }
-      if (readBtn) readBtn.disabled = unread === 0;
+      if (clearBtn) clearBtn.disabled = list.length === 0;
       if (empty) {
         var shown = list.length;
         if (shown === 0 && empty.hidden) { empty.hidden = false; empty.classList.remove("is-shown"); void empty.offsetWidth; empty.classList.add("is-shown"); }
@@ -329,10 +329,10 @@
     section.addEventListener("mouseleave", function () { setExpanded(false); });
     section.addEventListener("focusin", function (e) { if (!hidden && !e.target.closest(".toasts-head")) setExpanded(true); });
     section.addEventListener("focusout", function (e) { if (!section.contains(e.relatedTarget)) setExpanded(false); });
-    /* «Позначити все прочитаним» — крапки зникають, сповіщення лишаються */
-    if (readBtn) readBtn.addEventListener("click", function () {
-      all().forEach(function (t, i) { setTimeout(function () { t.classList.remove("is-new"); }, reduce ? 0 : i * stagger); });
-      setTimeout(layout, reduce ? 0 : all().length * stagger);
+    /* «Очистити все» — усі сповіщення йдуть по черзі */
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      all().forEach(function (t, i) { dismiss(t, 0, true, reduce ? 0 : i * stagger); });
+      layout();
     });
     stack.addEventListener("click", function (e) {
       var b = e.target.closest(".toast-close");

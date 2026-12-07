@@ -439,16 +439,16 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 .toasts-title { margin: 0; font-family: var(--font-display); font-weight: var(--font-weight-semibold); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
 .toasts-badge { display: inline-flex; align-items: center; min-height: var(--space-6); padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); font-family: var(--font-body); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .toasts-badge.is-pop { animation: kit-badge-pop var(--duration-pop) var(--ease-spring); }
-.toasts-head .toasts-read { margin-left: auto; color: var(--color-text-muted); font-size: var(--font-size-sm); }
-.toasts-head .toasts-read:hover { color: var(--color-text); }
+.toasts-head .toasts-clear { margin-left: auto; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.toasts-head .toasts-clear:hover { color: var(--color-text); }
 .toasts-toggle { flex: none; display: grid; place-items: center; width: var(--btn-height-sm); height: var(--btn-height-sm); padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-text-muted); cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
 .toasts-toggle:hover { background: var(--color-tile); color: var(--color-text); }
 .toasts-toggle::before { content: ""; width: var(--icon-size-sm); height: var(--icon-size-sm); background: currentColor; -webkit-mask: var(--icon-chevron-down) center / contain no-repeat; mask: var(--icon-chevron-down) center / contain no-repeat; transform: rotate(calc(var(--rotate-full) / 2)); transition: transform var(--duration-chevron) var(--ease-spring); }
 /* Сховано для роботи: лишається тільки рядок «Сповіщення · N нових», стос і «Очистити все» зникають; нові далі рахуються */
 .toasts.is-hidden .toasts-toggle::before { transform: none; }
 .toasts.is-hidden .toasts-head { margin-left: auto; padding-right: var(--space-1); }
-.toasts .toasts-list, .toasts .toasts-empty, .toasts-head .toasts-read { transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s linear 0s; }
-.toasts.is-hidden .toasts-list, .toasts.is-hidden .toasts-empty, .toasts.is-hidden .toasts-read { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s linear var(--duration-menu); }
+.toasts .toasts-list, .toasts .toasts-empty, .toasts-head .toasts-clear { transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s linear 0s; }
+.toasts.is-hidden .toasts-list, .toasts.is-hidden .toasts-empty, .toasts.is-hidden .toasts-clear { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-menu) var(--ease-spring), visibility 0s linear var(--duration-menu); }
 .toasts.is-hidden .toasts-list, .toasts.is-hidden .toasts-empty { transform: translateY(calc(-1 * var(--space-4))) scale(var(--menu-enter-scale)); transform-origin: top right; }
 .toasts.is-hidden { width: auto; }
 .toasts-empty { display: flex; align-items: center; justify-content: center; gap: var(--space-2); box-sizing: border-box; margin: 0; padding: var(--space-5); border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-card); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--font-size-sm); }
@@ -457,10 +457,10 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 .is-stack ~ .toasts-empty:not([hidden]) { margin-top: calc(-1 * var(--space-2)); }
 @keyframes kit-badge-pop { 40% { transform: scale(var(--icon-hover-scale)); } }
 @keyframes kit-empty-in { from { opacity: 0; transform: scale(var(--stack-empty-scale)); } }
-@media (prefers-reduced-motion: reduce) { .toasts-badge.is-pop, .toasts-empty.is-shown { animation: none; } .toasts .toasts-list, .toasts .toasts-empty, .toasts-head .toasts-read, .toasts-toggle::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .toasts-badge.is-pop, .toasts-empty.is-shown { animation: none; } .toasts .toasts-list, .toasts .toasts-empty, .toasts-head .toasts-clear, .toasts-toggle::before { transition: none; } }
 
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:is(:active, .is-active) { transform: none; } .card-status[data-status="sync"]::before, .spinner, .toast, .toast.is-new::before { animation: none; } }
-.toasts.is-hidden .toasts-head .toasts-read { display: none; }
+.toasts.is-hidden .toasts-head .toasts-clear { display: none; }
 
 /* Дзвіник у шапці Дошки (макет автора 2026-12-04): чорне коло ліворуч від дати, відкриває й ховає стос сповіщень.
    Поки стос захований, бейдж рахує нові, а дзвіник гойдається, коли приходить нове. */
@@ -486,11 +486,11 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 .toasts-pill { display: flex; align-items: center; gap: var(--space-2); box-sizing: border-box; padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2); background: var(--color-glass); border-radius: var(--radius-tile); box-shadow: var(--shadow-raised); }
 .toasts-pill + .toasts-pill { padding: 5px; }
 .toasts-pill .toasts-title { font-weight: var(--font-weight-medium); font-size: var(--font-size-md); line-height: var(--line-height-tight); }
-.toasts-head .toasts-pill .toasts-read { margin-left: 0; min-height: 0; height: auto; padding: 0 var(--space-2); border: 0; background: transparent; color: var(--color-text); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); line-height: var(--line-height-body); }
-.toasts-head .toasts-pill .toasts-read:hover { background: transparent; color: var(--color-text-muted); }
+.toasts-head .toasts-pill .toasts-clear { margin-left: 0; min-height: 0; height: auto; padding: 0 var(--space-2); border: 0; background: transparent; color: var(--color-text); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); line-height: var(--line-height-body); }
+.toasts-head .toasts-pill .toasts-clear:hover { background: transparent; color: var(--color-text-muted); }
 .toasts-pill .toasts-toggle { width: var(--icon-size-lg); height: var(--icon-size-lg); color: var(--color-text); }
 .toasts-pill .toasts-toggle:hover { background: transparent; color: var(--color-text-muted); }
-.toasts.is-hidden .toasts-pill:has(.toasts-read) { padding: 5px; }
+.toasts.is-hidden .toasts-pill:has(.toasts-clear) { padding: 5px; }
 .toasts .toast { border-color: var(--color-glass-line); background: var(--color-glass); box-shadow: var(--shadow-raised); }
 .toasts .toast-text b { line-height: var(--line-height-body); }
 /* Скло (Figma Glass): розмиття того, що під плашкою, і світлий край з лівого верхнього кута. Заломлення й дисперсію Figma CSS не відтворює. */
@@ -532,7 +532,7 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
    — збій синхронізації — коло кольору помилки з іконкою-попередженням;
    — дія прямо в сповіщенні: «У задачі» / «Відхилити», «Повторити»; після дії — рядок підтвердження, і сповіщення йде;
    — однакові нові згортаються: «ще N з Monolead»;
-   — «Позначити все прочитаним» прибирає крапки, сповіщення лишаються . */
+   — «Очистити все» прибирає всі сповіщення (повернуто 2026-12-07). */
 .toast[data-group] { --toast-tone: var(--g); }
 .toast.toast[data-kind="sync-error"] { --toast-icon: var(--icon-circle-warning); --toast-tone: var(--color-error); }
 .toast[data-kind="sync-error"] .toast-ico::after { background: var(--color-error-text); }
@@ -590,3 +590,10 @@ fieldset.field > label:has(input) { display: flex; align-items: center; gap: var
 .zone-incoming .incoming-head > .stat { flex: 1 1 auto; min-width: 0; }
 .zone-incoming .incoming-head > .sync-pairs { flex: none; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-end; justify-content: flex-start; gap: var(--space-1); }
 @media (prefers-reduced-motion: reduce) { .col-add, .col-older > summary::before { transition: none; } }
+
+/* Таймер, 2026-12-07: час і підпис в один рядок, ▶ 56 px; плитка таймера може підрости, щоб у чеклісті було видно хоча б два пункти */
+.tw-run .tw-time { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); }
+.tw-run .tw-play { width: calc(var(--space-12) + var(--space-2)); height: calc(var(--space-12) + var(--space-2)); }
+.zone-timer:has(.tw-run) { contain: none; }
+.zone-timer:has(.tw-run) .tw-list { flex: none; max-height: calc(var(--space-12) + var(--space-2)); }
+.zone-timer .tw-note.is-empty .tw-list { display: none; }

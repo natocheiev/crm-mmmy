@@ -1200,7 +1200,7 @@
 | `board.toasts.badge_novi` | Дошка · board-notification | toasts | {N} нові |  | {N} нові | підпис поля | наш | новий рядок 2026-12-04: шапка стосу сповіщень (kit.js) |
 | `board.toasts.badge_novykh` | Дошка · board-notification | toasts | {N} нових |  | {N} нових | підпис поля | наш | новий рядок 2026-12-04: шапка стосу сповіщень (kit.js) |
 | `board.toasts.badge_usoho` | Дошка · board-notification | toasts | усього {N} |  | усього {N} | підпис поля | наш | новий рядок 2026-12-04: шапка стосу сповіщень (kit.js) |
-| `board.toasts.btn_poznachyty_prochytanym` | Дошка · board-notification | toasts | Очистити все |  | Позначити все прочитаним | кнопка | наш | 2026-12-07: прибирає крапки нових, сповіщення лишаються (рішення автора) |
+| `board.toasts.btn_ochystyty_vse` | Дошка · board-notification | toasts | Очистити все |  | Очистити все | кнопка | наш | 2026-12-07: «Позначити все прочитаним» повернуто назад (рішення автора) |
 | `board.toasts.msg_use_perehlianuto` | Дошка · board-notification | toasts | Усе переглянуто |  | Усе переглянуто | повідомлення стану | наш | новий рядок 2026-12-04: шапка стосу сповіщень (kit.js) |
 | `board.toasts.label_skhovaty_spovishchennia` | Дошка · board-notification | toasts | Сховати сповіщення |  | Сховати сповіщення | підпис поля | наш | новий рядок 2026-12-04: сховати стос сповіщень для роботи (kit.js) |
 | `board.toasts.label_pokazaty_spovishchennia` | Дошка · board-notification | toasts | Показати сповіщення |  | Показати сповіщення | підпис поля | наш | новий рядок 2026-12-04: сховати стос сповіщень для роботи (kit.js) |
@@ -1279,4 +1279,6 @@
 | `board.kanban.msg_zakryto_vchora` | Дошка · board | kanban | — |  | Закрито вчора | повідомлення стану | наш | новий рядок 2026-12-07: огляд Дошки за Mobbin |
 | `board.kanban.msg_zakryto_data` | Дошка · board | kanban | — |  | Закрито {дата} | повідомлення стану | наш | новий рядок 2026-12-07: огляд Дошки за Mobbin |
 | `board.today.label_xp_z_planu` | Дошка · board | today | — |  | {N} з {M} XP · до плану дня ще {K} | підпис поля | наш | новий рядок 2026-12-07: огляд Дошки за Mobbin |
+| `board.timer.msg_chekl_u_zadachi` | Дошка · board | timer | — |  | Чекліст — у задачі | повідомлення стану | наш | новий рядок 2026-12-07: таймер для задачі без чекліста |
+| `board.timer.label_v_roboti_zadachi` | Дошка · board | timer | — |  | В роботі · Задачі (групи списку) | підпис поля | наш | новий рядок 2026-12-07: список задач таймера з Дошки |
 | `board.today.label_xp_za_sohodni` | Дошка · board | today | — |  | XP за сьогодні: {N} з {M} за планом дня — {розподіл за групами} | підпис поля | наш | новий рядок 2026-12-07: огляд Дошки за Mobbin |

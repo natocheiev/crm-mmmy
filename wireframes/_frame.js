@@ -353,3 +353,41 @@
     });
   });
 })();
+
+/* Таймер на Дошці (2026-12-07): у списку — усі задачі з колонок «В роботі» і «Задачі» цієї Дошки (на ревʼю й в апруві час уже не йде).
+   Вибір задачі міняє підпис (група · XP · час), іконку групи; чекліст є лише в першої — для інших «Чекліст — у задачі». */
+(function () {
+  document.addEventListener("DOMContentLoaded", function () {
+    var sel = document.getElementById("timer-task"), board = document.querySelector(".kanban");
+    if (!sel || !board) return;
+    var w = sel.closest(".timer-widget"), sub = w.querySelector(".tw-sub"), ico = w.querySelector(".tw-ico"), clock = w.querySelector(".tw-clock");
+    var note = w.querySelector(".tw-note"), count = note && note.querySelector(".tw-count"), first = sel.value, firstCount = count && count.textContent, firstClock = clock && clock.textContent;
+    var NAMES = { genesis: "Genesis", monolead: "Monolead", personal: "Особисте" };
+    var cols = Array.prototype.slice.call(board.querySelectorAll(":scope > section"));
+    var order = [cols[1], cols[0]].filter(Boolean); // спершу «В роботі», далі «Задачі»
+    var data = {};
+    sel.innerHTML = "";
+    order.forEach(function (col) {
+      var cards = col.querySelectorAll(":scope > .card"); if (!cards.length) return;
+      var og = document.createElement("optgroup"); og.label = col.querySelector("h3").firstChild.textContent.trim();
+      cards.forEach(function (c) {
+        var t = c.querySelector("h3, h4"); if (!t) return;
+        var name = t.textContent.trim(), g = c.getAttribute("data-group");
+        var time = Array.prototype.map.call(c.querySelectorAll(".meta .tag:not(.tag-group):not(.tag-prio)"), function (x) { return x.textContent.trim(); }).filter(function (x) { return x.charAt(0) === "~"; })[0];
+        var xp = (c.querySelector(".xp") || {}).textContent || "";
+        data[name] = { g: g, sub: [NAMES[g] || "", xp.trim(), time].filter(Boolean).join(" · ") };
+        var o = document.createElement("option"); o.textContent = name; if (name === first) o.selected = true;
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+    sel.addEventListener("change", function () {
+      var d = data[sel.value]; if (!d) return;
+      if (sub) sub.textContent = d.sub;
+      if (ico) ico.setAttribute("data-group", d.g);
+      var own = sel.value === first;
+      if (clock && !w.classList.contains("is-running")) clock.textContent = own ? firstClock : "0:00:00";
+      if (note) { note.classList.toggle("is-empty", !own); if (count) count.textContent = own ? firstCount : "Чекліст — у задачі"; }
+    });
+  });
+})();

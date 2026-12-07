@@ -659,7 +659,7 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
    — картка: назва першою, XP праворуч від неї; під назвою один рядок — група, час, теги;
    — високий пріоритет — чорне коло зі стрілкою вгору на початку рядка, такі картки — першими в колонці;
    — «+ Задача» внизу колонки «Задачі»; в «Апрув» — лише сьогоднішні, старіші згорнуті в «Раніше · N»;
-   — «Сьогодні»: смужка до плану дня, сегменти кольором груп;
+   — «Сьогодні»: смужку до плану дня повернуто назад — знову сегменти з заштрихованим «у плані ще N XP» (автор, 2026-12-07);
    — таймер: назва задачі на всю ширину, нижче — великий час і велика ▶. */
 .card-title { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); }
 .card-title > :is(h3, h4) { margin: 0; min-width: 0; }
@@ -682,10 +682,6 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .col-older[open] > summary { margin-bottom: var(--space-4); }
 .col-older .card + .card { margin-top: var(--space-4); }
 .col-older .card { opacity: var(--opacity-xp); }
-.day-goal { display: grid; gap: var(--space-2); }
-.day-goal-bar { display: flex; height: var(--space-3); overflow: hidden; border-radius: var(--radius-pill); background: var(--color-pill-on-group); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-text); }
-.day-goal-bar > span { width: var(--w); background: var(--g); box-shadow: inset calc(var(--border-width-hairline) * -1) 0 0 var(--color-text); }
-.day-goal-label { margin: 0; font-size: var(--font-size-sm); }
 .zone-timer .tw-top:has(+ .tw-run) { grid-template-columns: var(--icon-badge-size) minmax(0, 1fr); }
 .tw-run { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .tw-run .tw-time { display: grid; justify-items: start; gap: 0; }
@@ -693,16 +689,20 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .tw-run .tw-time span { font-size: var(--font-size-sm); }
 .tw-run .tw-play { flex: none; width: var(--space-16); height: var(--space-16); }
 .tw-run .tw-play::before { width: var(--icon-size-lg); height: var(--icon-size-lg); }
-.zone-incoming .incoming-head > .stat { flex: 1 1 auto; min-width: 0; }
-.zone-incoming .incoming-head > .sync-pairs { flex: none; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-end; justify-content: flex-start; gap: var(--space-1); }
+/* заголовку — щонайменше 14em; коли поруч з плашками не влазить, плашки переходять рядком над ним, праворуч (wrap-reverse) */
+.zone-incoming .incoming-head { flex-wrap: wrap-reverse; align-items: flex-end; row-gap: var(--space-3); }
+.zone-incoming .incoming-head > .stat { flex: 1 1 14em; min-width: 0; align-self: flex-start; }
+.zone-incoming .incoming-head > .sync-pairs { margin-left: auto; align-self: flex-start; }
+/* Trello і Telegram — рядком; відстань між ними = падінг плитки; стовпчиком лише на вузькому екрані (планшет) */
+.zone-incoming .incoming-head > .sync-pairs { flex: none; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: var(--space-5); }
+@media (max-width: 1024px) { .zone-incoming .incoming-head > .sync-pairs { flex-direction: column; align-items: flex-end; gap: var(--space-1); } }
 @media (prefers-reduced-motion: reduce) { .col-add, .col-older > summary::before { transition: none; } }
 
-/* Таймер, 2026-12-07: час і підпис в один рядок, ▶ 56 px; плитка таймера може підрости, щоб у чеклісті було видно хоча б два пункти */
+/* Таймер, 2026-12-07: час і підпис в один рядок, ▶ 56 px; чекліста в плитці немає (автор: перемикач задач угорі достатньо) — лишається «Усі задачі» */
 .tw-run .tw-time { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); }
 .tw-run .tw-play { width: calc(var(--space-12) + var(--space-2)); height: calc(var(--space-12) + var(--space-2)); }
 .zone-timer:has(.tw-run) { contain: none; }
-.zone-timer:has(.tw-run) .tw-list { flex: none; max-height: calc(var(--space-12) + var(--space-2)); }
-.zone-timer .tw-note.is-empty .tw-list { display: none; }
+.zone-timer:has(.tw-run) .tw-note { flex: none; margin-top: auto; }
 
 /* Час на картці (2026-12-07): коли по задачі вже йшов таймер, плашка приблизного часу показує «0:42 з ~5 год» */
 .card > .meta .tag.tag-time { font-variant-numeric: tabular-nums; }

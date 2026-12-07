@@ -15,16 +15,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Дошка · помилка — вайрфрейм</title>
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207i">
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261207i">
-  <link rel="stylesheet" href="_frame.css?v=20261207i">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207k">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207k">
+  <link rel="stylesheet" href="_frame.css?v=20261207k">
   <!-- Активний напрям «Фігури» поверх каркаса: значення лише з design-system/tokens.css, іконки — design-system/icons.css (DESIGN.md, «Напрями і вибір») -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="_visual.css?v=20261207i">
-  <script src="../design-system/kit.js?v=20261207i" defer></script>
-  <script src="_frame.js?v=20261207i" defer></script>
+  <link rel="stylesheet" href="_visual.css?v=20261207k">
+  <script src="../design-system/kit.js?v=20261207k" defer></script>
+  <script src="_frame.js?v=20261207k" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
   <script src="../_nav/tree.js" defer></script>
@@ -107,17 +107,6 @@
               <button type="button" class="tw-play" aria-pressed="false" aria-label="Почати таймер" title="Почати таймер"><svg class="i-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
             </div>
             <div class="tw-note">
-              <p class="tw-count">Чекліст задачі · 1 з 8</p>
-              <ul class="tw-list" tabindex="0" aria-label="Чекліст задачі «Іконки для мобільного меню» — гортається">
-              <li><label class="tw-check"><input type="checkbox" checked> Іконка «Кошик» — базова для стилю набору</label></li>
-              <li><label class="tw-check"><input type="checkbox"> Іконки «Профіль» і «Налаштування» — тонша лінія, як у кошика</label></li>
-              <li><label class="tw-check"><input type="checkbox"> Іконка «Пошук» у тому ж стилі</label></li>
-              <li><label class="tw-check"><input type="checkbox"> Активний і неактивний стан для кожної іконки</label></li>
-              <li><label class="tw-check"><input type="checkbox"> Розміри 24 і 32 px</label></li>
-              <li><label class="tw-check"><input type="checkbox"> Перевірити на темному меню</label></li>
-              <li><label class="tw-check"><input type="checkbox"> Експорт у SVG для розробника</label></li>
-              <li><label class="tw-check"><input type="checkbox"> Залити в картку Trello на рев'ю</label></li>
-              </ul>
               <a class="tw-all" href="task.html">Усі задачі</a>
             </div>
           </div>
@@ -133,9 +122,8 @@
             <div><b>1:50</b><span>год у роботі</span></div>
             <div><b>+45<sup class="u">XP</sup></b><span>зароблено</span></div>
           </div>
-          <div class="day-goal">
-            <div class="day-goal-bar" role="progressbar" aria-label="XP за сьогодні: 45 з 205 за планом дня — 30 у Genesis, 15 у Monolead" aria-valuemin="0" aria-valuemax="205" aria-valuenow="45"><span data-group="genesis" style="--w: 14.6%" title="Сторінка 404 · 30 XP"></span><span data-group="monolead" style="--w: 7.3%" title="Пост для каналу · 15 XP"></span></div>
-            <p class="day-goal-label"><b>45 з 205 XP</b> · до плану дня ще 160</p>
+          <div class="seg" role="img" aria-label="XP закритих задач: 30 у Genesis і 15 у Monolead; ще 160 XP у плані">
+            <span class="dark s3" data-group="genesis" title="Сторінка 404">30 XP</span><span class="mid s2" data-group="monolead" title="Пост для каналу">15 XP</span><span class="rest s5">у плані ще 160 XP</span>
           </div>
           <footer class="gap-top">
             <a href="day-loading.html">Підсумок дня</a> · <a href="rewards-loading.html">До нагород</a>

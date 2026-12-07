@@ -359,7 +359,7 @@
    він іде далі вже на новій. Повернувся — видно вже відпрацьоване. Окремого «закінчити» немає: задача закінчена,
    коли її перенесено в «На ревʼю».
    У списку — задачі з «В роботі» і «Задачі»; запуск на задачі з «Задачі» сам переносить картку в «В роботі».
-   На картці замість приблизного часу — відпрацьований: «0:42 з ~5 год». */
+   На картці замість приблизного часу — відпрацьований: «0:42 з ~5 год». Чекліста в плитці немає (автор 2026-12-07). */
 (function () {
   var NAMES = { genesis: "Genesis", monolead: "Monolead", personal: "Особисте" };
   var SEED = { "Іконки для мобільного меню": 2530, "Допомогти програмісту з експортом SVG": 1080 }; // уже відпрацьоване у вайрфреймі
@@ -370,7 +370,7 @@
     if (!sel || !board) return;
     var w = sel.closest(".timer-widget"), sub = w.querySelector(".tw-sub"), ico = w.querySelector(".tw-ico"), clock = w.querySelector(".tw-clock");
     var btn = w.querySelector(".tw-play"), status = w.querySelector(".tw-status"), idle = status ? status.textContent : "";
-    var note = w.querySelector(".tw-note"), count = note && note.querySelector(".tw-count"), firstName = sel.value, firstCount = count && count.textContent;
+    var firstName = sel.value;
     var cols = Array.prototype.slice.call(board.querySelectorAll(":scope > section")), todo = cols[0], doing = cols[1];
     var tasks = {}, current = null, running = false, id = null, bar = null, barT = null;
 
@@ -418,8 +418,6 @@
       if (sub) sub.textContent = t.sub;
       if (ico) ico.setAttribute("data-group", t.g);
       clock.textContent = fmt(t.sec);
-      var own = sel.value === firstName;
-      if (note) { note.classList.toggle("is-empty", !own); if (count) count.textContent = own ? firstCount : "Чекліст — у задачі"; }
     }
     /* задача з «Задачі» → в «В роботі»: картка переїжджає нагору колонки, кнопка «В роботу» зникає */
     function toDoing(t) {

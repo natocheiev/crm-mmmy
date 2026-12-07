@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Вайрфрейм: Задача (task.html). Стан з flows.md: TIMER_PAUSED — «Задача: таймер на паузі — неактивність».
+  Вайрфрейм: Задача (task.html). Стан з flows.md: TIMER_PAUSED — «Задача: таймер на паузі — ноутбук заснув, заблокувався чи вимкнувся».
   Окрема сторінка цього стану (рішення автора 2026-11-30: кожен крок flow — своя сторінка; _conventions.md §7).
   Зроблено з task.html: структура, шапка, навігація і зони ті самі; зверху — зона стану.
   Переходи — за flows.md (рядок «Далі за flow» над рамкою).
@@ -11,15 +11,15 @@
   <meta name="flow-node" content="TIMER_PAUSED">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Задача · таймер на паузі — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261207ze">
+  <link rel="stylesheet" href="_frame.css?v=20261207zf">
   <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261207ze">
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207ze">
-  <link rel="stylesheet" href="../design-system/kit.css?v=20261207ze">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207zf">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207zf">
+  <link rel="stylesheet" href="../design-system/kit.css?v=20261207zf">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <script src="../design-system/kit.js?v=20261207ze" defer></script>
+  <script src="../design-system/kit.js?v=20261207zf" defer></script>
   <script src="_frame.js?v=20261202a" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
@@ -59,11 +59,11 @@
     <main class="app-main">
 
       <section class="zone zone-state done-pop" role="dialog" aria-labelledby="zs">
-        <p class="zone-label">Стан · Задача: таймер на паузі — неактивність — <b>головна дія: продовжити</b></p>
+        <p class="zone-label">Стан · Задача: таймер на паузі — ноутбук заснув, заблокувався чи вимкнувся — <b>головна дія: продовжити</b></p>
         <a class="pop-close" href="task.html" title="Закрити"><span class="visually-hidden">Закрити</span></a>
         <span class="done-badge is-info ico-pause" aria-hidden="true"></span>
         <h2 id="zs">Таймер на паузі</h2>
-        <p class="muted">10 хвилин без активності — поставив на паузу. Ці 10 хвилин не записано<sup class="wf-tbd" title="Припущення — не перевірено" aria-hidden="true">?</sup>.</p>
+        <p class="muted">Ноутбук заснув — я поставив таймер на паузу. Поки він спав, час не записано.</p>
         <p class="row gap-top"><a class="btn primary" href="task.html">Продовжити</a> <a class="btn" href="board.html#review">Зупинити і записати</a></p>
       </section>
 
@@ -84,12 +84,12 @@
         <p class="muted gap-top">Поставив у Trello: проджект-менеджер · <a href="https://trello.com/" target="_blank" rel="noopener" title="Зовнішнє посилання: відкриває сервіс, не сторінку вайрфрейму">Відкрити в Trello</a></p>
         <p class="row gap-top"><a class="btn primary" href="board.html">Здати на ревʼю</a></p>
       </section>
-      <aside class="zone tone-pink" aria-labelledby="z3">
+      <aside class="zone tone-pink timer-fill" aria-labelledby="z3">
         <p class="zone-label">Зона 3 · Таймер — <b>головна дія: зупинити таймер</b></p>
         <h2 id="z3">Таймер</h2>
         <div class="ring" role="img" aria-label="Таймер 0:42 з приблизно 2 годин"><div><b>0:42</b><span>з ~2 год</span></div></div>
-        <p class="row gap-top"><a class="btn" href="board.html">Зупинити</a></p>
-        <p class="muted gap-top">Таймер видно на всіх екранах. Якщо тебе не буде 15 хв<sup class="wf-tbd" title="Припущення — не перевірено" aria-hidden="true">?</sup>, він стане на паузу сам.</p>
+        <p class="row"><a class="btn" href="board.html">Зупинити</a></p>
+        <p class="muted">Таймер видно на всіх екранах. На паузу стане сам, лише якщо ноутбук засне, заблокується чи вимкнеться.</p>
       </aside>
       </div>
       <section class="zone tone-olive" aria-labelledby="z2">
@@ -101,7 +101,6 @@
           <li><span class="tag">Посилання</span> <a href="https://www.figma.com/" target="_blank" rel="noopener" title="Зовнішнє посилання: відкриває сервіс, не сторінку вайрфрейму">Гайд по банерах для розсилок</a></li>
           <li><span class="tag">Telegram</span> <a href="https://t.me/" target="_blank" rel="noopener" title="Зовнішнє посилання: відкриває сервіс, не сторінку вайрфрейму">Уточнення розміру банера</a> · з робочого чату</li>
         </ul>
-        <p class="placeholder ph-preview gap-top">прев'ю вкладення</p>
       </section>
 
     </main>

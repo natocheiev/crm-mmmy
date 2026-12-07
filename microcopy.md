@@ -235,10 +235,10 @@
 | `task.materials.title_zavantazhuiu_materialy_z` | Задача · завантаження | materials | Завантажую матеріали з Trello… |  |  | заголовок | наш |  |
 | `task.materials.btn_brief_black_friday` | Задача · task-paused, базова | materials | brief-black-friday.pdf |  |  | кнопка | змішаний — наш підпис + дані: дані користувача або файлу |  |
 | `task.materials.msg_trello_brief_black_2` | Задача · task-paused, базова | materials | Trello brief-black-friday.pdf · вкладення картки |  |  | повідомлення стану | змішаний — наш підпис + дані: дані користувача або файлу |  |
-| `task.materials.msg_previu_vkladennia` | Задача · task-paused, базова | materials | прев'ю вкладення |  |  | повідомлення стану | наш | заглушка |
+| `task.materials.msg_previu_vkladennia` | Задача · task-paused, базова | materials | прев'ю вкладення | прев'ю вкладення | — прибрано: велика заглушка з підписом (автор 2026-12-07) | повідомлення стану | наш | заглушка |
 | `task.timer.title_taimer` | Задача · помилка, завантаження, task-paused, базова | timer | Таймер |  |  | заголовок | наш |  |
 | `task.timer.btn_zupynyty` | Задача · помилка, task-paused, базова | timer | Зупинити |  |  | кнопка | наш |  |
-| `task.timer.msg_taimer_vydno_na` | Задача · помилка, task-paused, базова | timer | Таймер видно на всіх екранах. Якщо тебе не буде 15 хв, він стане на паузу сам. | Таймер видно на всіх екранах. Якщо тебе не буде 15 хв [?], він стане на паузу сам. | Таймер видно на всіх екранах. Якщо тебе не буде 15 хв, він стане на паузу сам. | повідомлення стану | наш | заглушка; припущення: значок «?» |
+| `task.timer.msg_taimer_vydno_na` | Задача · помилка, task-paused, базова | timer | Таймер видно на всіх екранах. На паузу стане сам, лише якщо ноутбук засне, заблокується чи вимкнеться. | Таймер видно на всіх екранах. Якщо тебе не буде 15 хв, він стане на паузу сам. | автор 2026-12-07: неактивність таймер не зупиняє | повідомлення стану | наш | заглушка; припущення: значок «?» |
 | `task.timer.msg_taimer_zapustytsia_shchoino` | Задача · завантаження | timer | Таймер запуститься, щойно задача відкриється. |  |  | повідомлення стану | наш |  |
 | `task.todo.title_baner_dlia_email` | Задача · помилка, завантаження, task-paused, базова | todo | Банер для email-розсилки |  |  | заголовок | дані: назва задачі чи пункт чекліста з Trello, Telegram або від користувача |  |
 | `task.todo.label_xp_40` | Задача · помилка, завантаження, task-paused, базова | todo | XP 40 |  |  | підпис поля | дані: число з даних |  |
@@ -260,7 +260,7 @@
 | `task.todo.btn_peredaty_v_in` | Задача · помилка, task-paused, базова | todo | Здати на ревʼю | Передати в In Review | Здати на ревʼю | кнопка | наш | дія: в-рев'ю |
 | `task.todo.msg_otrymuiu_opys_i` | Задача · завантаження | todo | Отримую опис і чекліст з картки Trello… |  |  | повідомлення стану | наш |  |
 | `task-paused.state.title_taimer_na_pauzi` | Задача · task-paused | state | Таймер на паузі |  |  | заголовок | наш |  |
-| `task-paused.state.msg_10_khvylyn_bez` | Задача · task-paused | state | 10 хвилин без активності — поставив на паузу. Ці 10 хвилин не записано. | 10 хвилин без активності — поставив на паузу. Ці 10 хвилин не записано [?]. | 10 хвилин без активності — поставив на паузу. Ці 10 хвилин не записано. | повідомлення стану | наш | заглушка; припущення: значок «?» |
+| `task-paused.state.msg_10_khvylyn_bez` | Задача · task-paused | state | Ноутбук заснув — я поставив таймер на паузу. Поки він спав, час не записано. | 10 хвилин без активності — поставив на паузу. Ці 10 хвилин не записано. | автор 2026-12-07: пауза лише від сну, блокування чи вимкнення | повідомлення стану | наш | заглушка; припущення: значок «?» |
 | `task-paused.state.btn_prodovzhyty` | Задача · task-paused | state | Продовжити |  |  | кнопка | наш |  |
 | `task-paused.state.btn_zupynyty_i_zapysaty` | Задача · task-paused | state | Зупинити і записати |  |  | кнопка | наш |  |
 | `task-timer.state.title_taimer_ide_0` | Задача · task-timer | state | Таймер іде · 0:42 | Таймер іде · 0:42 | — прибрано разом зі станом (автор 2026-12-07) | заголовок | змішаний — наш підпис + дані: час із джерела |  |
@@ -957,14 +957,14 @@
 | `theme-group-color.state.btn_monolead` | Кольори і теми · theme-group-color | state | Monolead |  |  | кнопка | дані: назва групи — задає користувач |  |
 | `theme-group-color.state.btn_osobyste` | Кольори і теми · theme-group-color | state | Особисте |  |  | кнопка | наш |  |
 | `theme-group-color.state.btn_kolir` | Кольори і теми · theme-group-color | state | колір {N} | — | колір {N} | кнопка | змішаний — наш підпис + дані: число з даних | заглушка; ключ змінено (було: theme-group-color.state.btn_kolir_1, theme-group-color.state.btn_kolir_2, theme-group-color.state.btn_kolir_3, theme-group-color.state.btn_kolir_4) |
-| `theme-group-color.state.msg_poperednii_perehliad_kartky` | Кольори і теми · theme-group-color | state | попередній перегляд картки-папки Genesis |  |  | повідомлення стану | змішаний — наш підпис + дані: назва групи — задає користувач | заглушка |
+| `theme-group-color.state.msg_poperednii_perehliad_kartky` | Кольори і теми · theme-group-color | state | попередній перегляд картки-папки Genesis | попередній перегляд картки-папки Genesis | — прибрано: велика заглушка з підписом (автор 2026-12-07) | повідомлення стану | змішаний — наш підпис + дані: назва групи — задає користувач | заглушка |
 | `theme-group-color.state.btn_zberehty` | Кольори і теми · theme-group-color | state | Зберегти |  |  | кнопка | наш |  |
 | `theme-preset.state.title_preset_zariadzhenyi` | Кольори і теми · theme-preset | state | Пресет «Заряджений» |  |  | заголовок | наш | назва: настрої |
 | `theme-preset.state.btn_zariadzhenyi` | Кольори і теми · theme-preset | state | Заряджений |  |  | кнопка | наш | назва: настрої |
 | `theme-preset.state.btn_spokiinyi` | Кольори і теми · theme-preset | state | Нормально | Спокійний | Нормально | кнопка | наш | назва: настрої |
 | `theme-preset.state.btn_miakyi` | Кольори і теми · theme-preset | state | Мʼякий |  |  | кнопка | наш | назва: настрої |
 | `theme-preset.state.btn_svii` | Кольори і теми · theme-preset | state | Свій |  |  | кнопка | наш |  |
-| `theme-preset.state.msg_poperednii_perehliad_fon` | Кольори і теми · theme-preset | state | попередній перегляд: фон · картки · акценти (колір — на етапі візуалу) |  |  | повідомлення стану | наш | заглушка |
+| `theme-preset.state.msg_poperednii_perehliad_fon` | Кольори і теми · theme-preset | state | попередній перегляд: фон · картки · акценти (колір — на етапі візуалу) | попередній перегляд: фон · картки · акценти (колір — на етапі візуалу) | — прибрано: велика заглушка з підписом (автор 2026-12-07) | повідомлення стану | наш | заглушка |
 | `theme-preset.state.btn_zastosuvaty` | Кольори і теми · theme-preset | state | Застосувати |  |  | кнопка | наш |  |
 | `common.nav.label_hlobalna_navihatsiia` | усі екрани (99 стор.) | nav | Глобальна навігація |  | Глобальна навігація | підпис поля | наш | новий рядок: атрибут aria-label |
 | `common.nav.label_crm_mmmy_na` | усі екрани (99 стор.) | nav | CRM-MMMY — на дошку |  | CRM-MMMY — на дошку | підпис поля | наш | новий рядок: атрибут title |

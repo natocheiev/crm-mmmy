@@ -1454,13 +1454,25 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 
 /* Тони: контури полів, груп і варіантів — білі, щоб відділялись від кольорової панелі; рожева — із серцем, як «Таймер» */
 .zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) :is(fieldset, .xp-opt) { border-color: var(--color-surface); }
-.zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) .field :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) { border-color: var(--color-surface); }
+.zone.zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) { border-color: var(--color-surface); }
 .zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue):not([data-state]) { position: relative; isolation: isolate; overflow: hidden; }
 .zone.tone-yellow { --tone-deep: var(--color-zone-today-deep); --tone-shape: var(--decor-plus); }
 .zone.tone-olive { --tone-deep: var(--color-accent-deep); --tone-shape: var(--decor-flower); }
 .zone.tone-pink { --tone-deep: var(--color-zone-timer-deep); --tone-shape: var(--decor-heart); }
 .zone.tone-blue { --tone-deep: var(--color-group-monolead-deep); --tone-shape: var(--decor-flower); }
 .zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue):not([data-state])::before { content: ""; position: absolute; z-index: var(--z-decor); pointer-events: none; right: var(--decor-tone-right); top: var(--decor-tone-top); width: var(--decor-tone-size); height: var(--decor-tone-size); background: var(--tone-deep); -webkit-mask: var(--tone-shape) center / contain no-repeat; mask: var(--tone-shape) center / contain no-repeat; transform: rotate(var(--decor-tone-rotate)); }
+
+/* Кроки статусу на кольоровій панелі — у відтінку самої панелі, без протилежного кольору (автор 2026-12-07) */
+.zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) .steps li.done { background: var(--tone-deep); color: var(--color-text); }
+/* Список бажань: назви жирні, роздільник білий — на кольоровій панелі сірий не видно */
+.wish-row > label { font-weight: var(--font-weight-bold); }
+.zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) .wish-row { border-bottom-color: var(--color-surface); }
+/* Таймер у Задачі: кільце на всю вільну висоту панелі, «Зупинити» і підпис — унизу */
+.zone.timer-fill .ring { flex: 1 1 0; min-height: var(--ring-size); width: auto; max-width: 100%; aspect-ratio: 1; margin: 0 auto; }
+.zone.timer-fill .ring > div { width: calc(100% - var(--ring-width) * 2); }
+.zone.timer-fill .ring b { font-size: var(--font-num-key-size); }
+.zone.timer-fill .ring span { font-size: var(--font-size-sm); }
+.zone.timer-fill > .row, .zone.timer-fill > p { margin: 0; }
 
 /* Своє XP: поле зʼявляється, коли вибрано «своє» */
 .xp-own { display: none; }

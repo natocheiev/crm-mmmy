@@ -689,10 +689,10 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .tw-run .tw-time span { font-size: var(--font-size-sm); }
 .tw-run .tw-play { flex: none; width: var(--space-16); height: var(--space-16); }
 .tw-run .tw-play::before { width: var(--icon-size-lg); height: var(--icon-size-lg); }
-/* заголовку — щонайменше 14em; коли поруч з плашками не влазить, плашки переходять рядком над ним, праворуч (wrap-reverse) */
-.zone-incoming .incoming-head { flex-wrap: wrap-reverse; align-items: flex-end; row-gap: var(--space-3); }
-.zone-incoming .incoming-head > .stat { flex: 1 1 14em; min-width: 0; align-self: flex-start; }
-.zone-incoming .incoming-head > .sync-pairs { margin-left: auto; align-self: flex-start; }
+/* заголовок і плашки джерел — один рядок (автор 2026-12-07): «3 можливі задачі…» у лівому верхньому куті, праворуч — Trello і Telegram */
+.zone-incoming .incoming-head { flex-wrap: nowrap; align-items: flex-start; }
+.zone-incoming .incoming-head > .stat { flex: 1 1 auto; min-width: 0; }
+.zone-incoming .incoming-head > .sync-pairs { margin-left: auto; }
 /* Trello і Telegram — рядком; відстань між ними = падінг плитки; стовпчиком лише на вузькому екрані (планшет) */
 .zone-incoming .incoming-head > .sync-pairs { flex: none; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: var(--space-5); }
 @media (max-width: 1024px) { .zone-incoming .incoming-head > .sync-pairs { flex-direction: column; align-items: flex-end; gap: var(--space-1); } }
@@ -702,7 +702,8 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .tw-run .tw-time { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); }
 .tw-run .tw-play { width: calc(var(--space-12) + var(--space-2)); height: calc(var(--space-12) + var(--space-2)); }
 .zone-timer:has(.tw-run) { contain: none; }
-.zone-timer:has(.tw-run) .tw-note { flex: none; margin-top: auto; }
+.zone-timer:has(.tw-run) .tw-note { flex: none; margin-top: 0; }
+.zone-timer:has(.tw-run) .timer-widget { justify-content: space-between; }  /* висоту ряду задає «Вхідне»; запас ділиться між блоками, а не лишається смугою внизу */
 
 /* Час на картці (2026-12-07): коли по задачі вже йшов таймер, плашка приблизного часу показує «0:42 з ~5 год» */
 .card > .meta .tag.tag-time { font-variant-numeric: tabular-nums; }

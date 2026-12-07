@@ -11,15 +11,15 @@
   <meta name="flow-node" content="INBOX_REJECTED">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Можливі задачі · відхилено — вайрфрейм</title>
-  <link rel="stylesheet" href="_frame.css?v=20261207x">
+  <link rel="stylesheet" href="_frame.css?v=20261207y">
   <!-- Кіт напряму «Фігури»: значення — design-system/tokens.css, компоненти — design-system/kit.css, іконки — design-system/icons.css -->
-  <link rel="stylesheet" href="../design-system/icons.css?v=20261207x">
-  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207x">
-  <link rel="stylesheet" href="../design-system/kit.css?v=20261207x">
+  <link rel="stylesheet" href="../design-system/icons.css?v=20261207y">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261207y">
+  <link rel="stylesheet" href="../design-system/kit.css?v=20261207y">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
-  <script src="../design-system/kit.js?v=20261207x" defer></script>
+  <script src="../design-system/kit.js?v=20261207y" defer></script>
   <script src="_frame.js?v=20261202a" defer></script>
   <!-- Навігатор репо: службове меню зліва від рамки .device, не частина продукту -->
   <link rel="stylesheet" href="../_nav/nav.css">
@@ -70,18 +70,19 @@
         <p class="row gap-top"><a class="btn" href="inbox.html">Скасувати</a> <a class="btn primary" href="inbox.html">Наступне повідомлення</a></p>
       </section>
 
-      <section class="zone" aria-labelledby="z2">
+      <div class="split split-list inbox-split">
+      <section class="zone tone-yellow" aria-labelledby="z2">
         <p class="zone-label">Зона 2 · Повідомлення з Telegram без відмітки — <b>головна дія: перетворити повідомлення на задачу</b></p>
         <h2 id="z2">Перетворено — задача на дошці</h2>
         <p><b>«Макет картки товару»</b> тепер у колонці «Задачі»: Monolead · XP 60 · ~3 год. Посилання на повідомлення збережено в задачі.</p>
         <p class="row gap-top"><a class="btn" href="inbox.html">Скасувати</a> <a class="btn" href="board.html">На дошку</a></p>
         <h3 class="gap-top">Далі — ще 2 повідомлення · вибране без тексту</h3>
-                <div class="split split-list gap-top">
         <ol class="msg-list" aria-label="Повідомлення без відмітки">
           <li><a class="msg" href="#m2"><span class="muted">Арт-директор · 10:05</span><span>«Треба буде ще іконку кошика в тому ж стилі, але не горить»</span></a></li>
           <li><a class="msg on" href="#m3" aria-current="true"><span class="muted">Розробник · 11:20</span><span>лише скрін — без тексту</span></a></li>
         </ol>
-        <article class="detail card" id="m3" aria-label="Вибране повідомлення">
+      </section>
+      <section class="zone tone-olive detail" id="m3" aria-label="Вибране повідомлення">
           <p class="muted">Розробник · робочий чат Monolead · сьогодні 11:20</p>
           <div class="split split-2">
             <p class="placeholder ph-preview">скрін екрана оплати з повідомлення</p>
@@ -95,9 +96,8 @@
           </div>
           <div class="toggle" role="group" aria-label="Рішення щодо повідомлення"><a class="btn" href="inbox.html">Відхилити</a><a class="btn" href="inbox-success.html">Перетворити на задачу</a></div>
           <p><a href="https://t.me/" target="_blank" rel="noopener" title="Зовнішнє посилання: відкриває сервіс, не сторінку вайрфрейму">Відкрити в Telegram</a></p>
-        </article>
-        </div>
       </section>
+      </div>
 
     </main>
   </div>

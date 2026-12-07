@@ -622,7 +622,7 @@ a.btn:active, button:where(:not(.chip, .nav-toggle, .tw-play, .search-btn, .toda
 /* «Панель приладів» — іграшка, тихіша за робочі зони: без заливки, тонка рамка */
 .zone-toy { box-shadow: var(--shadow-none); background: transparent; border: var(--border-width-hairline) solid var(--color-border); }
 /* зони в станах «порожньо» і «помилка» лишаються світлими плитками */
-.zone[data-state] { background: var(--color-surface); color: var(--color-text); --sync-ring: var(--color-surface); }
+/* стан зони лишає колір зони (автор 2026-12-07) — без фігур-декору */
 .zone[data-state]::before, .zone[data-state]::after { display: none; }
 
 /* згорнуто: зони стають тонкими смугами над дошкою, вміст прихований (і від читачів екрана — inert у _frame.js) */
@@ -1240,8 +1240,8 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 @media (max-width: 640px) { .app-header-filters { flex-wrap: wrap; } .app-header-filters [role="group"] { max-width: 100%; overflow-x: auto; scrollbar-width: none; } }
 @media (prefers-reduced-motion: reduce) { .card, :is(.checklist, .field) :is(input[type="checkbox"], input[type="radio"]) { transition: none; } .card:is(:hover, .is-hover), .card.is-dragging { transform: none; } }
 /* Довгі слова стану (помилка, не підключено) не стискають заголовок: якщо поруч не влазить — плашки переходять рядком під заголовок, праворуч (2026-12-07) */
-.zone-incoming .incoming-head:has(.sync-pair:is(.is-error, .is-off, .is-wait)) { flex-wrap: wrap; row-gap: var(--space-3); }
-.zone-incoming .incoming-head:has(.sync-pair:is(.is-error, .is-off, .is-wait)) > .stat { flex: 1 1 var(--incoming-head-min); }
+/* заголовок і плашки джерел — завжди в одному рядку: заголовок займає решту і переноситься всередині (автор 2026-12-07) */
+.zone-incoming .incoming-head > h2:not(.stat) { flex: 1 1 auto; min-width: 0; }
 :is(.field, .search) :is(input, textarea)::placeholder { color: var(--color-text-muted); opacity: 1; }  /* браузерний #757575 давав 4,49:1 */
 .zone-timer a.tw-all { color: var(--color-text-on-zone-muted); }  /* «Усі задачі» на рожевому — було 3,3:1 */
 
@@ -1396,3 +1396,53 @@ input:not([type="checkbox"]):not([type="radio"]), select:not(.tw-select), textar
 .zone:not(.zone-incoming) > .incoming-head { flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--space-2) var(--space-4); }
 .zone:not(.zone-incoming) > .incoming-head > .sync-pairs { flex: none; }
 /* кінець Разове G */
+
+/* ========== 15. Тони зон, попапи, стани (автор 2026-12-07) ==========
+   Кожна панель екрана — кольорова: жовта, оливкова, рожева, блакитна, як зони Дошки.
+   Тон перевизначає --color-tile, тож плитки, цитати, заглушки й теги всередині беруть світлий відтінок зони. */
+.zone.tone-yellow { background: var(--color-zone-today); color: var(--color-text); --color-tile: var(--color-zone-today-tile); --color-text-muted: var(--color-text-on-zone-muted); --sync-ring: var(--color-zone-today); }
+.zone.tone-olive { background: var(--color-accent); color: var(--color-on-accent); --color-tile: var(--color-tile-on-olive); --color-text-muted: var(--color-text-on-zone-muted); --sync-ring: var(--color-accent); }
+.zone.tone-pink { background: var(--color-zone-timer); color: var(--color-text); --color-tile: var(--color-zone-pink-tile); --color-text-muted: var(--color-text-on-zone-muted); --sync-ring: var(--color-zone-timer); }
+.zone.tone-blue { background: var(--color-zone-blue); color: var(--color-text); --color-tile: var(--color-zone-blue-tile); --color-text-muted: var(--color-text-on-zone-muted); --sync-ring: var(--color-zone-blue); }
+.zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) :is(fieldset, .card, .msg) { border-color: var(--color-row-line); }
+.zone:is(.tone-yellow, .tone-olive, .tone-pink, .tone-blue) .card { background: var(--color-tile); box-shadow: var(--shadow-none); }
+
+/* Зона в стані помилки — теракотова, текст світлий (як напис «Trello не відповідає») */
+.zone[data-state="error"]:not(:has(.alert)) { background: var(--color-error-text); --sync-ring: var(--color-error-text); color: var(--color-on-error); }
+.zone[data-state="error"]:not(:has(.alert)) :is(p, li, .muted, .hint):not(.sync-pair, .sync-pair *) { color: var(--color-on-error-muted); }
+.zone[data-state="error"]:not(:has(.alert)) .btn:not(.primary) { border-color: var(--color-on-error); color: var(--color-on-error); }
+.zone[data-state="error"]:not(:has(.alert)) h2 { color: var(--color-on-error); }
+.zone[data-state="error"]:not(:has(.alert)) .btn.primary { background: var(--color-on-error); border-color: var(--color-on-error); color: var(--color-error-text); }
+
+/* Банер «Trello відключено» — червоний, як банер «Бот не бачить чат» */
+.sys-banner[data-state="off"] { background: var(--status-source-error-bg); color: var(--status-source-error-text); box-shadow: inset 0 0 0 var(--border-width) var(--color-error-text); }
+.sys-banner[data-state="off"] b { color: var(--status-source-error-text); }
+
+/* «Таймер» на Дошці не тягнеться за висотою «Вхідного» — лишається як на головній */
+.board-row-1 > .zone-timer { align-self: start; min-height: var(--timer-zone-height); }
+
+/* Панель стану (.zone-state) — попап над усім екраном, тло позаду притемнене */
+.device:has(.zone-state)::after { content: ""; position: absolute; inset: 0; z-index: calc(var(--z-popup) - 1); border-radius: inherit; background: var(--color-scrim); pointer-events: none; }
+.device .zone.zone-state { position: absolute; z-index: var(--z-popup); top: var(--popup-top); left: 50%; transform: translateX(-50%); width: min(var(--popup-width), calc(100% - var(--space-8))); border: 0; box-shadow: var(--shadow-raised); background: var(--color-surface); }
+.device .zone.zone-state[data-state="error"] { box-shadow: var(--shadow-raised), inset 0 0 0 var(--border-width) var(--color-error-text); }
+
+/* Швидке додавання: панель «Задача» по центру, рожева; голос — допоміжний блок усередині (за Todoist, Asana) */
+.capture-wrap { display: grid; justify-items: center; }
+.capture-wrap > .zone { width: 100%; max-width: var(--capture-width); }
+.voice-bar { display: grid; grid-template-columns: var(--voice-ico-size) 1fr; column-gap: var(--space-3); row-gap: var(--space-2); align-items: start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--color-tile); }
+.voice-bar { position: relative; }
+.voice-bar::before { content: ""; grid-row: 1 / span 2; width: var(--voice-ico-size); height: var(--voice-ico-size); border-radius: var(--radius-pill); background: var(--color-primary); }
+.voice-bar::after { content: ""; position: absolute; top: calc(var(--space-3) + (var(--voice-ico-size) - var(--icon-size-md)) / 2); left: calc(var(--space-4) + (var(--voice-ico-size) - var(--icon-size-md)) / 2); width: var(--icon-size-md); height: var(--icon-size-md); background: var(--color-on-primary); -webkit-mask: var(--icon-user-voice) center / contain no-repeat; mask: var(--icon-user-voice) center / contain no-repeat; }
+.voice-bar > * { grid-column: 2; margin: 0; }
+.voice-bar h3 { font-size: var(--font-size-md); }
+.voice-bar .quote { background: var(--color-surface); }
+.voice-bar .placeholder.ph-wave { margin-top: 0; height: var(--space-10); background-color: var(--color-surface); }
+.voice-bar .row { gap: var(--space-2); }
+
+/* Можливі задачі: ліворуч жовта панель з лічильником і списком, праворуч оливкова — вибране повідомлення */
+.inbox-split { align-items: stretch; }
+.inbox-split .detail { display: flex; flex-direction: column; gap: var(--space-3); }
+
+/* У станах «Вхідного» (помилка, порожньо) заголовок і плашки в одному рядку: менший заголовок і щільніші плашки */
+.zone-incoming[data-state] .incoming-head > h2 { font-size: var(--font-size-lead); }
+.zone-incoming[data-state] .incoming-head > .sync-pairs { gap: var(--space-2); }

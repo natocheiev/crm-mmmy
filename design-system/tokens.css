@@ -280,6 +280,19 @@
   /* кінець токенів F */
   /* Разове G · Групи і джерела, Вигляд */
   /* кінець токенів G */
+  /* Тони зон (автор 2026-12-07): кожна панель екрана — кольорова, як зони Дошки */
+  --color-zone-blue: var(--palette-blue-300);       /* блакитна зона (колір Monolead) */
+  --color-zone-blue-tile: var(--palette-blue-100);  /* плитки на блакитній зоні */
+  --color-zone-pink-tile: var(--palette-pink-100);  /* плитки на рожевій зоні */
+  --color-on-error: var(--color-on-primary);        /* текст на зоні помилки (теракотова) */
+  --color-on-error-muted: color-mix(in srgb, var(--color-on-primary) 82%, transparent);
+  --color-scrim: rgba(20, 20, 20, 0.32);            /* тло під попапом */
+  --z-popup: 40;                                    /* попап над усім екраном */
+  --popup-width: 560px;
+  --popup-top: 96px;                                /* відступ попапа від верху рамки */
+  --capture-width: 760px;                           /* панель «Задача» на Швидкому додаванні — по центру */
+  --timer-zone-height: 232px;                       /* висота зони «Таймер» як на Дошці — не тягнеться за сусідньою */
+  --voice-ico-size: 44px;                           /* коло з іконкою голосу */
   --focus-ring-offset: 2px;
   --link-underline-offset: 3px;
 

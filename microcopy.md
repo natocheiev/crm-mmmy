@@ -327,10 +327,13 @@
 | `capture.voice.msg_napryklad_zavtra_do` | Швидке додавання · завантаження, capture-saving | voice | Наприклад: «Завтра до обіду обкладинку для статті в блог, Genesis». | Наприклад: «Завтра до обіду обкладинку для статті в блог, Genesis». | — прибрано (автор 2026-12-07: голос — рядок без підказок; стани «Перевірка розпізнаного» і «Правка» злито з базовою формою) | повідомлення стану | змішаний — наш підпис + дані: цитата з Telegram, Trello або похвала, назва групи — задає користувач |  |
 | `capture.voice.btn_zupynyty` | Швидке додавання · завантаження, capture-saving | voice | Зупинити |  |  | кнопка | наш |  |
 | `capture.voice.label_mic_slukhaie` | Швидке додавання · завантаження | voice | Мікрофон слухає |  |  | підпис кнопки (title, прихований текст) | наш |  |
-| `capture.voice.btn_skasuvaty` | Швидке додавання · завантаження | voice | Скасувати |  |  | кнопка-іконка (хрестик; title, прихований текст) | наш |  |
+| `capture.voice.btn_vymknuty_mikrofon` | Швидке додавання · завантаження | voice | Вимкнути мікрофон |  |  | кнопка-іконка (хрестик; title, прихований текст): вимикає мікрофон, форма лишається | наш |  |
 | `capture.voice.btn_sprobuvaty_shche_mic` | Швидке додавання · базова, capture-fallback, capture-heard-error, capture-saving, capture-offline, успіх | voice | Спробувати ще |  |  | кнопка-мікрофон (title, прихований текст) | наш |  |
 | `capture.fields.label_svoie_xp` | Швидке додавання · усі стани з формою | fields | Своє XP |  |  | підпис поля (зʼявляється, коли вибрано «своє») | наш |  |
 | `capture.fields.placeholder_svoie_xp` | Швидке додавання · усі стани з формою | fields | Наприклад, 50 |  |  | placeholder | наш |  |
+| `capture-success.state.title_zadachu_zberezheno` | Швидке додавання · успіх | state | Задачу збережено |  |  | заголовок попапа | наш |  |
+| `capture-success.state.msg_vona_vzhe_na_doshtsi` | Швидке додавання · успіх | state | Вона вже на дошці, у колонці «Задачі». |  |  | повідомлення стану | наш |  |
+| `capture-success.state.btn_zakryty` | Швидке додавання · успіх | state | Закрити |  |  | кнопка і хрестик у куті (title, прихований текст) | наш |  |
 | `capture.voice.btn_skasuvaty` | Швидке додавання · завантаження, capture-saving | voice | Скасувати |  |  | кнопка | наш |  |
 | `capture.voice.title_ty_skazav` | Швидке додавання · capture-fallback, capture-offline, успіх, базова | voice | Ти сказав |  |  | заголовок | наш |  |
 | `capture.voice.msg_zavtra_do_obidu` | Швидке додавання · capture-fallback, capture-offline, успіх, базова | voice | «Завтра до обіду обкладинку для статті в блог, Genesis» |  |  | повідомлення стану | дані: цитата з Telegram, Trello або похвала, назва групи — задає користувач |  |

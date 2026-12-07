@@ -302,6 +302,10 @@
   --confetti-size: 10px;                            /* конфеті в попапі «Задачу збережено» */
   --confetti-fall: 140px;                           /* на скільки падають */
   --duration-confetti: 1.8s;
+  --popup-done-width: 440px;                        /* попап «Задачу збережено»: вузький, по центру */
+  --done-badge-size: 104px;                         /* велика фігура з галочкою над заголовком */
+  --done-check-size: 44px;
+  --pop-close-size: 40px;                           /* хрестик у куті попапа */
   --focus-ring-offset: 2px;
   --link-underline-offset: 3px;
 
